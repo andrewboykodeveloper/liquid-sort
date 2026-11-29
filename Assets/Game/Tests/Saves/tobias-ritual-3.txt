@@ -1,0 +1,15 @@
+{
+  "schema_version": 2,
+  "order_id": "TOBIAS-WARM",
+  "order_revision": 1,
+  "phase": "ritual",
+  "batch_index": 2,
+  "batch_layout_hash": "44a444296b8efbf30cc34d9083a5b8e47f31a285ba9b36cb58fa73c7c8b4b930",
+  "position_encoded": "",
+  "undo_stack": "",
+  "completed_batch_ids": "base,spark,binder",
+  "poured_ids": "base,spark,binder",
+  "seal_receipt": "",
+  "batch_stars": "3,3,3",
+  "hints_used": "0,0,0"
+}

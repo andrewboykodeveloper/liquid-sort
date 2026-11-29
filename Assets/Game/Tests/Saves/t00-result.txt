@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "phase": "result",
+  "intro_card": 1,
+  "level_id": "T00",
+  "level_revision": 1,
+  "layout_hash": "9772d28c6134c157fc8d9c53370d3a67e42d3404ff4059ae225cc5ac02199ca1",
+  "attempt_id": "t00-0001",
+  "puzzle_encoded": "- - =AAAA+4",
+  "t00_completed": true,
+  "sound_preference": true,
+  "capacity": 4
+}

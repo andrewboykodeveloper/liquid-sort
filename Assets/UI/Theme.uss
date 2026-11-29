@@ -1,0 +1,739 @@
+:root {
+    --ink: #341c13;
+    --glass: #c9ddb8;
+    --glass-shade: #9db88f;
+    --accent: #e8b04a;
+    --accent-shade: #b9802a;
+    --accent-text: #341c13;
+    --good: #9cb86a;
+    --good-shade: #4f8a3a;
+    --bad: #c8402f;
+    --text: #f6ebd0;
+    --text-dim: #c8c1a2;
+    --card: #1d3124;
+    --card-line: rgba(236, 204, 135, 0.6);
+    --pill: rgba(14, 26, 18, 0.66);
+    --scrim: rgba(8, 14, 10, 0.93);
+    --soft: #2e4a35;
+    --soft-line: #6c8a5c;
+    --wood: #7a4f2e;
+    --parchment: #eccc87;
+    --ink-soft: #5a3e2b;
+    --wax: #9e2b25;
+    --clear: rgba(0, 0, 0, 0);
+    --ink-green: #3f6b2f;
+    --ink-amber: #8a5a14;
+    --review-shade: rgba(15, 31, 22, 0.65);
+    --review-menu: rgba(15, 31, 22, 0.45);
+    --review-portion-line: rgba(90, 62, 43, 0.55);
+    --nav-context: #d8caa3;
+    --nav-shade: rgba(15, 31, 22, 0.6);
+    --nav-round: rgba(22, 39, 28, 0.88);
+    --nav-dim: rgba(15, 31, 22, 0.979);
+    --nav-on: #426544;
+    --nav-off: #91815e;
+    --nav-press: #d2bd9c;
+    --nav-row-press: rgba(90, 62, 43, 0.14);
+    --nav-focus: #7df0e8;
+    --field-header: #0f1f16;
+    --field-dim: rgba(15, 31, 22, 0.985);
+    --field-error: #8e312a;
+    --field-portion-line: rgba(90, 62, 43, 0.6);
+    --entry-eyebrow: #dcc998;
+    --entry-light: #f2e7ce;
+    --entry-ink: #302317;
+    --entry-sound-text: #e9dbb8;
+    --entry-plate: #223725;
+    --entry-plate-line: #7c8052;
+    --potion-dim: rgba(10, 18, 12, 0.78);
+    --potion-pressed-tint: #d9cdb4;
+    --ov-slot: rgba(24, 14, 8, 0.38);
+    --ov-slot-done: rgba(24, 14, 8, 0.12);
+    --ov-medal-disc: rgba(34, 26, 18, 0.92);
+    --ov-star-off: #463a2e;
+    --ov-star-on: #ffffff;
+    --ov-check-fill: rgba(24, 14, 8, 0.55);
+    --potion-disabled-tint: #8f948a;
+    --potion-chip-line: rgba(48, 35, 23, 0.55);
+    --potion-recipe-fill: #f5deab;
+    --potion-recipe-line: #80582d;
+    --potion-slot-empty: #d6b78a;
+    --potion-slot-done: #96662e;
+    --potion-slot-line: #80582d;
+    --potion-ritual-copper: #b8803d;
+    --potion-ritual-amber: #e7b967;
+    --potion-ritual-light: #ffe2a0;
+    --potion-ritual-dim: #0a120c;
+    --coach-glow: #ffd24a;
+    --coach-glow-soft: rgba(255, 210, 74, 0.38);
+    --chip-check: #2e9e46;
+    --chip-check-line: #ffffff;
+}
+
+.root {
+    flex-grow: 1;
+    -unity-font-definition: url("Fonts/Inter-Regular.ttf");
+    color: var(--text);
+    --world-liquid-0: #d7342b;
+    --world-liquid-0-shade: #9e1f1e;
+    --world-liquid-1: #3c7bd9;
+    --world-liquid-1-shade: #24539e;
+    --world-liquid-2: #f2c230;
+    --world-liquid-2-shade: #c38e17;
+    --world-liquid-3: #3fbf5a;
+    --world-liquid-3-shade: #25863a;
+    --world-liquid-4: #8e4bd6;
+    --world-liquid-4-shade: #5f2b9e;
+    --world-liquid-5: #ee8a2a;
+    --world-liquid-5-shade: #b85e14;
+    --world-liquid-6: #3cb8b2;
+    --world-liquid-6-shade: #23827d;
+    --world-liquid-7: #ee7db8;
+    --world-liquid-7-shade: #b84a86;
+    --world-liquid-8: #9a6136;
+    --world-liquid-8-shade: #66401f;
+    --world-liquid-9: #c8e64a;
+    --world-liquid-9-shade: #94ad25;
+    --world-hidden: #6c6386;
+    --world-hidden-shade: #4d4566;
+    --novelty-fill: rgba(92, 82, 132, 0.94);
+    --novelty-edge: #cec4f4;
+    --world-glass: #cfe2bf;
+    --world-glass-shade: #a3bd94;
+    --world-rim: #eef6e2;
+    --world-rim-shade: #a9c29a;
+    --world-outline: #341c13;
+    --world-highlight: #fbf7e8;
+    --world-field: #2a4a33;
+    --world-field-deep: #0f1f16;
+    --world-glow: rgba(240, 190, 110, 0.3);
+    --world-vial-rim: #e8b04a;
+    --world-vial-rim-shade: #b07a26;
+    --world-mixer-rim: #c8794a;
+    --world-mixer-rim-shade: #8e4e2c;
+    --world-cork: #d1a05a;
+    --world-cork-shade: #a9773d;
+    --world-cork-dot: #7a4e28;
+    --world-wood: #8a5a34;
+    --world-wood-shade: #5e3a20;
+    --world-wood-light: #b5824f;
+    --world-iron: #3f3d38;
+    --world-iron-shade: #2c2a26;
+    --world-guide-target: #ffd070;
+    --world-guide-selected: #b3d6a4;
+    --world-guide-plate: #243d2a;
+    --world-guide-refused: #d0644a;
+    --world-ritual-ring: #b8803d;
+}
+
+.safe {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+}
+
+.screen {
+    flex-grow: 1;
+}
+
+.hidden {
+    display: none;
+}
+
+.bar {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    height: 168px;
+    padding: 24px 36px 12px 36px;
+}
+
+.pill {
+    flex-direction: row;
+    align-items: center;
+    height: 104px;
+    min-width: 200px;
+    padding: 0 36px 0 14px;
+    background-image: url("../Game/Content/Art/skin-wood.png");
+    -unity-slice-left: 40;
+    -unity-slice-right: 40;
+    -unity-slice-top: 34;
+    -unity-slice-bottom: 34;
+    -unity-slice-scale: 5.12px;
+}
+
+.pill-text {
+    font-size: 52px;
+    -unity-font-style: bold;
+    letter-spacing: -5px;
+    color: var(--text);
+}
+
+.coin-icon {
+    width: 78px;
+    height: 78px;
+    margin-right: 12px;
+    -unity-background-scale-mode: scale-to-fit;
+}
+
+.coin-big {
+    width: 120px;
+    height: 120px;
+}
+
+.round-button {
+    width: 120px;
+    height: 120px;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    margin: 0;
+    transition-property: scale;
+    transition-duration: 0.1s;
+    background-image: url("../Game/Content/Art/skin-wood-disc.png");
+    background-color: var(--clear);
+    border-width: 0;
+}
+
+.round-button:active {
+    scale: 0.92;
+}
+
+.round-icon {
+    width: 70px;
+    height: 70px;
+    -unity-background-scale-mode: scale-to-fit;
+}
+
+.home {
+    justify-content: space-between;
+}
+
+.home-body {
+    flex-grow: 1;
+    align-items: center;
+    justify-content: center;
+}
+
+.title {
+    font-size: 128px;
+    -unity-font-style: bold;
+    letter-spacing: -13px;
+    color: var(--accent);
+    -unity-text-outline-width: 7px;
+    -unity-text-outline-color: var(--ink);
+    -unity-text-align: middle-center;
+}
+
+.tagline {
+    font-size: 50px;
+    color: var(--text-dim);
+    margin-top: 8px;
+    -unity-text-align: middle-center;
+}
+
+.home-art {
+    width: 760px;
+    height: 720px;
+    margin-top: 40px;
+}
+
+.home-bottle {
+    position: absolute;
+    left: 64px;
+    bottom: 50px;
+    width: 360px;
+    height: 500px;
+    rotate: -8deg;
+    -unity-background-scale-mode: scale-to-fit;
+}
+
+.home-mascot {
+    position: absolute;
+    right: 122px;
+    bottom: 20px;
+    width: 400px;
+    height: 400px;
+    -unity-background-scale-mode: scale-to-fit;
+}
+
+.home-herbs {
+    position: absolute;
+    top: 150px;
+    width: 130px;
+    height: 240px;
+    -unity-background-scale-mode: scale-to-fit;
+}
+
+.home-herbs-left {
+    left: 14px;
+    rotate: 3deg;
+}
+
+.home-herbs-right {
+    right: 14px;
+    scale: -1 1;
+    rotate: -3deg;
+}
+
+.home-candle {
+    position: absolute;
+    right: 40px;
+    bottom: 30px;
+    width: 130px;
+    height: 220px;
+    -unity-background-scale-mode: scale-to-fit;
+}
+
+.home-bottom {
+    align-items: center;
+    padding-bottom: 90px;
+}
+
+.btn-palette {
+    flex-direction: row;
+    align-items: center;
+    width: 760px;
+    height: 150px;
+    margin-top: 34px;
+    padding: 0 30px 0 22px;
+    background-image: url("../Game/Content/Art/skin-wood.png");
+    -unity-slice-left: 40;
+    -unity-slice-right: 40;
+    -unity-slice-top: 34;
+    -unity-slice-bottom: 34;
+    -unity-slice-scale: 5.12px;
+    background-color: var(--clear);
+    border-width: 0;
+}
+
+.palette-badge {
+    width: 104px;
+    height: 104px;
+    -unity-background-scale-mode: scale-to-fit;
+}
+
+.palette-texts {
+    flex-grow: 1;
+    margin-left: 20px;
+    margin-right: 116px;
+}
+
+.palette-title {
+    font-size: 54px;
+    -unity-font-style: bold;
+    letter-spacing: -5px;
+    color: var(--accent);
+    -unity-text-align: middle-center;
+}
+
+.palette-level {
+    font-size: 36px;
+    color: var(--text-dim);
+    -unity-text-align: middle-center;
+}
+
+.order-card {
+    flex-direction: row;
+    align-items: center;
+    margin: 4px 36px 0 36px;
+    padding: 14px 28px 14px 20px;
+    background-image: url("../Game/Content/Art/skin-parchment.png");
+    -unity-slice-left: 44;
+    -unity-slice-right: 44;
+    -unity-slice-top: 44;
+    -unity-slice-bottom: 44;
+    -unity-slice-scale: 5.12px;
+}
+
+.order-portrait {
+    width: 120px;
+    height: 120px;
+    flex-shrink: 0;
+    margin-right: 18px;
+    border-radius: 60px;
+    background-color: var(--parchment);
+    -unity-background-scale-mode: scale-to-fit;
+}
+
+.order-request {
+    flex-shrink: 1;
+    font-size: 36px;
+    color: var(--ink);
+    white-space: normal;
+}
+
+.home-level {
+    font-size: 50px;
+    margin-top: 24px;
+    color: var(--text);
+}
+
+.game {
+    flex-grow: 1;
+}
+
+.level-box {
+    position: absolute;
+    left: 260px;
+    right: 260px;
+    top: 22px;
+    align-items: center;
+}
+
+.level-title {
+    max-width: 100%;
+    font-size: 48px;
+    -unity-font-style: bold;
+    letter-spacing: -5px;
+    color: var(--text);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.level-label {
+    font-size: 36px;
+    -unity-font-style: bold;
+    letter-spacing: -3px;
+    padding: 4px 24px;
+    margin-top: 4px;
+    color: var(--ink-green);
+    background-image: url("../Game/Content/Art/skin-tag.png");
+    -unity-slice-left: 20;
+    -unity-slice-right: 20;
+    -unity-slice-top: 20;
+    -unity-slice-bottom: 20;
+    -unity-slice-scale: 5.12px;
+}
+
+.level-label.hard {
+    color: var(--ink-amber);
+}
+
+.level-label.very-hard {
+    color: var(--wax);
+}
+
+.field {
+    flex-grow: 1;
+}
+
+.message {
+    height: 216px;
+    align-items: center;
+    justify-content: center;
+    padding: 0 36px;
+}
+
+.tip {
+    flex-direction: row;
+    align-items: center;
+    max-width: 1010px;
+    padding: 18px 32px 18px 22px;
+    background-image: url("../Game/Content/Art/skin-parchment.png");
+    -unity-slice-left: 44;
+    -unity-slice-right: 44;
+    -unity-slice-top: 44;
+    -unity-slice-bottom: 44;
+    -unity-slice-scale: 5.12px;
+}
+
+.tip-mascot {
+    width: 130px;
+    height: 130px;
+    border-radius: 65px;
+    background-color: var(--parchment);
+    margin-right: 18px;
+    flex-shrink: 0;
+    -unity-background-scale-mode: scale-to-fit;
+}
+
+.tip-text {
+    flex-shrink: 1;
+    font-size: 38px;
+    color: var(--ink);
+    white-space: normal;
+}
+
+.notice {
+    max-width: 1010px;
+    padding: 20px 36px;
+    font-size: 42px;
+    white-space: normal;
+    -unity-text-align: middle-center;
+    background-image: url("../Game/Content/Art/skin-parchment.png");
+    -unity-slice-left: 44;
+    -unity-slice-right: 44;
+    -unity-slice-top: 44;
+    -unity-slice-bottom: 44;
+    -unity-slice-scale: 5.12px;
+    color: var(--ink);
+}
+
+.helpers {
+    flex-direction: row;
+    justify-content: space-around;
+    align-items: center;
+    height: 296px;
+    padding: 40px 24px 46px 24px;
+}
+
+.helper {
+    width: 300px;
+    height: 216px;
+    margin: 0;
+    padding: 26px 0 0 0;
+    align-items: center;
+    justify-content: center;
+    transition-property: scale;
+    transition-duration: 0.1s;
+    background-image: url("../Game/Content/Art/skin-wood-tall.png");
+    -unity-slice-left: 40;
+    -unity-slice-right: 40;
+    -unity-slice-top: 40;
+    -unity-slice-bottom: 40;
+    -unity-slice-scale: 5.12px;
+    background-color: var(--clear);
+    border-width: 0;
+}
+
+.helper:active {
+    scale: 0.94;
+}
+
+.helper.unavailable {
+    opacity: 0.5;
+}
+
+.helper-icon {
+    width: 92px;
+    height: 92px;
+    -unity-background-scale-mode: scale-to-fit;
+}
+
+.helper-name {
+    font-size: 38px;
+    -unity-font-style: bold;
+    letter-spacing: -4px;
+    color: var(--text);
+    margin-top: 6px;
+}
+
+.badge {
+    position: absolute;
+    top: -34px;
+    right: -20px;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    min-width: 84px;
+    height: 84px;
+    padding: 0 18px;
+    border-radius: 42px;
+    border-width: 5px;
+    border-color: var(--ink);
+    background-color: var(--wax);
+}
+
+.badge.price {
+    background-color: var(--parchment);
+    border-color: var(--ink);
+}
+
+.badge-text {
+    font-size: 42px;
+    -unity-font-style: bold;
+    letter-spacing: -4px;
+    color: var(--text);
+}
+
+.badge.price .badge-text {
+    color: var(--ink);
+}
+
+.badge-coin {
+    width: 46px;
+    height: 46px;
+    margin-left: 6px;
+    -unity-background-scale-mode: scale-to-fit;
+    display: none;
+}
+
+.badge.price .badge-coin {
+    display: flex;
+}
+
+.dialog {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--scrim);
+    opacity: 0;
+    transition-property: opacity;
+    transition-duration: 0.2s;
+}
+
+.dialog.open {
+    opacity: 1;
+}
+
+.dialog-card {
+    width: 900px;
+    align-items: center;
+    padding: 60px 56px 64px 56px;
+    background-image: url("../Game/Content/Art/skin-parchment.png");
+    -unity-slice-left: 44;
+    -unity-slice-right: 44;
+    -unity-slice-top: 44;
+    -unity-slice-bottom: 44;
+    -unity-slice-scale: 5.12px;
+}
+
+.dialog-title {
+    font-size: 74px;
+    -unity-font-style: bold;
+    letter-spacing: -7px;
+    color: var(--ink);
+    white-space: normal;
+    -unity-text-align: middle-center;
+    margin-bottom: 24px;
+}
+
+.dialog-text {
+    font-size: 40px;
+    color: var(--ink-soft);
+    white-space: normal;
+    -unity-text-align: middle-center;
+    margin-bottom: 20px;
+}
+
+.dialog-note {
+    font-size: 34px;
+    color: var(--ink-soft);
+    white-space: normal;
+    -unity-text-align: middle-center;
+    margin-top: 8px;
+}
+
+.dialog-mascot {
+    width: 280px;
+    height: 280px;
+    margin-bottom: 18px;
+    border-radius: 140px;
+    background-color: var(--parchment);
+    -unity-background-scale-mode: scale-to-fit;
+}
+
+.reward {
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 20px;
+}
+
+.reward-text {
+    font-size: 86px;
+    -unity-font-style: bold;
+    letter-spacing: -8px;
+    color: var(--accent);
+    -unity-text-outline-width: 4px;
+    -unity-text-outline-color: var(--ink);
+}
+
+.btn {
+    width: 740px;
+    height: 144px;
+    margin: 22px 0 0 0;
+    font-size: 54px;
+    color: var(--text);
+    -unity-text-align: middle-center;
+    transition-property: scale;
+    transition-duration: 0.1s;
+    background-image: url("../Game/Content/Art/skin-wood.png");
+    -unity-slice-left: 40;
+    -unity-slice-right: 40;
+    -unity-slice-top: 34;
+    -unity-slice-bottom: 34;
+    -unity-slice-scale: 5.12px;
+    background-color: var(--clear);
+    border-width: 0;
+}
+
+.btn:active {
+    scale: 0.96;
+}
+
+.btn-primary {
+    color: var(--accent-text);
+    -unity-font-style: bold;
+    letter-spacing: -5px;
+    background-image: url("../Game/Content/Art/skin-gold.png");
+    -unity-slice-left: 56;
+    -unity-slice-right: 56;
+    -unity-slice-top: 40;
+    -unity-slice-bottom: 40;
+    -unity-slice-scale: 5.12px;
+}
+
+.btn-play {
+    width: 760px;
+    height: 200px;
+    border-radius: 100px;
+    font-size: 86px;
+    letter-spacing: -9px;
+}
+
+.btn-toggle {
+    -unity-text-align: middle-left;
+    padding-left: 56px;
+}
+
+.btn-row {
+    flex-direction: row;
+    align-items: center;
+    padding: 0 30px 0 26px;
+}
+
+.row-icon {
+    width: 92px;
+    height: 92px;
+    -unity-background-scale-mode: scale-to-fit;
+}
+
+.row-name {
+    flex-grow: 1;
+    font-size: 52px;
+    margin-left: 18px;
+    color: var(--text);
+}
+
+.badge-inline {
+    position: relative;
+    top: 0;
+    right: 0;
+}
+
+.btn-row.unavailable {
+    opacity: 0.45;
+}
+
+.frame-ring {
+    position: absolute;
+    left: -10px;
+    right: -10px;
+    top: -10px;
+    bottom: -10px;
+    background-image: url("../Game/Content/Art/skin-ring.png");
+    -unity-background-scale-mode: scale-to-fit;
+}
+
+.under-dialog {
+    opacity: 0;
+}

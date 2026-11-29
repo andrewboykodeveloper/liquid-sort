@@ -1,0 +1,14 @@
+v1
+level=1
+orders.level=1
+coins=0
+wins=0
+losses=0
+stock.undo=5
+stock.shuffle=2
+stock.add=2
+sound=1
+symbols=1
+short=0
+language=ru
+tips=

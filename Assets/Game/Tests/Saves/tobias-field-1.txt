@@ -1,0 +1,15 @@
+{
+  "schema_version": 2,
+  "order_id": "TOBIAS-WARM",
+  "order_revision": 1,
+  "phase": "field",
+  "batch_index": 1,
+  "batch_layout_hash": "92274ee39f1cd431fd44dd48722c91242a8db0e835a60aae6d12c9da43a73123",
+  "position_encoded": "AA C B @ =FF !F2",
+  "undo_stack": "",
+  "completed_batch_ids": "base",
+  "poured_ids": "",
+  "seal_receipt": "",
+  "batch_stars": "3",
+  "hints_used": "0,0"
+}

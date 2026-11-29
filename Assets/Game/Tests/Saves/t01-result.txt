@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "phase": "result",
+  "level_id": "T01",
+  "level_revision": 1,
+  "layout_hash": "53dc6ef36e4d9462d5c11ebdc95cfa41295f199ed2c4892084036221537705ec",
+  "attempt_id": "t01-0001",
+  "puzzle_encoded": "- - B =AAAA+4",
+  "t01_completed": true,
+  "capacity": 4
+}

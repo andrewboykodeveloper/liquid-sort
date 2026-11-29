@@ -1,0 +1,4 @@
+id,revision,seed,label,capacity,tip,hint,greedy,layout,visitor,request,potion,thanks
+O01,1,11001,normal,4,vial,,1.00,BCBB ABCA - =CCAA,visitor_shepherd,order_warm_request,potion_warm,order_warm_thanks
+O02,1,12001,normal,4,cauldron,,1.00,ABAC CCAC - @ =AAEE,visitor_baker,order_love_request,potion_love,order_love_thanks
+O03,1,13001,normal,4,,,1.00,ACBA CBAB CBBA - - @ =BBBB =DDCC,visitor_hunter,order_hunter_request,potion_hunter,order_hunter_thanks

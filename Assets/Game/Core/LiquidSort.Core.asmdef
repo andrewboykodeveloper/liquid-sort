@@ -1,0 +1,16 @@
+{
+  "name": "LiquidSort.Core",
+  "rootNamespace": "LiquidSort.Core",
+  "references": [
+    "LiquidSort.Foundation"
+  ],
+  "includePlatforms": [],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": true,
+  "defineConstraints": [],
+  "versionDefines": [],
+  "noEngineReferences": true
+}

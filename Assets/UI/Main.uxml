@@ -1,0 +1,725 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <Style src="Theme.uss" />
+    <Style src="ReviewPotion.uss" />
+    <ui:VisualElement name="root" class="root" picking-mode="Ignore">
+        <ui:VisualElement name="safe" class="safe" picking-mode="Ignore">
+            <ui:VisualElement name="home" class="screen home">
+                <ui:VisualElement name="home-herbs-left" class="home-herbs home-herbs-left" picking-mode="Ignore" />
+                <ui:VisualElement name="home-herbs-right" class="home-herbs home-herbs-right" picking-mode="Ignore" />
+                <ui:VisualElement class="bar" picking-mode="Ignore">
+                    <ui:VisualElement class="pill" picking-mode="Ignore">
+                        <ui:VisualElement name="home-coin-icon" class="coin-icon" picking-mode="Ignore" />
+                        <ui:Label name="home-coins" class="pill-text" picking-mode="Ignore" />
+                    </ui:VisualElement>
+                    <ui:Button name="home-settings" class="round-button">
+                        <ui:VisualElement name="home-settings-icon" class="round-icon" picking-mode="Ignore" />
+                    </ui:Button>
+                </ui:VisualElement>
+                <ui:VisualElement class="home-body" picking-mode="Ignore">
+                    <ui:Label name="title" class="title" picking-mode="Ignore" />
+                    <ui:Label name="tagline" class="tagline" picking-mode="Ignore" />
+                    <ui:VisualElement class="home-art" picking-mode="Ignore">
+                        <ui:VisualElement name="home-bottle" class="home-bottle" picking-mode="Ignore" />
+                        <ui:VisualElement name="home-mascot" class="home-mascot" picking-mode="Ignore" />
+                        <ui:VisualElement name="home-candle" class="home-candle" picking-mode="Ignore" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+                <ui:VisualElement class="home-bottom" picking-mode="Ignore">
+                    <ui:Button name="play" class="btn btn-primary btn-play" />
+                    <ui:Label name="home-level" class="home-level" picking-mode="Ignore" />
+                    <ui:Button name="orders" class="btn btn-palette">
+                        <ui:VisualElement name="orders-badge" class="palette-badge" picking-mode="Ignore" />
+                        <ui:VisualElement class="palette-texts" picking-mode="Ignore">
+                            <ui:Label name="orders-title" class="palette-title" picking-mode="Ignore" />
+                            <ui:Label name="orders-level" class="palette-level" picking-mode="Ignore" />
+                        </ui:VisualElement>
+                    </ui:Button>
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:VisualElement name="game" class="screen game" picking-mode="Ignore">
+                <ui:VisualElement class="bar" picking-mode="Ignore">
+                    <ui:VisualElement class="pill" picking-mode="Ignore">
+                        <ui:VisualElement name="game-coin-icon" class="coin-icon" picking-mode="Ignore" />
+                        <ui:Label name="game-coins" class="pill-text" picking-mode="Ignore" />
+                    </ui:VisualElement>
+                    <ui:VisualElement class="level-box" picking-mode="Ignore">
+                        <ui:Label name="level-title" class="level-title" picking-mode="Ignore" />
+                        <ui:Label name="level-label" class="level-label" picking-mode="Ignore" />
+                    </ui:VisualElement>
+                    <ui:Button name="pause" class="round-button">
+                        <ui:VisualElement name="pause-icon" class="round-icon" picking-mode="Ignore" />
+                    </ui:Button>
+                </ui:VisualElement>
+                <ui:VisualElement name="order-card" class="order-card" picking-mode="Ignore">
+                    <ui:VisualElement name="order-portrait" class="order-portrait" picking-mode="Ignore"><ui:VisualElement class="frame-ring" picking-mode="Ignore" /></ui:VisualElement>
+                    <ui:Label name="order-request" class="order-request" picking-mode="Ignore" />
+                </ui:VisualElement>
+                <ui:VisualElement name="field" class="field" picking-mode="Ignore" />
+                <ui:VisualElement class="message" picking-mode="Ignore">
+                    <ui:VisualElement name="tip" class="tip" picking-mode="Ignore">
+                        <ui:VisualElement name="tip-mascot" class="tip-mascot" picking-mode="Ignore"><ui:VisualElement class="frame-ring" picking-mode="Ignore" /></ui:VisualElement>
+                        <ui:Label name="tip-text" class="tip-text" picking-mode="Ignore" />
+                    </ui:VisualElement>
+                    <ui:Label name="notice" class="notice" picking-mode="Ignore" />
+                </ui:VisualElement>
+                <ui:VisualElement class="helpers" picking-mode="Ignore">
+                    <ui:Button name="undo" class="helper">
+                        <ui:VisualElement name="undo-icon" class="helper-icon" picking-mode="Ignore" />
+                        <ui:Label name="undo-name" class="helper-name" picking-mode="Ignore" />
+                        <ui:VisualElement name="undo-badge" class="badge" picking-mode="Ignore">
+                            <ui:Label name="undo-count" class="badge-text" picking-mode="Ignore" />
+                            <ui:VisualElement name="undo-coin" class="badge-coin" picking-mode="Ignore" />
+                        </ui:VisualElement>
+                    </ui:Button>
+                    <ui:Button name="shuffle" class="helper">
+                        <ui:VisualElement name="shuffle-icon" class="helper-icon" picking-mode="Ignore" />
+                        <ui:Label name="shuffle-name" class="helper-name" picking-mode="Ignore" />
+                        <ui:VisualElement name="shuffle-badge" class="badge" picking-mode="Ignore">
+                            <ui:Label name="shuffle-count" class="badge-text" picking-mode="Ignore" />
+                            <ui:VisualElement name="shuffle-coin" class="badge-coin" picking-mode="Ignore" />
+                        </ui:VisualElement>
+                    </ui:Button>
+                    <ui:Button name="add-bottle" class="helper">
+                        <ui:VisualElement name="add-icon" class="helper-icon" picking-mode="Ignore" />
+                        <ui:Label name="add-name" class="helper-name" picking-mode="Ignore" />
+                        <ui:VisualElement name="add-badge" class="badge" picking-mode="Ignore">
+                            <ui:Label name="add-count" class="badge-text" picking-mode="Ignore" />
+                            <ui:VisualElement name="add-coin" class="badge-coin" picking-mode="Ignore" />
+                        </ui:VisualElement>
+                    </ui:Button>
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:VisualElement name="potion" class="screen nav-full entry potion" picking-mode="Ignore">
+            <ui:VisualElement name="potion-bg" class="nav-full entry-bg" picking-mode="Ignore" />
+            <ui:VisualElement name="potion-menu-board" class="entry-board entry-on" picking-mode="Ignore">
+                <ui:Label name="potion-eyebrow" class="entry-eyebrow" picking-mode="Ignore" />
+                <ui:Label name="potion-title" class="entry-title" picking-mode="Ignore" />
+                <ui:VisualElement name="potion-shop" class="entry-shop" picking-mode="Ignore" />
+                <ui:Button name="potion-start" class="entry-button entry-start">
+                    <ui:VisualElement class="entry-skin potion-skin-primary" picking-mode="Ignore">
+                        <ui:Label name="potion-start-label" class="entry-button-label entry-ink" picking-mode="Ignore" />
+                    </ui:VisualElement>
+                </ui:Button>
+                <ui:Button name="potion-sound" class="entry-button entry-sound">
+                    <ui:VisualElement class="entry-skin entry-plate" picking-mode="Ignore">
+                        <ui:Label name="potion-sound-label" class="entry-sound-label" picking-mode="Ignore" />
+                    </ui:VisualElement>
+                </ui:Button>
+            </ui:VisualElement>
+            <ui:VisualElement name="potion-story-board" class="entry-board" picking-mode="Ignore">
+                <ui:VisualElement name="potion-letter" class="potion-column potion-story-column" picking-mode="Ignore">
+                    <ui:Label name="potion-letter-title" class="potion-column-title" picking-mode="Ignore" />
+                    <ui:VisualElement class="potion-panel potion-letter-panel" picking-mode="Ignore">
+                        <ui:Label name="potion-letter-0" class="potion-paragraph" picking-mode="Ignore" />
+                        <ui:Label name="potion-letter-1" class="potion-paragraph" picking-mode="Ignore" />
+                        <ui:Label name="potion-letter-2" class="potion-paragraph potion-paragraph-last" picking-mode="Ignore" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+                <ui:VisualElement name="potion-speech" class="potion-column potion-story-column" picking-mode="Ignore">
+                    <ui:Label name="potion-name" class="potion-column-title" picking-mode="Ignore" />
+                    <ui:VisualElement name="potion-wet" class="potion-portrait" picking-mode="Ignore" />
+                    <ui:VisualElement class="potion-panel potion-speech-panel" picking-mode="Ignore">
+                        <ui:Label name="potion-speech-text" class="potion-speech" picking-mode="Ignore" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+                <ui:Button name="potion-story-home" class="entry-button potion-home">
+                    <ui:VisualElement class="entry-skin potion-skin-secondary" picking-mode="Ignore">
+                        <ui:Label name="potion-story-home-label" class="entry-button-label entry-light potion-small-label" picking-mode="Ignore" />
+                    </ui:VisualElement>
+                </ui:Button>
+                <ui:Button name="potion-skip" class="entry-button potion-skip">
+                    <ui:VisualElement class="entry-skin potion-skin-secondary" picking-mode="Ignore">
+                        <ui:Label name="potion-skip-label" class="potion-skip-label" picking-mode="Ignore" />
+                    </ui:VisualElement>
+                </ui:Button>
+                <ui:Button name="potion-next" class="entry-button potion-wide-main">
+                    <ui:VisualElement class="entry-skin potion-skin-primary" picking-mode="Ignore">
+                        <ui:Label name="potion-next-label" class="entry-button-label entry-ink" picking-mode="Ignore" />
+                    </ui:VisualElement>
+                </ui:Button>
+            </ui:VisualElement>
+            <ui:VisualElement name="potion-lesson-board" class="entry-board ov-board" picking-mode="Ignore">
+                <ui:VisualElement class="ov-bar" picking-mode="Ignore">
+                    <ui:VisualElement class="ov-track" picking-mode="Ignore">
+                        <ui:VisualElement name="potion-lesson-track-0" class="ov-track-slot" picking-mode="Ignore"><ui:VisualElement name="potion-lesson-track-0-icon" class="ov-track-icon" picking-mode="Ignore" /><ui:Label name="potion-lesson-track-0-number" class="ov-track-number" picking-mode="Ignore" /></ui:VisualElement>
+                        <ui:VisualElement name="potion-lesson-track-1" class="ov-track-slot" picking-mode="Ignore"><ui:VisualElement name="potion-lesson-track-1-icon" class="ov-track-icon" picking-mode="Ignore" /><ui:Label name="potion-lesson-track-1-number" class="ov-track-number" picking-mode="Ignore" /></ui:VisualElement>
+                        <ui:VisualElement name="potion-lesson-track-2" class="ov-track-slot" picking-mode="Ignore"><ui:VisualElement name="potion-lesson-track-2-icon" class="ov-track-icon" picking-mode="Ignore" /><ui:Label name="potion-lesson-track-2-number" class="ov-track-number" picking-mode="Ignore" /></ui:VisualElement>
+                    </ui:VisualElement>
+                    <ui:Button name="potion-lesson-pause" class="ov-round"><ui:VisualElement name="potion-lesson-pause-icon" class="ov-round-icon" picking-mode="Ignore" /></ui:Button>
+                </ui:VisualElement>
+                <ui:VisualElement class="ov-title-box" picking-mode="Ignore">
+                    <ui:Label name="potion-lesson-heading" class="ov-title" picking-mode="Ignore" />
+                    <ui:Label name="potion-step" class="ov-stage" picking-mode="Ignore" />
+                </ui:VisualElement>
+                <ui:VisualElement class="ov-card ov-recipe" picking-mode="Ignore">
+                    <ui:VisualElement name="potion-lesson-jasper" class="ov-portrait" picking-mode="Ignore"><ui:VisualElement name="potion-lesson-jasper-ring" class="ov-ring" picking-mode="Ignore" /></ui:VisualElement>
+                    <ui:VisualElement class="ov-recipe-texts" picking-mode="Ignore">
+                        <ui:Label name="potion-goal" class="ov-recipe-name" picking-mode="Ignore" />
+                        <ui:Label name="potion-progress" class="ov-recipe-rule" picking-mode="Ignore" />
+                        <ui:VisualElement class="ov-recipe-chips" picking-mode="Ignore">
+                            <ui:VisualElement name="potion-lesson-chip-0" class="potion-chip potion-preview-chip ov-chip" picking-mode="Ignore"><ui:VisualElement class="potion-chip-sign" picking-mode="Ignore" /></ui:VisualElement>
+                            <ui:VisualElement name="potion-lesson-chip-1" class="potion-chip potion-preview-chip ov-chip" picking-mode="Ignore"><ui:VisualElement class="potion-chip-sign" picking-mode="Ignore" /></ui:VisualElement>
+                            <ui:VisualElement name="potion-lesson-chip-2" class="potion-chip potion-preview-chip ov-chip" picking-mode="Ignore"><ui:VisualElement class="potion-chip-sign" picking-mode="Ignore" /></ui:VisualElement>
+                            <ui:VisualElement name="potion-lesson-chip-3" class="potion-chip potion-preview-chip ov-chip" picking-mode="Ignore"><ui:VisualElement class="potion-chip-sign" picking-mode="Ignore" /></ui:VisualElement>
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+                </ui:VisualElement>
+                <ui:VisualElement class="potion-labels" picking-mode="Ignore">
+                    <ui:Label name="potion-vessel-0" class="potion-vessel-label" picking-mode="Ignore" />
+                    <ui:Label name="potion-vessel-1" class="potion-vessel-label" picking-mode="Ignore" />
+                    <ui:Label name="potion-vessel-2" class="potion-vessel-label" picking-mode="Ignore" />
+                </ui:VisualElement>
+                <ui:Label name="potion-instruction" class="potion-fallback hidden" picking-mode="Ignore" />
+                <ui:VisualElement name="potion-ring" class="potion-tap-ring hidden" picking-mode="Ignore" />
+                <ui:VisualElement name="potion-hand" class="potion-hand hidden" picking-mode="Ignore" />
+                <ui:VisualElement class="ov-helpers" picking-mode="Ignore">
+                    <ui:Button name="potion-lesson-undo" class="ov-helper">
+                        <ui:VisualElement name="potion-lesson-undo-icon" class="ov-helper-icon" picking-mode="Ignore" />
+                        <ui:Label name="potion-lesson-undo-label" class="ov-helper-name" picking-mode="Ignore" />
+                    </ui:Button>
+                    <ui:Button name="potion-help" class="ov-helper">
+                        <ui:VisualElement name="potion-help-icon" class="ov-helper-icon" picking-mode="Ignore" />
+                        <ui:Label name="potion-help-label" class="ov-helper-name" picking-mode="Ignore" />
+                    </ui:Button>
+                    <ui:Button name="potion-lesson-mixes" class="ov-helper">
+                        <ui:VisualElement name="potion-lesson-mixes-icon" class="ov-helper-icon" picking-mode="Ignore" />
+                        <ui:Label name="potion-lesson-mixes-label" class="ov-helper-name" picking-mode="Ignore" />
+                    </ui:Button>
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:VisualElement name="potion-bottle-board" class="entry-board ov-board" picking-mode="Ignore">
+                <ui:VisualElement class="ov-bar" picking-mode="Ignore">
+                    <ui:VisualElement class="ov-track" picking-mode="Ignore">
+                        <ui:VisualElement name="potion-bottle-track-0" class="ov-track-slot" picking-mode="Ignore"><ui:VisualElement name="potion-bottle-track-0-icon" class="ov-track-icon" picking-mode="Ignore" /><ui:Label name="potion-bottle-track-0-number" class="ov-track-number" picking-mode="Ignore" /></ui:VisualElement>
+                        <ui:VisualElement name="potion-bottle-track-1" class="ov-track-slot" picking-mode="Ignore"><ui:VisualElement name="potion-bottle-track-1-icon" class="ov-track-icon" picking-mode="Ignore" /><ui:Label name="potion-bottle-track-1-number" class="ov-track-number" picking-mode="Ignore" /></ui:VisualElement>
+                        <ui:VisualElement name="potion-bottle-track-2" class="ov-track-slot" picking-mode="Ignore"><ui:VisualElement name="potion-bottle-track-2-icon" class="ov-track-icon" picking-mode="Ignore" /><ui:Label name="potion-bottle-track-2-number" class="ov-track-number" picking-mode="Ignore" /></ui:VisualElement>
+                    </ui:VisualElement>
+                    <ui:Button name="potion-bottle-pause" class="ov-round"><ui:VisualElement name="potion-bottle-pause-icon" class="ov-round-icon" picking-mode="Ignore" /></ui:Button>
+                </ui:VisualElement>
+                <ui:VisualElement class="ov-title-box" picking-mode="Ignore">
+                    <ui:Label name="potion-bottle-heading" class="ov-title" picking-mode="Ignore" />
+                    <ui:Label name="potion-bottle-step" class="ov-stage" picking-mode="Ignore" />
+                </ui:VisualElement>
+                <ui:VisualElement class="ov-card ov-recipe" picking-mode="Ignore">
+                    <ui:VisualElement name="potion-bottle-jasper" class="ov-portrait" picking-mode="Ignore"><ui:VisualElement name="potion-bottle-jasper-ring" class="ov-ring" picking-mode="Ignore" /></ui:VisualElement>
+                    <ui:VisualElement class="ov-recipe-texts" picking-mode="Ignore">
+                        <ui:Label name="potion-bottle-goal" class="ov-recipe-name" picking-mode="Ignore" />
+                        <ui:Label name="potion-bottle-progress" class="ov-recipe-rule" picking-mode="Ignore" />
+                        <ui:VisualElement class="ov-recipe-chips" picking-mode="Ignore">
+                            <ui:VisualElement name="potion-bottle-chip-0" class="potion-chip potion-preview-chip ov-chip" picking-mode="Ignore"><ui:VisualElement class="potion-chip-sign" picking-mode="Ignore" /></ui:VisualElement>
+                            <ui:VisualElement name="potion-bottle-chip-1" class="potion-chip potion-preview-chip ov-chip" picking-mode="Ignore"><ui:VisualElement class="potion-chip-sign" picking-mode="Ignore" /></ui:VisualElement>
+                            <ui:VisualElement name="potion-bottle-chip-2" class="potion-chip potion-preview-chip ov-chip" picking-mode="Ignore"><ui:VisualElement class="potion-chip-sign" picking-mode="Ignore" /></ui:VisualElement>
+                            <ui:VisualElement name="potion-bottle-chip-3" class="potion-chip potion-preview-chip ov-chip" picking-mode="Ignore"><ui:VisualElement class="potion-chip-sign" picking-mode="Ignore" /></ui:VisualElement>
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+                </ui:VisualElement>
+                <ui:VisualElement class="potion-labels" picking-mode="Ignore">
+                    <ui:Label name="potion-bottle-vessel-0" class="potion-vessel-label" picking-mode="Ignore" />
+                    <ui:Label name="potion-bottle-vessel-1" class="potion-vessel-label" picking-mode="Ignore" />
+                    <ui:Label name="potion-bottle-vessel-2" class="potion-vessel-label" picking-mode="Ignore" />
+                    <ui:Label name="potion-bottle-vessel-3" class="potion-vessel-label" picking-mode="Ignore" />
+                </ui:VisualElement>
+                <ui:Label name="potion-bottle-instruction" class="potion-fallback hidden" picking-mode="Ignore" />
+                <ui:VisualElement name="potion-bottle-ring" class="potion-tap-ring hidden" picking-mode="Ignore" />
+                <ui:VisualElement name="potion-bottle-hand" class="potion-hand hidden" picking-mode="Ignore" />
+                <ui:VisualElement class="ov-helpers" picking-mode="Ignore">
+                    <ui:Button name="potion-bottle-undo" class="ov-helper">
+                        <ui:VisualElement name="potion-bottle-undo-icon" class="ov-helper-icon" picking-mode="Ignore" />
+                        <ui:Label name="potion-bottle-undo-label" class="ov-helper-name" picking-mode="Ignore" />
+                    </ui:Button>
+                    <ui:Button name="potion-bottle-help" class="ov-helper">
+                        <ui:VisualElement name="potion-bottle-help-icon" class="ov-helper-icon" picking-mode="Ignore" />
+                        <ui:Label name="potion-bottle-help-label" class="ov-helper-name" picking-mode="Ignore" />
+                    </ui:Button>
+                    <ui:Button name="potion-bottle-mixes" class="ov-helper">
+                        <ui:VisualElement name="potion-bottle-mixes-icon" class="ov-helper-icon" picking-mode="Ignore" />
+                        <ui:Label name="potion-bottle-mixes-label" class="ov-helper-name" picking-mode="Ignore" />
+                    </ui:Button>
+                </ui:VisualElement>
+                <ui:VisualElement name="potion-mixes" class="potion-mixes hidden">
+                    <ui:VisualElement name="potion-mixes-sheet" class="potion-panel potion-mixes-sheet" picking-mode="Ignore">
+                        <ui:Label name="potion-mixes-title" class="potion-mixes-title" picking-mode="Ignore" />
+                        <ui:Label name="potion-mixes-rule" class="potion-mixes-rule" picking-mode="Ignore" />
+                        <ui:VisualElement name="potion-mix-0" class="potion-mix-row" picking-mode="Ignore">
+                            <ui:VisualElement name="potion-mix-0-a" class="potion-chip" picking-mode="Ignore"><ui:VisualElement class="potion-chip-sign" picking-mode="Ignore" /></ui:VisualElement>
+                            <ui:Label class="potion-mix-op potion-mix-plus" picking-mode="Ignore" />
+                            <ui:VisualElement name="potion-mix-0-b" class="potion-chip" picking-mode="Ignore"><ui:VisualElement class="potion-chip-sign" picking-mode="Ignore" /></ui:VisualElement>
+                            <ui:Label class="potion-mix-op potion-mix-arrow" picking-mode="Ignore" />
+                            <ui:VisualElement name="potion-mix-0-c" class="potion-chip" picking-mode="Ignore"><ui:VisualElement class="potion-chip-sign" picking-mode="Ignore" /></ui:VisualElement>
+                            <ui:Label name="potion-mix-0-name" class="potion-mix-name" picking-mode="Ignore" />
+                        </ui:VisualElement>
+                        <ui:VisualElement name="potion-mix-1" class="potion-mix-row" picking-mode="Ignore">
+                            <ui:VisualElement name="potion-mix-1-a" class="potion-chip" picking-mode="Ignore"><ui:VisualElement class="potion-chip-sign" picking-mode="Ignore" /></ui:VisualElement>
+                            <ui:Label class="potion-mix-op potion-mix-plus" picking-mode="Ignore" />
+                            <ui:VisualElement name="potion-mix-1-b" class="potion-chip" picking-mode="Ignore"><ui:VisualElement class="potion-chip-sign" picking-mode="Ignore" /></ui:VisualElement>
+                            <ui:Label class="potion-mix-op potion-mix-arrow" picking-mode="Ignore" />
+                            <ui:VisualElement name="potion-mix-1-c" class="potion-chip" picking-mode="Ignore"><ui:VisualElement class="potion-chip-sign" picking-mode="Ignore" /></ui:VisualElement>
+                            <ui:Label name="potion-mix-1-name" class="potion-mix-name" picking-mode="Ignore" />
+                        </ui:VisualElement>
+                        <ui:VisualElement name="potion-mix-2" class="potion-mix-row" picking-mode="Ignore">
+                            <ui:VisualElement name="potion-mix-2-a" class="potion-chip" picking-mode="Ignore"><ui:VisualElement class="potion-chip-sign" picking-mode="Ignore" /></ui:VisualElement>
+                            <ui:Label class="potion-mix-op potion-mix-plus" picking-mode="Ignore" />
+                            <ui:VisualElement name="potion-mix-2-b" class="potion-chip" picking-mode="Ignore"><ui:VisualElement class="potion-chip-sign" picking-mode="Ignore" /></ui:VisualElement>
+                            <ui:Label class="potion-mix-op potion-mix-arrow" picking-mode="Ignore" />
+                            <ui:VisualElement name="potion-mix-2-c" class="potion-chip" picking-mode="Ignore"><ui:VisualElement class="potion-chip-sign" picking-mode="Ignore" /></ui:VisualElement>
+                            <ui:Label name="potion-mix-2-name" class="potion-mix-name" picking-mode="Ignore" />
+                        </ui:VisualElement>
+                        <ui:Label name="potion-mixes-yield" class="potion-mixes-yield" picking-mode="Ignore" />
+                        <ui:Button name="potion-mixes-close" class="entry-button potion-flow-button potion-mixes-close">
+                            <ui:VisualElement class="entry-skin potion-skin-secondary" picking-mode="Ignore">
+                                <ui:Label name="potion-mixes-close-label" class="entry-button-label entry-light potion-small-label" picking-mode="Ignore" />
+                            </ui:VisualElement>
+                        </ui:Button>
+                    </ui:VisualElement>
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:VisualElement name="potion-cauldron-board" class="entry-board ov-board" picking-mode="Ignore">
+                <ui:VisualElement class="ov-bar" picking-mode="Ignore">
+                    <ui:VisualElement class="ov-track" picking-mode="Ignore">
+                        <ui:VisualElement name="potion-cauldron-track-0" class="ov-track-slot" picking-mode="Ignore"><ui:VisualElement name="potion-cauldron-track-0-icon" class="ov-track-icon" picking-mode="Ignore" /><ui:Label name="potion-cauldron-track-0-number" class="ov-track-number" picking-mode="Ignore" /></ui:VisualElement>
+                        <ui:VisualElement name="potion-cauldron-track-1" class="ov-track-slot" picking-mode="Ignore"><ui:VisualElement name="potion-cauldron-track-1-icon" class="ov-track-icon" picking-mode="Ignore" /><ui:Label name="potion-cauldron-track-1-number" class="ov-track-number" picking-mode="Ignore" /></ui:VisualElement>
+                        <ui:VisualElement name="potion-cauldron-track-2" class="ov-track-slot" picking-mode="Ignore"><ui:VisualElement name="potion-cauldron-track-2-icon" class="ov-track-icon" picking-mode="Ignore" /><ui:Label name="potion-cauldron-track-2-number" class="ov-track-number" picking-mode="Ignore" /></ui:VisualElement>
+                    </ui:VisualElement>
+                    <ui:Button name="potion-cauldron-pause" class="ov-round"><ui:VisualElement name="potion-cauldron-pause-icon" class="ov-round-icon" picking-mode="Ignore" /></ui:Button>
+                </ui:VisualElement>
+                <ui:VisualElement class="ov-title-box" picking-mode="Ignore">
+                    <ui:Label name="potion-cauldron-heading" class="ov-title" picking-mode="Ignore" />
+                    <ui:Label name="potion-cauldron-step" class="ov-stage" picking-mode="Ignore" />
+                </ui:VisualElement>
+                <ui:VisualElement class="ov-card ov-recipe" picking-mode="Ignore">
+                    <ui:VisualElement name="potion-cauldron-jasper" class="ov-portrait" picking-mode="Ignore"><ui:VisualElement name="potion-cauldron-jasper-ring" class="ov-ring" picking-mode="Ignore" /></ui:VisualElement>
+                    <ui:VisualElement class="ov-recipe-texts" picking-mode="Ignore">
+                        <ui:Label name="potion-cauldron-goal" class="ov-recipe-name" picking-mode="Ignore" />
+                        <ui:Label name="potion-cauldron-progress" class="ov-recipe-rule" picking-mode="Ignore" />
+                        <ui:VisualElement class="ov-recipe-chips" picking-mode="Ignore">
+                            <ui:VisualElement name="potion-cauldron-chip-0" class="potion-chip potion-preview-chip ov-chip" picking-mode="Ignore"><ui:VisualElement class="potion-chip-sign" picking-mode="Ignore" /></ui:VisualElement>
+                            <ui:VisualElement name="potion-cauldron-chip-1" class="potion-chip potion-preview-chip ov-chip" picking-mode="Ignore"><ui:VisualElement class="potion-chip-sign" picking-mode="Ignore" /></ui:VisualElement>
+                            <ui:VisualElement name="potion-cauldron-chip-2" class="potion-chip potion-preview-chip ov-chip" picking-mode="Ignore"><ui:VisualElement class="potion-chip-sign" picking-mode="Ignore" /></ui:VisualElement>
+                            <ui:VisualElement name="potion-cauldron-chip-3" class="potion-chip potion-preview-chip ov-chip" picking-mode="Ignore"><ui:VisualElement class="potion-chip-sign" picking-mode="Ignore" /></ui:VisualElement>
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+                </ui:VisualElement>
+                <ui:VisualElement name="potion-cauldron-preview" class="ov-card ov-tip hidden" picking-mode="Ignore">
+                    <ui:VisualElement name="potion-cauldron-tip-jasper" class="ov-portrait ov-portrait-small" picking-mode="Ignore"><ui:VisualElement name="potion-cauldron-tip-jasper-ring" class="ov-ring" picking-mode="Ignore" /></ui:VisualElement>
+                    <ui:VisualElement class="ov-tip-body" picking-mode="Ignore">
+                        <ui:Label name="potion-cauldron-preview-words" class="ov-tip-words" picking-mode="Ignore" />
+                        <ui:VisualElement class="ov-forecast" picking-mode="Ignore">
+                            <ui:VisualElement name="potion-cauldron-preview-a" class="potion-chip potion-preview-chip ov-chip" picking-mode="Ignore"><ui:VisualElement class="potion-chip-sign" picking-mode="Ignore" /></ui:VisualElement>
+                            <ui:Label class="ov-op potion-mix-plus" picking-mode="Ignore" />
+                            <ui:VisualElement name="potion-cauldron-preview-b" class="potion-chip potion-preview-chip ov-chip" picking-mode="Ignore"><ui:VisualElement class="potion-chip-sign" picking-mode="Ignore" /></ui:VisualElement>
+                            <ui:Label class="ov-op potion-mix-arrow" picking-mode="Ignore" />
+                            <ui:VisualElement name="potion-cauldron-preview-c" class="potion-chip potion-preview-chip ov-chip" picking-mode="Ignore"><ui:VisualElement class="potion-chip-sign" picking-mode="Ignore" /></ui:VisualElement>
+                            <ui:Label name="potion-cauldron-preview-amount" class="ov-op ov-amount" picking-mode="Ignore" />
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+                </ui:VisualElement>
+                <ui:VisualElement class="potion-labels" picking-mode="Ignore">
+                    <ui:Label name="potion-cauldron-vessel-0" class="potion-vessel-label" picking-mode="Ignore" />
+                    <ui:Label name="potion-cauldron-vessel-1" class="potion-vessel-label" picking-mode="Ignore" />
+                    <ui:Label name="potion-cauldron-vessel-2" class="potion-vessel-label" picking-mode="Ignore" />
+                    <ui:Label name="potion-cauldron-vessel-3" class="potion-vessel-label" picking-mode="Ignore" />
+                </ui:VisualElement>
+                <ui:Label name="potion-cauldron-instruction" class="potion-fallback hidden" picking-mode="Ignore" />
+                <ui:VisualElement class="ov-helpers" picking-mode="Ignore">
+                    <ui:Button name="potion-cauldron-undo" class="ov-helper">
+                        <ui:VisualElement name="potion-cauldron-undo-icon" class="ov-helper-icon" picking-mode="Ignore" />
+                        <ui:Label name="potion-cauldron-undo-label" class="ov-helper-name" picking-mode="Ignore" />
+                    </ui:Button>
+                    <ui:Button name="potion-cauldron-help" class="ov-helper">
+                        <ui:VisualElement name="potion-cauldron-help-icon" class="ov-helper-icon" picking-mode="Ignore" />
+                        <ui:Label name="potion-cauldron-help-label" class="ov-helper-name" picking-mode="Ignore" />
+                    </ui:Button>
+                    <ui:Button name="potion-cauldron-mixes" class="ov-helper">
+                        <ui:VisualElement name="potion-cauldron-mixes-icon" class="ov-helper-icon" picking-mode="Ignore" />
+                        <ui:Label name="potion-cauldron-mixes-label" class="ov-helper-name" picking-mode="Ignore" />
+                    </ui:Button>
+                </ui:VisualElement>
+                <ui:VisualElement name="potion-cauldron-ring" class="potion-tap-ring hidden" picking-mode="Ignore" />
+                <ui:VisualElement name="potion-cauldron-hand" class="potion-hand hidden" picking-mode="Ignore" />
+                <ui:VisualElement name="potion-cauldron-sheet" class="potion-mixes hidden">
+                    <ui:VisualElement class="potion-panel potion-mixes-sheet" picking-mode="Ignore">
+                        <ui:Label name="potion-cauldron-sheet-title" class="potion-mixes-title" picking-mode="Ignore" />
+                        <ui:Label name="potion-cauldron-sheet-rule" class="potion-mixes-rule" picking-mode="Ignore" />
+                        <ui:VisualElement name="potion-cauldron-mix-0" class="potion-mix-row" picking-mode="Ignore">
+                            <ui:VisualElement name="potion-cauldron-mix-0-a" class="potion-chip" picking-mode="Ignore"><ui:VisualElement class="potion-chip-sign" picking-mode="Ignore" /></ui:VisualElement>
+                            <ui:Label class="potion-mix-op potion-mix-plus" picking-mode="Ignore" />
+                            <ui:VisualElement name="potion-cauldron-mix-0-b" class="potion-chip" picking-mode="Ignore"><ui:VisualElement class="potion-chip-sign" picking-mode="Ignore" /></ui:VisualElement>
+                            <ui:Label class="potion-mix-op potion-mix-arrow" picking-mode="Ignore" />
+                            <ui:VisualElement name="potion-cauldron-mix-0-c" class="potion-chip" picking-mode="Ignore"><ui:VisualElement class="potion-chip-sign" picking-mode="Ignore" /></ui:VisualElement>
+                            <ui:Label name="potion-cauldron-mix-0-name" class="potion-mix-name" picking-mode="Ignore" />
+                        </ui:VisualElement>
+                        <ui:VisualElement name="potion-cauldron-mix-1" class="potion-mix-row" picking-mode="Ignore">
+                            <ui:VisualElement name="potion-cauldron-mix-1-a" class="potion-chip" picking-mode="Ignore"><ui:VisualElement class="potion-chip-sign" picking-mode="Ignore" /></ui:VisualElement>
+                            <ui:Label class="potion-mix-op potion-mix-plus" picking-mode="Ignore" />
+                            <ui:VisualElement name="potion-cauldron-mix-1-b" class="potion-chip" picking-mode="Ignore"><ui:VisualElement class="potion-chip-sign" picking-mode="Ignore" /></ui:VisualElement>
+                            <ui:Label class="potion-mix-op potion-mix-arrow" picking-mode="Ignore" />
+                            <ui:VisualElement name="potion-cauldron-mix-1-c" class="potion-chip" picking-mode="Ignore"><ui:VisualElement class="potion-chip-sign" picking-mode="Ignore" /></ui:VisualElement>
+                            <ui:Label name="potion-cauldron-mix-1-name" class="potion-mix-name" picking-mode="Ignore" />
+                        </ui:VisualElement>
+                        <ui:VisualElement name="potion-cauldron-mix-2" class="potion-mix-row" picking-mode="Ignore">
+                            <ui:VisualElement name="potion-cauldron-mix-2-a" class="potion-chip" picking-mode="Ignore"><ui:VisualElement class="potion-chip-sign" picking-mode="Ignore" /></ui:VisualElement>
+                            <ui:Label class="potion-mix-op potion-mix-plus" picking-mode="Ignore" />
+                            <ui:VisualElement name="potion-cauldron-mix-2-b" class="potion-chip" picking-mode="Ignore"><ui:VisualElement class="potion-chip-sign" picking-mode="Ignore" /></ui:VisualElement>
+                            <ui:Label class="potion-mix-op potion-mix-arrow" picking-mode="Ignore" />
+                            <ui:VisualElement name="potion-cauldron-mix-2-c" class="potion-chip" picking-mode="Ignore"><ui:VisualElement class="potion-chip-sign" picking-mode="Ignore" /></ui:VisualElement>
+                            <ui:Label name="potion-cauldron-mix-2-name" class="potion-mix-name" picking-mode="Ignore" />
+                        </ui:VisualElement>
+                        <ui:Label name="potion-cauldron-sheet-yield" class="potion-mixes-yield" picking-mode="Ignore" />
+                        <ui:Button name="potion-cauldron-sheet-learned" class="entry-button potion-flow-button potion-mixes-close">
+                            <ui:VisualElement class="entry-skin potion-skin-primary" picking-mode="Ignore">
+                                <ui:Label name="potion-cauldron-sheet-learned-label" class="entry-button-label entry-ink potion-small-label" picking-mode="Ignore" />
+                            </ui:VisualElement>
+                        </ui:Button>
+                        <ui:Button name="potion-cauldron-sheet-close" class="entry-button potion-flow-button potion-mixes-close">
+                            <ui:VisualElement class="entry-skin potion-skin-secondary" picking-mode="Ignore">
+                                <ui:Label name="potion-cauldron-sheet-close-label" class="entry-button-label entry-light potion-small-label" picking-mode="Ignore" />
+                            </ui:VisualElement>
+                        </ui:Button>
+                    </ui:VisualElement>
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:VisualElement name="potion-order-board" class="entry-board ov-board" picking-mode="Ignore">
+                <ui:VisualElement name="potion-order-fx-back" class="ov-fill" picking-mode="Ignore" />
+                <ui:VisualElement class="ov-bar" picking-mode="Ignore">
+                    <ui:VisualElement class="ov-track" picking-mode="Ignore">
+                        <ui:VisualElement name="potion-order-track-0" class="ov-track-slot" picking-mode="Ignore"><ui:VisualElement name="potion-order-track-0-icon" class="ov-track-icon" picking-mode="Ignore" /><ui:Label name="potion-order-track-0-number" class="ov-track-number" picking-mode="Ignore" /></ui:VisualElement>
+                        <ui:VisualElement name="potion-order-track-1" class="ov-track-slot" picking-mode="Ignore"><ui:VisualElement name="potion-order-track-1-icon" class="ov-track-icon" picking-mode="Ignore" /><ui:Label name="potion-order-track-1-number" class="ov-track-number" picking-mode="Ignore" /></ui:VisualElement>
+                        <ui:VisualElement name="potion-order-track-2" class="ov-track-slot" picking-mode="Ignore"><ui:VisualElement name="potion-order-track-2-icon" class="ov-track-icon" picking-mode="Ignore" /><ui:Label name="potion-order-track-2-number" class="ov-track-number" picking-mode="Ignore" /></ui:VisualElement>
+                    </ui:VisualElement>
+                    <ui:Button name="potion-order-pause" class="ov-round"><ui:VisualElement name="potion-order-pause-icon" class="ov-round-icon" picking-mode="Ignore" /></ui:Button>
+                </ui:VisualElement>
+                <ui:VisualElement class="ov-title-box" picking-mode="Ignore">
+                    <ui:Label name="potion-order-heading" class="ov-title" picking-mode="Ignore" />
+                    <ui:Label name="potion-order-stage" class="ov-stage" picking-mode="Ignore" />
+                </ui:VisualElement>
+                <ui:VisualElement class="ov-card ov-recipe" picking-mode="Ignore">
+                    <ui:VisualElement name="potion-order-tobias" class="ov-portrait" picking-mode="Ignore"><ui:VisualElement name="potion-order-tobias-ring" class="ov-ring" picking-mode="Ignore" /></ui:VisualElement>
+                    <ui:VisualElement class="ov-recipe-texts" picking-mode="Ignore">
+                        <ui:Label name="potion-order-goal" class="ov-recipe-name" picking-mode="Ignore" />
+                        <ui:Label name="potion-order-goal-rule" class="ov-recipe-rule" picking-mode="Ignore" />
+                        <ui:VisualElement class="potion-order-recipe ov-recipe-chips" picking-mode="Ignore">
+                            <ui:VisualElement name="potion-order-chip-0" class="potion-chip potion-preview-chip ov-chip" picking-mode="Ignore"><ui:VisualElement class="potion-chip-sign" picking-mode="Ignore" /></ui:VisualElement>
+                            <ui:VisualElement name="potion-order-chip-1" class="potion-chip potion-preview-chip ov-chip" picking-mode="Ignore"><ui:VisualElement class="potion-chip-sign" picking-mode="Ignore" /></ui:VisualElement>
+                            <ui:VisualElement name="potion-order-chip-2" class="potion-chip potion-preview-chip ov-chip" picking-mode="Ignore"><ui:VisualElement class="potion-chip-sign" picking-mode="Ignore" /></ui:VisualElement>
+                            <ui:VisualElement name="potion-order-chip-3" class="potion-chip potion-preview-chip ov-chip" picking-mode="Ignore"><ui:VisualElement class="potion-chip-sign" picking-mode="Ignore" /></ui:VisualElement>
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+                </ui:VisualElement>
+                <ui:VisualElement name="potion-order-notice" class="ov-card ov-tip hidden" picking-mode="Ignore">
+                    <ui:VisualElement name="potion-order-jasper" class="ov-portrait ov-portrait-small" picking-mode="Ignore"><ui:VisualElement name="potion-order-jasper-ring" class="ov-ring" picking-mode="Ignore" /></ui:VisualElement>
+                    <ui:VisualElement class="ov-tip-body" picking-mode="Ignore">
+                        <ui:Label name="potion-order-notice-words" class="ov-tip-words" picking-mode="Ignore" />
+                        <ui:VisualElement name="potion-order-forecast" class="ov-forecast" picking-mode="Ignore">
+                            <ui:VisualElement name="potion-order-forecast-a" class="potion-chip potion-preview-chip ov-chip" picking-mode="Ignore"><ui:VisualElement class="potion-chip-sign" picking-mode="Ignore" /></ui:VisualElement>
+                            <ui:Label name="potion-order-forecast-plus" class="ov-op potion-mix-plus" picking-mode="Ignore" />
+                            <ui:VisualElement name="potion-order-forecast-b" class="potion-chip potion-preview-chip ov-chip" picking-mode="Ignore"><ui:VisualElement class="potion-chip-sign" picking-mode="Ignore" /></ui:VisualElement>
+                            <ui:Label name="potion-order-forecast-arrow" class="ov-op potion-mix-arrow" picking-mode="Ignore" />
+                            <ui:VisualElement name="potion-order-forecast-c" class="potion-chip potion-preview-chip ov-chip" picking-mode="Ignore"><ui:VisualElement class="potion-chip-sign" picking-mode="Ignore" /></ui:VisualElement>
+                            <ui:Label name="potion-order-forecast-amount" class="ov-op ov-amount" picking-mode="Ignore" />
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+                </ui:VisualElement>
+                <ui:VisualElement class="ov-helpers" picking-mode="Ignore">
+                    <ui:Button name="potion-order-undo" class="ov-helper">
+                        <ui:VisualElement name="potion-order-undo-icon" class="ov-helper-icon" picking-mode="Ignore" />
+                        <ui:Label name="potion-order-undo-label" class="ov-helper-name" picking-mode="Ignore" />
+                    </ui:Button>
+                    <ui:Button name="potion-order-hint" class="ov-helper">
+                        <ui:VisualElement name="potion-order-hint-icon" class="ov-helper-icon" picking-mode="Ignore" />
+                        <ui:Label name="potion-order-hint-label" class="ov-helper-name" picking-mode="Ignore" />
+                        <ui:VisualElement name="potion-order-hint-badge" class="ov-badge" picking-mode="Ignore"><ui:Label name="potion-order-hint-count" class="ov-badge-text" picking-mode="Ignore" /></ui:VisualElement>
+                    </ui:Button>
+                    <ui:Button name="potion-order-mixes" class="ov-helper">
+                        <ui:VisualElement name="potion-order-mixes-icon" class="ov-helper-icon" picking-mode="Ignore" />
+                        <ui:Label name="potion-order-mixes-label" class="ov-helper-name" picking-mode="Ignore" />
+                    </ui:Button>
+                </ui:VisualElement>
+                <ui:VisualElement name="potion-order-ring" class="potion-tap-ring hidden" picking-mode="Ignore" />
+                <ui:VisualElement name="potion-order-hand" class="potion-hand hidden" picking-mode="Ignore" />
+                <ui:Label name="potion-order-instruction" class="potion-fallback hidden" picking-mode="Ignore" />
+                <ui:VisualElement name="potion-order-fx" class="ov-fill" picking-mode="Ignore" />
+                <ui:VisualElement name="potion-order-done" class="ov-done hidden" picking-mode="Ignore">
+                    <ui:VisualElement class="ov-card ov-done-card" picking-mode="Ignore">
+                        <ui:VisualElement name="potion-order-done-seal" class="ov-seal" picking-mode="Ignore" />
+                        <ui:Label name="potion-order-done-words" class="ov-done-words" picking-mode="Ignore" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+                <ui:VisualElement name="potion-order-sheet" class="potion-mixes hidden">
+                    <ui:VisualElement class="potion-panel potion-mixes-sheet" picking-mode="Ignore">
+                        <ui:Label name="potion-order-sheet-title" class="potion-mixes-title" picking-mode="Ignore" />
+                        <ui:Label name="potion-order-sheet-rule" class="potion-mixes-rule" picking-mode="Ignore" />
+                        <ui:VisualElement name="potion-order-mix-0" class="potion-mix-row" picking-mode="Ignore">
+                            <ui:VisualElement name="potion-order-mix-0-a" class="potion-chip" picking-mode="Ignore"><ui:VisualElement class="potion-chip-sign" picking-mode="Ignore" /></ui:VisualElement>
+                            <ui:Label class="potion-mix-op potion-mix-plus" picking-mode="Ignore" />
+                            <ui:VisualElement name="potion-order-mix-0-b" class="potion-chip" picking-mode="Ignore"><ui:VisualElement class="potion-chip-sign" picking-mode="Ignore" /></ui:VisualElement>
+                            <ui:Label class="potion-mix-op potion-mix-arrow" picking-mode="Ignore" />
+                            <ui:VisualElement name="potion-order-mix-0-c" class="potion-chip" picking-mode="Ignore"><ui:VisualElement class="potion-chip-sign" picking-mode="Ignore" /></ui:VisualElement>
+                            <ui:Label name="potion-order-mix-0-name" class="potion-mix-name" picking-mode="Ignore" />
+                        </ui:VisualElement>
+                        <ui:VisualElement name="potion-order-mix-1" class="potion-mix-row" picking-mode="Ignore">
+                            <ui:VisualElement name="potion-order-mix-1-a" class="potion-chip" picking-mode="Ignore"><ui:VisualElement class="potion-chip-sign" picking-mode="Ignore" /></ui:VisualElement>
+                            <ui:Label class="potion-mix-op potion-mix-plus" picking-mode="Ignore" />
+                            <ui:VisualElement name="potion-order-mix-1-b" class="potion-chip" picking-mode="Ignore"><ui:VisualElement class="potion-chip-sign" picking-mode="Ignore" /></ui:VisualElement>
+                            <ui:Label class="potion-mix-op potion-mix-arrow" picking-mode="Ignore" />
+                            <ui:VisualElement name="potion-order-mix-1-c" class="potion-chip" picking-mode="Ignore"><ui:VisualElement class="potion-chip-sign" picking-mode="Ignore" /></ui:VisualElement>
+                            <ui:Label name="potion-order-mix-1-name" class="potion-mix-name" picking-mode="Ignore" />
+                        </ui:VisualElement>
+                        <ui:VisualElement name="potion-order-mix-2" class="potion-mix-row" picking-mode="Ignore">
+                            <ui:VisualElement name="potion-order-mix-2-a" class="potion-chip" picking-mode="Ignore"><ui:VisualElement class="potion-chip-sign" picking-mode="Ignore" /></ui:VisualElement>
+                            <ui:Label class="potion-mix-op potion-mix-plus" picking-mode="Ignore" />
+                            <ui:VisualElement name="potion-order-mix-2-b" class="potion-chip" picking-mode="Ignore"><ui:VisualElement class="potion-chip-sign" picking-mode="Ignore" /></ui:VisualElement>
+                            <ui:Label class="potion-mix-op potion-mix-arrow" picking-mode="Ignore" />
+                            <ui:VisualElement name="potion-order-mix-2-c" class="potion-chip" picking-mode="Ignore"><ui:VisualElement class="potion-chip-sign" picking-mode="Ignore" /></ui:VisualElement>
+                            <ui:Label name="potion-order-mix-2-name" class="potion-mix-name" picking-mode="Ignore" />
+                        </ui:VisualElement>
+                        <ui:Label name="potion-order-sheet-yield" class="potion-mixes-yield" picking-mode="Ignore" />
+                        <ui:Button name="potion-order-sheet-close" class="entry-button potion-flow-button potion-mixes-close">
+                            <ui:VisualElement class="entry-skin potion-skin-secondary" picking-mode="Ignore">
+                                <ui:Label name="potion-order-sheet-close-label" class="entry-button-label entry-light potion-small-label" picking-mode="Ignore" />
+                            </ui:VisualElement>
+                        </ui:Button>
+                    </ui:VisualElement>
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:VisualElement name="potion-batch-board" class="entry-board ov-board" picking-mode="Ignore">
+                <ui:VisualElement name="potion-batch-fx-back" class="ov-fill" picking-mode="Ignore" />
+                <ui:Label name="potion-batch-title" class="ov-big-title ov-batch-title" picking-mode="Ignore" />
+                <ui:VisualElement class="ov-tag-row ov-batch-tag" picking-mode="Ignore"><ui:Label name="potion-batch-stage" class="ov-stage" picking-mode="Ignore" /></ui:VisualElement>
+                <ui:VisualElement class="ov-stars ov-batch-stars" picking-mode="Ignore">
+                    <ui:VisualElement name="potion-batch-star-0" class="ov-medal" picking-mode="Ignore"><ui:VisualElement class="ov-medal-disc" picking-mode="Ignore" /><ui:VisualElement name="potion-batch-star-0-image" class="ov-medal-star" picking-mode="Ignore" /><ui:VisualElement class="ov-medal-ring" picking-mode="Ignore" /></ui:VisualElement>
+                    <ui:VisualElement name="potion-batch-star-1" class="ov-medal ov-medal-big" picking-mode="Ignore"><ui:VisualElement class="ov-medal-disc" picking-mode="Ignore" /><ui:VisualElement name="potion-batch-star-1-image" class="ov-medal-star" picking-mode="Ignore" /><ui:VisualElement class="ov-medal-ring" picking-mode="Ignore" /></ui:VisualElement>
+                    <ui:VisualElement name="potion-batch-star-2" class="ov-medal" picking-mode="Ignore"><ui:VisualElement class="ov-medal-disc" picking-mode="Ignore" /><ui:VisualElement name="potion-batch-star-2-image" class="ov-medal-star" picking-mode="Ignore" /><ui:VisualElement class="ov-medal-ring" picking-mode="Ignore" /></ui:VisualElement>
+                </ui:VisualElement>
+                <ui:VisualElement name="potion-batch-vial" class="ov-batch-vial" picking-mode="Ignore" />
+                <ui:VisualElement name="potion-batch-fx" class="ov-fill" picking-mode="Ignore" />
+                <ui:VisualElement class="ov-card ov-batch-card" picking-mode="Ignore">
+                    <ui:Label name="potion-batch-count" class="ov-card-heading" picking-mode="Ignore" />
+                    <ui:VisualElement class="ov-track ov-card-track" picking-mode="Ignore">
+                        <ui:VisualElement name="potion-batch-slot-0" class="ov-track-slot" picking-mode="Ignore"><ui:VisualElement name="potion-batch-slot-0-icon" class="ov-track-icon" picking-mode="Ignore" /></ui:VisualElement>
+                        <ui:VisualElement name="potion-batch-slot-1" class="ov-track-slot" picking-mode="Ignore"><ui:VisualElement name="potion-batch-slot-1-icon" class="ov-track-icon" picking-mode="Ignore" /></ui:VisualElement>
+                        <ui:VisualElement name="potion-batch-slot-2" class="ov-track-slot" picking-mode="Ignore"><ui:VisualElement name="potion-batch-slot-2-icon" class="ov-track-icon" picking-mode="Ignore" /></ui:VisualElement>
+                    </ui:VisualElement>
+                    <ui:Label name="potion-batch-note" class="ov-card-note" picking-mode="Ignore" />
+                    <ui:Button name="potion-batch-main" class="ov-btn ov-btn-primary"><ui:Label name="potion-batch-main-label" class="ov-btn-label" picking-mode="Ignore" /></ui:Button>
+                    <ui:Button name="potion-batch-home" class="ov-btn ov-btn-small"><ui:Label name="potion-batch-home-label" class="ov-btn-label" picking-mode="Ignore" /></ui:Button>
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:VisualElement name="potion-ritual-board" class="entry-board ov-board" picking-mode="Ignore">
+                <ui:VisualElement name="potion-ritual-fx-back" class="ov-fill" picking-mode="Ignore" />
+                <ui:VisualElement name="potion-ritual-dim" class="ov-dim" picking-mode="Ignore" />
+                <ui:VisualElement name="potion-ritual-spell-touch" class="ov-fill hidden" />
+                <ui:VisualElement class="ov-bar ov-bar-right" picking-mode="Ignore">
+                    <ui:Button name="potion-ritual-pause" class="ov-round"><ui:VisualElement name="potion-ritual-pause-icon" class="ov-round-icon" picking-mode="Ignore" /></ui:Button>
+                </ui:VisualElement>
+                <ui:VisualElement name="potion-ritual-head" class="ov-title-box" picking-mode="Ignore">
+                    <ui:Label name="potion-ritual-title" class="ov-title" picking-mode="Ignore" />
+                    <ui:Label name="potion-ritual-count" class="ov-stage" picking-mode="Ignore" />
+                </ui:VisualElement>
+                <ui:VisualElement name="potion-ritual-tip" class="ov-card ov-tip ov-ritual-tip" picking-mode="Ignore">
+                    <ui:VisualElement name="potion-ritual-jasper" class="ov-portrait ov-portrait-small" picking-mode="Ignore"><ui:VisualElement name="potion-ritual-jasper-ring" class="ov-ring" picking-mode="Ignore" /></ui:VisualElement>
+                    <ui:VisualElement class="ov-tip-body" picking-mode="Ignore"><ui:Label name="potion-ritual-words" class="ov-tip-words" picking-mode="Ignore" /></ui:VisualElement>
+                </ui:VisualElement>
+                <ui:VisualElement name="potion-ritual-stage" class="ov-ritual-stage" picking-mode="Ignore">
+                    <ui:VisualElement name="potion-ritual-stage-back" class="ov-fill" picking-mode="Ignore" />
+                    <ui:Button name="potion-ritual-bowl" class="ov-cauldron" />
+                    <ui:VisualElement name="potion-ritual-brew" class="ov-brew" picking-mode="Ignore" />
+                    <ui:VisualElement name="potion-ritual-stage-front" class="ov-fill" picking-mode="Ignore" />
+                </ui:VisualElement>
+                <ui:VisualElement name="potion-ritual-spell-sign" class="ov-fill hidden" picking-mode="Ignore" />
+                <ui:VisualElement name="potion-ritual-stream" class="ov-stream hidden" picking-mode="Ignore" />
+                <ui:VisualElement name="potion-ritual-line" class="ov-fill hidden" picking-mode="Ignore" />
+                <ui:VisualElement name="potion-ritual-drop" class="ov-drop hidden" picking-mode="Ignore" />
+                <ui:VisualElement class="ov-shelf" picking-mode="Ignore">
+                    <ui:VisualElement class="ov-place" picking-mode="Ignore">
+                        <ui:VisualElement name="potion-ritual-check-0" class="ov-check hidden" picking-mode="Ignore"><ui:Label name="potion-ritual-check-0-mark" class="ov-check-mark" picking-mode="Ignore" /></ui:VisualElement>
+                        <ui:Button name="potion-ritual-vial-0" class="ov-vial" />
+                        <ui:Label name="potion-ritual-label-0" class="ov-place-label" picking-mode="Ignore" />
+                    </ui:VisualElement>
+                    <ui:VisualElement class="ov-place" picking-mode="Ignore">
+                        <ui:VisualElement name="potion-ritual-check-1" class="ov-check hidden" picking-mode="Ignore"><ui:Label name="potion-ritual-check-1-mark" class="ov-check-mark" picking-mode="Ignore" /></ui:VisualElement>
+                        <ui:Button name="potion-ritual-vial-1" class="ov-vial" />
+                        <ui:Label name="potion-ritual-label-1" class="ov-place-label" picking-mode="Ignore" />
+                    </ui:VisualElement>
+                    <ui:VisualElement class="ov-place" picking-mode="Ignore">
+                        <ui:VisualElement name="potion-ritual-check-2" class="ov-check hidden" picking-mode="Ignore"><ui:Label name="potion-ritual-check-2-mark" class="ov-check-mark" picking-mode="Ignore" /></ui:VisualElement>
+                        <ui:Button name="potion-ritual-vial-2" class="ov-vial" />
+                        <ui:Label name="potion-ritual-label-2" class="ov-place-label" picking-mode="Ignore" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+                <ui:VisualElement name="potion-ritual-light" class="ov-rays hidden" picking-mode="Ignore" />
+                <ui:VisualElement name="potion-ritual-glow" class="ov-glow hidden" picking-mode="Ignore" />
+                <ui:VisualElement name="potion-ritual-final" class="ov-final hidden" picking-mode="Ignore" />
+                <ui:VisualElement name="potion-ritual-fx" class="ov-fill" picking-mode="Ignore" />
+                <ui:Label name="potion-ritual-reveal-title" class="ov-big-title ov-reveal-title hidden" picking-mode="Ignore" />
+                <ui:VisualElement name="potion-ritual-reveal-tag" class="ov-tag-row ov-reveal-tag hidden" picking-mode="Ignore"><ui:Label name="potion-ritual-reveal-words" class="ov-stage" picking-mode="Ignore" /></ui:VisualElement>
+                <ui:Label name="potion-ritual-spell-title" class="ov-big-title ov-reveal-title hidden" picking-mode="Ignore" />
+                <ui:VisualElement name="potion-ritual-spell-tag" class="ov-tag-row ov-reveal-tag hidden" picking-mode="Ignore"><ui:Label name="potion-ritual-spell-words" class="ov-stage" picking-mode="Ignore" /></ui:VisualElement>
+                <ui:VisualElement name="potion-ritual-spell-signs" class="ov-spell-signs hidden" picking-mode="Ignore" />
+                <ui:VisualElement name="potion-ritual-gauge" class="ov-gauge hidden" picking-mode="Ignore">
+                    <ui:Label name="potion-ritual-gauge-label" class="ov-gauge-label" picking-mode="Ignore" />
+                    <ui:VisualElement name="potion-ritual-gauge-glass" class="ov-gauge-glass" picking-mode="Ignore" />
+                </ui:VisualElement>
+                <ui:VisualElement name="potion-ritual-ring" class="potion-tap-ring hidden" picking-mode="Ignore" />
+                <ui:VisualElement name="potion-ritual-hand" class="potion-hand hidden" picking-mode="Ignore" />
+            </ui:VisualElement>
+            <ui:VisualElement name="potion-card-board" class="entry-board" picking-mode="Ignore">
+                <ui:VisualElement class="potion-column potion-card-column" picking-mode="Ignore">
+                    <ui:Label name="potion-card-title" class="potion-column-title" picking-mode="Ignore" />
+                    <ui:VisualElement name="potion-card-jasper" class="potion-portrait" picking-mode="Ignore">
+                        <ui:VisualElement name="potion-card-ribbon-row" class="potion-ribbon-row hidden" picking-mode="Ignore">
+                            <ui:VisualElement name="potion-card-ribbon" class="potion-ribbon" picking-mode="Ignore">
+                                <ui:Label name="potion-card-ribbon-text" class="potion-ribbon-text" picking-mode="Ignore" />
+                            </ui:VisualElement>
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+                    <ui:VisualElement name="potion-card-novelty" class="potion-novelty hidden" picking-mode="Ignore">
+                        <ui:VisualElement name="potion-card-novelty-icon" class="potion-novelty-icon" picking-mode="Ignore" />
+                        <ui:Label name="potion-card-novelty-text" class="potion-novelty-text" picking-mode="Ignore" />
+                    </ui:VisualElement>
+                    <ui:VisualElement class="potion-panel potion-speech-panel" picking-mode="Ignore">
+                        <ui:Label name="potion-card-text" class="potion-speech" picking-mode="Ignore" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+                <ui:Button name="potion-card-main" class="entry-button potion-wide-main">
+                    <ui:VisualElement class="entry-skin potion-skin-primary" picking-mode="Ignore">
+                        <ui:Label name="potion-card-main-label" class="entry-button-label entry-ink" picking-mode="Ignore" />
+                    </ui:VisualElement>
+                </ui:Button>
+                <ui:Button name="potion-card-again" class="entry-button potion-card-again">
+                    <ui:VisualElement class="entry-skin potion-skin-secondary" picking-mode="Ignore">
+                        <ui:Label name="potion-card-again-label" class="entry-button-label entry-light potion-small-label" picking-mode="Ignore" />
+                    </ui:VisualElement>
+                </ui:Button>
+                <ui:Button name="potion-card-home" class="entry-button potion-card-home">
+                    <ui:VisualElement class="entry-skin potion-skin-secondary" picking-mode="Ignore">
+                        <ui:Label name="potion-card-home-label" class="entry-button-label entry-light potion-small-label" picking-mode="Ignore" />
+                    </ui:VisualElement>
+                </ui:Button>
+            </ui:VisualElement>
+            <ui:VisualElement name="potion-result-board" class="entry-board ov-board" picking-mode="Ignore">
+                <ui:VisualElement name="potion-result-fx-back" class="ov-fill" picking-mode="Ignore" />
+                <ui:VisualElement class="ov-center" picking-mode="Ignore">
+                    <ui:VisualElement class="ov-card ov-final-card" picking-mode="Ignore">
+                        <ui:VisualElement name="potion-result-glow" class="ov-portrait-glow" picking-mode="Ignore" />
+                        <ui:VisualElement name="potion-result-tobias" class="ov-portrait ov-portrait-big" picking-mode="Ignore"><ui:VisualElement name="potion-result-tobias-ring" class="ov-ring" picking-mode="Ignore" /></ui:VisualElement>
+                        <ui:VisualElement name="potion-result-seal" class="ov-seal ov-final-seal" picking-mode="Ignore" />
+                        <ui:Label name="potion-result-title" class="ov-final-title" picking-mode="Ignore" />
+                        <ui:Label name="potion-result-text" class="ov-final-text" picking-mode="Ignore" />
+                        <ui:VisualElement name="potion-result-stars" class="ov-stars ov-final-stars" picking-mode="Ignore">
+                            <ui:VisualElement name="potion-result-star-0" class="ov-medal ov-medal-small" picking-mode="Ignore"><ui:VisualElement class="ov-medal-disc" picking-mode="Ignore" /><ui:VisualElement name="potion-result-star-0-image" class="ov-medal-star" picking-mode="Ignore" /><ui:VisualElement class="ov-medal-ring" picking-mode="Ignore" /></ui:VisualElement>
+                            <ui:VisualElement name="potion-result-star-1" class="ov-medal" picking-mode="Ignore"><ui:VisualElement class="ov-medal-disc" picking-mode="Ignore" /><ui:VisualElement name="potion-result-star-1-image" class="ov-medal-star" picking-mode="Ignore" /><ui:VisualElement class="ov-medal-ring" picking-mode="Ignore" /></ui:VisualElement>
+                            <ui:VisualElement name="potion-result-star-2" class="ov-medal ov-medal-small" picking-mode="Ignore"><ui:VisualElement class="ov-medal-disc" picking-mode="Ignore" /><ui:VisualElement name="potion-result-star-2-image" class="ov-medal-star" picking-mode="Ignore" /><ui:VisualElement class="ov-medal-ring" picking-mode="Ignore" /></ui:VisualElement>
+                        </ui:VisualElement>
+                        <ui:Label name="potion-result-total" class="ov-card-heading" picking-mode="Ignore" />
+                        <ui:VisualElement class="ov-track ov-card-track" picking-mode="Ignore">
+                            <ui:VisualElement name="potion-result-slot-0" class="ov-track-slot ov-track-done" picking-mode="Ignore"><ui:VisualElement name="potion-result-slot-0-icon" class="ov-track-icon" picking-mode="Ignore" /></ui:VisualElement>
+                            <ui:VisualElement name="potion-result-slot-1" class="ov-track-slot ov-track-done" picking-mode="Ignore"><ui:VisualElement name="potion-result-slot-1-icon" class="ov-track-icon" picking-mode="Ignore" /></ui:VisualElement>
+                            <ui:VisualElement name="potion-result-slot-2" class="ov-track-slot ov-track-done" picking-mode="Ignore"><ui:VisualElement name="potion-result-slot-2-icon" class="ov-track-icon" picking-mode="Ignore" /></ui:VisualElement>
+                        </ui:VisualElement>
+                        <ui:Button name="potion-result-next" class="ov-btn ov-btn-primary"><ui:Label name="potion-result-next-label" class="ov-btn-label" picking-mode="Ignore" /></ui:Button>
+                        <ui:VisualElement class="ov-btn-pair" picking-mode="Ignore">
+                            <ui:Button name="potion-result-again" class="ov-btn ov-btn-small ov-btn-half"><ui:Label name="potion-result-again-label" class="ov-btn-label" picking-mode="Ignore" /></ui:Button>
+                            <ui:Button name="potion-result-main" class="ov-btn ov-btn-small ov-btn-half"><ui:Label name="potion-result-main-label" class="ov-btn-label" picking-mode="Ignore" /></ui:Button>
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+                </ui:VisualElement>
+                <ui:VisualElement name="potion-result-fx" class="ov-fill" picking-mode="Ignore" />
+            </ui:VisualElement>
+            <ui:VisualElement name="potion-coach" class="potion-coach" picking-mode="Ignore">
+                <ui:VisualElement name="potion-coach-board" class="potion-coach-board" picking-mode="Ignore">
+                    <ui:VisualElement name="potion-coach-glow-0" class="hidden" picking-mode="Ignore" />
+                    <ui:VisualElement name="potion-coach-glow-1" class="hidden" picking-mode="Ignore" />
+                    <ui:VisualElement name="potion-coach-card" class="ov-card potion-coach-card hidden" picking-mode="Ignore">
+                        <ui:VisualElement name="potion-coach-jasper" class="ov-portrait" picking-mode="Ignore"><ui:VisualElement class="ov-ring" picking-mode="Ignore" /></ui:VisualElement>
+                        <ui:Label name="potion-coach-words" class="potion-coach-words" picking-mode="Ignore" />
+                    </ui:VisualElement>
+                    <ui:VisualElement name="potion-coach-ring" class="potion-tap-ring hidden" picking-mode="Ignore" />
+                    <ui:VisualElement name="potion-coach-hand" class="potion-hand hidden" picking-mode="Ignore" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:VisualElement name="potion-pause" class="ov-dialog hidden">
+                <ui:VisualElement name="potion-pause-board" class="ov-pause-board" picking-mode="Ignore">
+                    <ui:VisualElement class="ov-center" picking-mode="Ignore">
+                        <ui:VisualElement class="ov-card ov-dialog-card" picking-mode="Ignore">
+                            <ui:Label name="potion-pause-title" class="ov-dialog-title" picking-mode="Ignore" />
+                            <ui:Button name="potion-pause-resume" class="ov-btn ov-btn-primary"><ui:Label name="potion-pause-resume-label" class="ov-btn-label" picking-mode="Ignore" /></ui:Button>
+                            <ui:Button name="potion-pause-restart" class="ov-btn ov-btn-small"><ui:Label name="potion-pause-restart-label" class="ov-btn-label" picking-mode="Ignore" /></ui:Button>
+                            <ui:Label name="potion-pause-note" class="ov-dialog-note" picking-mode="Ignore" />
+                            <ui:Button name="potion-pause-home" class="ov-btn ov-btn-small"><ui:Label name="potion-pause-home-label" class="ov-btn-label" picking-mode="Ignore" /></ui:Button>
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:VisualElement name="won" class="dialog">
+            <ui:VisualElement class="dialog-card">
+                <ui:VisualElement name="won-mascot" class="dialog-mascot" picking-mode="Ignore"><ui:VisualElement class="frame-ring" picking-mode="Ignore" /></ui:VisualElement>
+                <ui:Label name="won-title" class="dialog-title" />
+                <ui:Label name="won-text" class="dialog-text" />
+                <ui:VisualElement class="reward" picking-mode="Ignore">
+                    <ui:VisualElement name="won-coin-icon" class="coin-icon coin-big" picking-mode="Ignore" />
+                    <ui:Label name="won-reward" class="reward-text" picking-mode="Ignore" />
+                </ui:VisualElement>
+                <ui:Button name="next" class="btn btn-primary" />
+                <ui:Button name="won-home" class="btn" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:VisualElement name="stuck" class="dialog">
+            <ui:VisualElement class="dialog-card">
+                <ui:Label name="stuck-title" class="dialog-title" />
+                <ui:Label name="stuck-hint" class="dialog-text" />
+                <ui:Button name="stuck-undo" class="btn btn-row">
+                    <ui:VisualElement name="stuck-undo-icon" class="row-icon" picking-mode="Ignore" />
+                    <ui:Label name="stuck-undo-name" class="row-name" picking-mode="Ignore" />
+                    <ui:VisualElement class="badge badge-inline" picking-mode="Ignore">
+                        <ui:Label name="stuck-undo-count" class="badge-text" picking-mode="Ignore" />
+                        <ui:VisualElement name="stuck-undo-coin" class="badge-coin" picking-mode="Ignore" />
+                    </ui:VisualElement>
+                </ui:Button>
+                <ui:Button name="stuck-add" class="btn btn-row">
+                    <ui:VisualElement name="stuck-add-icon" class="row-icon" picking-mode="Ignore" />
+                    <ui:Label name="stuck-add-name" class="row-name" picking-mode="Ignore" />
+                    <ui:VisualElement class="badge badge-inline" picking-mode="Ignore">
+                        <ui:Label name="stuck-add-count" class="badge-text" picking-mode="Ignore" />
+                        <ui:VisualElement name="stuck-add-coin" class="badge-coin" picking-mode="Ignore" />
+                    </ui:VisualElement>
+                </ui:Button>
+                <ui:Button name="try-again" class="btn btn-primary" />
+                <ui:Button name="stuck-home" class="btn" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:VisualElement name="pause-dialog" class="dialog">
+            <ui:VisualElement class="dialog-card">
+                <ui:Label name="pause-title" class="dialog-title" />
+                <ui:Button name="resume" class="btn btn-primary" />
+                <ui:Button name="restart" class="btn" />
+                <ui:Label name="restart-note" class="dialog-note" />
+                <ui:Button name="open-settings" class="btn" />
+                <ui:Button name="pause-home" class="btn" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:VisualElement name="settings-dialog" class="dialog">
+            <ui:VisualElement class="dialog-card">
+                <ui:Label name="settings-title" class="dialog-title" />
+                <ui:Button name="sound" class="btn btn-toggle" />
+                <ui:Button name="symbols" class="btn btn-toggle" />
+                <ui:Button name="motion" class="btn btn-toggle" />
+                <ui:Button name="language" class="btn btn-toggle" />
+                <ui:Button name="settings-back" class="btn btn-primary" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:VisualElement name="spend" class="dialog">
+            <ui:VisualElement class="dialog-card">
+                <ui:Label name="spend-title" class="dialog-title" />
+                <ui:VisualElement class="reward" picking-mode="Ignore">
+                    <ui:VisualElement name="spend-coin-icon" class="coin-icon coin-big" picking-mode="Ignore" />
+                    <ui:Label name="spend-price" class="reward-text" picking-mode="Ignore" />
+                </ui:VisualElement>
+                <ui:Label name="spend-balance" class="dialog-text" />
+                <ui:Button name="spend-yes" class="btn btn-primary" />
+                <ui:Button name="spend-no" class="btn" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

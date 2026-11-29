@@ -1,0 +1,348 @@
+key,en,ru
+title,Liquid Sort,Переливашки
+tagline,The witch’s shop by the Misty Wood,Лавка ведьмы у Туманного леса
+play,Play,Играть
+level,Level {0},Уровень {0}
+label_normal,Normal,Обычный
+label_hard,Hard,Сложный
+label_very_hard,Very hard,Очень сложный
+count,{0},{0}
+helper_undo,Undo,Ход назад
+helper_shuffle,Shuffle,Перемешать
+helper_add,+Bottle,+Бутылка
+refuse_empty,This bottle is empty,Эта бутылка пуста
+refuse_closed,Closed until the {0} color is collected,"Закрыта, пока не собран {0} цвет"
+refuse_complete,This color is already collected,Этот цвет уже собран
+refuse_full,That bottle is full,Эта бутылка полна
+refuse_mismatch,Pour only onto the same color or into an empty bottle,Лить можно только на тот же цвет или в пустую бутылку
+no_history,Nothing to undo yet,Пока нечего отменять
+already_added,One extra bottle per try,Дополнительная бутылка — одна на попытку
+shuffle_not_here,Shuffle works only on levels without ? and lids,Перемешать можно только на уровнях без «?» и крышек
+not_enough,"Not enough coins: {0} needed, you have {1}","Не хватает монет: нужно {0}, у вас {1}"
+no_layout,No good new layout found. Nothing was spent,Не нашлось хорошей раскладки. Ничего не списано
+spend_title,Use {0}?,Использовать «{0}»?
+spend_price,Price: {0},Цена: {0}
+spend_balance,Coins: {0} → {1},Монеты: {0} → {1}
+spend_yes,Spend,Потратить
+spend_no,Cancel,Не надо
+won_title,Level {0} complete!,Уровень {0} пройден!
+won_reward,+{0},+{0}
+next,Next,Дальше
+home,Home,Домой
+stuck_no_moves,No moves left,Ходов больше нет
+stuck_no_win,No way to win from here,Отсюда уже не решить
+stuck_hint,"Undo a move, add a bottle, or try again","Отмените ход, добавьте бутылку или начните заново"
+try_again,Try again,Заново
+pause,Pause,Пауза
+resume,Continue,Продолжить
+restart,Restart level,Начать заново
+restart_note,After a pour this counts as a lost try,После хода это засчитается как неудачная попытка
+settings,Settings,Настройки
+sound_on,Sound: on,Звук: вкл.
+sound_off,Sound: off,Звук: выкл.
+symbols_on,Color symbols: on,Символы цветов: вкл.
+symbols_off,Color symbols: off,Символы цветов: выкл.
+motion_full,Animations: full,Анимации: полные
+motion_short,Animations: short,Анимации: короткие
+language,Language: English,Язык: русский
+back,Back,Назад
+tip_pour,"Tap a bottle, then another: the liquid pours across.","Нажмите на бутылку, а потом на другую — жидкость перельётся."
+tip_match,Pour only onto the same color or into an empty bottle.,Лить можно только на тот же цвет или в пустую бутылку.
+tip_refusal,"Not every pour works. When one doesn’t, the line below says why.","Не каждый перелив возможен. Если не вышло, внизу будет написано почему."
+tip_buffer,Empty bottles are your spare room. Try to keep one free!,Пустые бутылки — ваш запас места. Старайтесь держать одну свободной!
+tip_undo,Made a mistake? Undo takes the last pour back.,Ошиблись? «Ход назад» вернёт последний ход.
+tip_helpers,"Stuck? Undo, Shuffle and +Bottle help. When they run out, they cost coins.","Застряли? Помогут «Ход назад», «Перемешать» и «+Бутылка». Когда кончатся, их можно купить за монеты."
+tip_hidden,A ? hides a color. It shows once it reaches the top.,"Под «?» скрыт цвет. Он откроется, когда окажется сверху."
+tip_lid,A lid opens when its color is collected in a full bottle.,"Крышка откроется, когда её цвет соберут в полную бутылку."
+tip_corked,One color done! Collect them all to win.,Один цвет собран! Соберите все — и уровень пройден.
+color_0,red,красный
+color_1,blue,синий
+color_2,yellow,жёлтый
+color_3,green,зелёный
+color_4,purple,фиолетовый
+color_5,orange,оранжевый
+color_6,cyan,голубой
+color_7,pink,розовый
+color_8,brown,коричневый
+color_9,lime,салатовый
+refuse_mixer,"Only two different primaries mix: red, yellow, blue","Смешиваются только два разных основных цвета: красный, жёлтый, синий"
+refuse_mix_not_needed,That mix is not needed here: see what to make at the top,"Эта смесь здесь не нужна: что сделать, написано сверху"
+tip_mixer,"The mixer: red + yellow = orange, yellow + blue = green, red + blue = purple.","Смеситель: красный + жёлтый = оранжевый, жёлтый + синий = зелёный, красный + синий = фиолетовый."
+orders,Orders,Заказы
+orders_note,New: brew to order!,Новое: варка на заказ!
+order_done,Order done!,Заказ выполнен!
+visitor_line,{0}: “{1}”,{0}: «{1}»
+visitor_shepherd,"Old Tobias, the shepherd","Старый Тобиас, пастух"
+order_warm_request,My bones ache before the rain. Brew me something warm?,Кости ломит к дождю. Сваришь что-нибудь согревающее?
+potion_warm,Warming brew,Согревающий отвар
+order_warm_thanks,"Oh, that’s better already! Thank you.","Ох, уже полегчало! Спасибо тебе."
+visitor_baker,"Greta, the baker","Грета, пекарша"
+order_love_request,"The miller’s son won’t even look at me. A love potion, please…",Сын мельника на меня даже не смотрит. Мне бы любовного зелья…
+potion_love,Love potion,Любовное зелье
+order_love_thanks,"If it works, you’ll have fresh pretzels all week!",Если сработает — неделю буду печь тебе крендели!
+visitor_hunter,"Konrad, the huntsman","Конрад, охотник"
+order_hunter_request,"I’m the one who pulled Grandmother out of the wolf’s belly, and I’m scratched all over for it. Brew me a remedy to heal it.","Это я вытащил бабушку из волчьего брюха, да сам весь в царапинах. Свари снадобье, чтобы зажило."
+potion_hunter,Sleep and healing,Сонное и целебное
+order_hunter_thanks,Healed as if it never happened! Let the wolves fear me now. Thank you!,"Зажило, будто и не было! Пусть теперь волки меня боятся. Спасибо!"
+visitor_stranger,A pilgrim in a grey cloak,Пилигрим в сером плаще
+order_stranger_request,I pay in silver. Ask no questions.,Плачу серебром. Вопросов не задавай.
+potion_stranger,The pilgrim’s order,Заказ пилигрима
+order_stranger_thanks,…Good.,…Хорошо.
+tip_vial,"This is the order vial. Pour by the recipe, bottom to top: it takes nothing else. — Jasper, the cat","Это склянка заказа. Наливай по рецепту, снизу вверх: чужого она не примет. — кот Джаспер"
+tip_cauldron,No purple on the shelf? Brew it in the cauldron: red and blue. — Jasper,Фиолетового на полке нет? Свари его в котле: красный и синий. — Джаспер
+refuse_vial,The recipe needs {0} now,Сейчас по рецепту нужен {0}
+refuse_vial_source,What is in an order vial stays there,Из склянки заказа не переливают
+entry_eyebrow,WITCH’S SHOP,ВЕДЬМИНА ЛАВКА
+entry_title,Liquid Sort,Liquid Sort
+entry_start,Start,Начать
+entry_jasper,Jasper,Джаспер
+entry_back,Menu,В меню
+potion_skip,Skip,Пропустить
+potion_letter_title,Elian’s letter,Письмо Элиан
+potion_letter_0,Your great-aunt has invited you to her shop:,Твоя двоюродная бабушка позвала тебя в свою лавку:
+potion_letter_1,"“Come. Help with the orders, and I will teach you to brew potions.”",«Приезжай. Поможешь с заказами — я научу тебя варить зелья».
+potion_letter_2,It is your first time here.,Ты приезжаешь сюда впервые.
+potion_enter,Enter the shop,Войти в лавку
+potion_speech_2,Here for Elian? I’m Jasper. Come in.,Ты к Элиан? Я Джаспер. Заходи.
+potion_speech_3,Elian went into the forest this morning. I went looking for her and got soaked.,Элиан ушла в лес ещё утром. Я ходил её искать и весь промок.
+potion_speech_4,Will you help me warm up? The base is ready on the table. It goes into one flask.,Поможешь мне согреться? На столе готовая основа. Нужно собрать её в один флакон.
+potion_next,Next,Дальше
+potion_help_jasper,Help Jasper,Помочь Джасперу
+potion_step,Step {0} of {1},Шаг {0} из {1}
+potion_goal,Warm brew,Тёплый настой
+potion_progress,For Jasper · {0} of {1},Для Джаспера · {0} из {1}
+potion_vessel_0,Base,Основа
+potion_vessel_1,Leftover,Остаток
+potion_vessel_2,Potion,Зелье
+potion_t1,Tap the marked flask.,Нажми на выделенную колбу.
+potion_t2,Now tap the vessel with the gold mark.,Теперь нажми на сосуд с золотой меткой.
+potion_t3,Almost there. Tap the second flask.,Осталось немного. Нажми на вторую колбу.
+potion_t4,Add the rest to the potion.,Добавь остаток в зелье.
+potion_t1_help,Tap this flask: it holds three portions of the base.,Нажми на эту колбу: в ней три порции основы.
+potion_t2_help,"Tap here to pour the base into the potion vessel.","Нажми сюда, чтобы перелить основу в сосуд зелья."
+potion_t3_help,Now pick this flask with the rest of the base.,Теперь выбери эту колбу с остатком основы.
+potion_t4_help,Tap the potion vessel: the last portion goes in.,Нажми на сосуд зелья — добавим последнюю порцию.
+potion_wrong,Tap the marked vessel now.,Сейчас нажми на выделенный сосуд.
+potion_help,What to do?,Что делать?
+potion_result_title,The first potion is ready!,Первое зелье готово!
+potion_reaction,Purr. Warmer already. You brewed your first potion.,Мур-р. Уже теплее. Ты сварил первое зелье.
+potion_again,Play again,Ещё раз
+potion_load_title,The lesson did not load,Урок не загрузился
+potion_load_body,The save could not be read. You can start the lesson again.,Не удалось прочитать сохранение. Можно начать учебную варку заново.
+potion_load_restart,Start the lesson again,Начать урок заново
+potion_save_title,Could not save,Не удалось сохранить
+potion_save_body,Do not close the game. Try to save your progress again.,Не закрывай игру. Попробуй сохранить прогресс ещё раз.
+potion_save_retry,Retry,Повторить
+potion_continue,Continue,Продолжить
+potion_repeat,Repeat the lesson,Повторить урок
+potion_next_lesson,Next lesson,Следующий урок
+bottle_brief,Shall we brew one more? It needs the red base.,Сварим ещё настой? Для него нужна красная основа.
+bottle_begin,To the flasks,К колбам
+bottle_win_title,The brew is ready!,Настой готов!
+bottle_win,That is how the empty flask came in handy.,Вот как пригодилась пустая колба.
+bottle_layers,Layers,Слои
+bottle_empty,Empty,Пустая
+bottle_spare,Spare,Запас
+bottle_b1,Tap the flask with two colors.,Нажми на колбу с двумя цветами.
+bottle_b2,Move the blue layer into the empty flask.,Убери синий слой в пустую колбу.
+bottle_b3,The red layer is open. Pick this flask.,Красный слой открыт. Выбери эту колбу.
+bottle_b4,Pour the base into the vessel with the gold mark.,Перелей основу в сосуд с золотой меткой.
+bottle_b5,Pick the flask with the last portion of the base.,Выбери колбу с последней порцией основы.
+bottle_b6,Add the last portion to the potion.,Добавь последнюю порцию в зелье.
+bottle_b1_help,Tap the left flask. Its blue layer is on top.,Нажми на левую колбу. Синий слой в ней сверху.
+bottle_b2_help,Tap the empty flask under the arrow. The blue layer goes there.,Нажми на пустую колбу под стрелкой. Синий слой уйдёт туда.
+bottle_b3_help,Tap the left flask. Now the red base is on top.,Нажми на левую колбу. Теперь красная основа сверху.
+bottle_b4_help,Tap the Potion vessel on the right. Three portions go there.,Нажми на правый сосуд «Зелье». Туда уйдут три порции.
+bottle_b5_help,Tap the Base flask under the arrow. One red portion is left in it.,Нажми на колбу «Основа» под стрелкой. В ней осталась красная порция.
+bottle_b6_help,Tap the Potion vessel on the right. The last portion finishes the brew.,Нажми на правый сосуд «Зелье». Последняя порция завершит варку.
+bottle_load_body,Start the second lesson again. The first lesson is saved.,Начни второй урок заново. Первый урок сохранён.
+bottle_save_body,Try to save your progress again.,Попробуй сохранить прогресс ещё раз.
+potion_mixes,Mixes,Смеси
+potion_mixes_title,Mixing,Смешивание
+potion_mixes_rule,In the cauldron: 1 portion of each colour,В котле: по 1 порции каждого цвета
+potion_mixes_yield,Makes 2 portions,Получится 2 порции
+potion_mixes_close,Close,Закрыть
+potion_mix_3,Green,Зелёный
+potion_mix_4,Purple,Фиолетовый
+potion_mix_5,Orange,Оранжевый
+potion_mix_about,{0} and {1} make {2},{0} и {1} — {2}
+potion_mix_plus,+,+
+potion_mix_arrow,→,→
+cauldron_brief,We need a purple essence. Open Mixes and find the recipe.,Нужна фиолетовая эссенция. Открой «Смеси» и найди рецепт.
+cauldron_begin,To the cauldron,К котлу
+cauldron_goal,Purple essence,Фиолетовая эссенция
+cauldron_progress,In the vessel · {0} of {1},В сосуде · {0} из {1}
+cauldron_red,Red,Красная
+cauldron_blue,Blue,Синяя
+cauldron_pot,Cauldron,Котёл
+cauldron_essence,Essence,Эссенция
+cauldron_find,Tap Mixes to learn the recipe.,"Нажми «Смеси», чтобы узнать рецепт."
+cauldron_c1,Pick the red or the blue flask.,Выбери красную или синюю колбу.
+cauldron_c2,Tap the cauldron.,Нажми на котёл.
+cauldron_c3,Pick the second flask.,Выбери вторую колбу.
+cauldron_c4,Tap the cauldron to mix.,"Нажми на котёл, чтобы смешать."
+cauldron_c5,Pick the cauldron with the purple mix.,Выбери котёл с фиолетовой смесью.
+cauldron_c6,Tap the vessel with the gold mark.,Нажми на сосуд с золотой меткой.
+cauldron_wrong,Pick the marked vessel.,Выбери выделенный сосуд.
+cauldron_to_flasks,To the flasks,К колбам
+cauldron_recipe_about,Our recipe. Red and blue make two portions of purple.,Наш рецепт. Красный и синий дают две порции фиолетового.
+cauldron_preview,The cauldron will make,В котле получится
+cauldron_preview_amount,×{0},×{0}
+cauldron_preview_about,Red and blue will make two portions of purple. Tap the cauldron to mix.,"Красный и синий дадут две порции фиолетового. Коснись котла, чтобы смешать."
+cauldron_mixed,The mix is ready,Смесь готова
+cauldron_win_title,The essence is ready!,Эссенция готова!
+cauldron_win,Well done. Now you know how to make a new colour.,"Отлично. Теперь ты знаешь, как получить новый цвет."
+cauldron_load_body,Start the cauldron lesson again. The first two lessons are saved.,Начни урок с котлом заново. Первые два урока сохранены.
+order_tobias,Tobias,Тобиас
+order_brief,"My fingers are numb, I cannot hold my staff. Will you brew something warming? I still have to drive the flock home.","Пальцы совсем окоченели, посох не удержу. Сваришь отвар? Мне ещё гнать стадо домой."
+order_accept,Accept the order,Принять заказ
+order_first,First order,Первый заказ
+order_undo,Undo,Отменить
+order_hint,Hint,Подсказка
+order_restart,Restart,Заново
+order_next,Next,Дальше
+order_to_bowl,To the cauldron,К котлу
+order_flasks,Flasks ready: {0} of {1},Готово флаконов: {0} из {1}
+order_stage,Stage {0} of {1},Этап {0} из {1}
+order_in_bowl,In the cauldron: {0} of {1},В котле: {0} из {1}
+order_ritual_title,The ritual cauldron,Ритуальный котёл
+order_ritual_prompt,Drag a flask into the cauldron.,Перетащи флакон в котёл.
+order_ritual_ready,All three essences are in the cauldron. Now the spell!,Все три эссенции в котле. Теперь заклинание!
+spell_boil_title,The cauldron boils!,Котёл бурлит!
+spell_boil_words,Now for the spell,Сейчас будет заклинание
+spell_sign_title,Trace the sign!,Обведи знак!
+spell_sign_words,Connect all the glowing dots,Проведи по всем светящимся точкам
+spell_finale_title,Tap faster!,Жми быстрее!
+spell_finale_words,Tap the screen until the gauge is full,"Жми по экрану, пока шкала не заполнится"
+spell_gauge,Spell power,Сила чар
+order_bowl_warm,The cauldron comes to the boil…,Котёл закипает…
+order_sealed,The brew is ready!,Отвар готов!
+order_thanks,My fingers obey me again. Thank you. Now I can drive the flock home.,Пальцы снова слушаются. Спасибо. Теперь доведу стадо домой.
+order_watch,Watch again,Посмотреть снова
+order_reset_title,Restart this stage?,Повторить этот этап?
+order_reset_body,The finished flasks stay on the shelf.,Готовые флаконы останутся на полке.
+order_cancel,Cancel,Отмена
+order_save_body,Try to save again.,Попробуй сохранить ещё раз.
+order_load_title,The order did not load,Заказ не загрузился
+order_load_body,You can start the order again. The lessons you passed are saved.,Можно заново начать заказ. Пройденное обучение сохранено.
+order_restart_order,Start the order again,Начать заказ заново
+order_batch_0,Warm base,Тёплая основа
+order_batch_1,Spark,Искра
+order_batch_2,Binder,Связка
+order_batch_done_0,The warm base is ready!,Тёплая основа готова!
+order_batch_done_1,The spark is ready!,Искра готова!
+order_batch_done_2,The binder is ready!,Связка готова!
+order_no_hint,The hint found no move. Undo a move and try again.,Подсказка не нашла хода. Отмени ход и попробуй снова.
+order_seek_hint,"Tap the flask under the hand, then the one it points to next.","Нажми колбу под рукой, потом ту, куда она покажет."
+order_refused,"Not here: another color is needed, or there is no room.",Сюда нельзя: нужен другой цвет или нет места.
+order_complete,Order complete!,Заказ выполнен!
+path_story,Jasper’s story,История Джаспера
+path_lesson,Lesson {0} of {1},Урок {0} из {1}
+path_order,Tobias’s order,Заказ Тобиаса
+order_stage_done,Stage {0} of {1} done,Этап {0} из {1} пройден
+order_hints_out,No hints left,Подсказки закончились
+order_pause,Pause,Пауза
+order_restart_stage,Start the stage again,Начать этап заново
+order_brew_again,Brew again,Сварить снова
+order_stars_total,Stars: {0} of {1},Звёзд: {0} из {1}
+order_heading,Tobias’s order,Заказ Тобиаса
+order_recipe_rule,"The recipe, bottom to top:",Рецепт снизу вверх:
+order_reveal_tag,Three essences became one,Три эссенции слились в одно
+order_note_perfect,Brewed without a wasted pour!,Сварено без лишних переливаний!
+order_note_moves,"Fewer pours, more stars.",Меньше переливаний — больше звёзд.
+order_note_hint,A hint took a star.,Подсказка забрала звезду.
+order_note_hints,Hints took {0} stars.,Подсказки забрали {0} звезды.
+order_hints_left,Hints left: {0},Осталось подсказок: {0}
+coach_hints,"If you cannot see a move, «Hint» shows one, but takes a star. You have three per order. Tap to play.","Если не видно хода, «Подсказка» покажет его, но заберёт звезду. На заказ их три. Нажми, чтобы играть."
+coach_unneeded_mix,"No way round it here: mix colors the recipe does not need in the cauldron, then pour the mix into a free flask. That makes room.","Здесь без лишнего цвета не обойтись: смешай в котле ненужные цвета, потом отставь смесь в свободную колбу. Так освободится место."
+coach_two_mixes,"This recipe takes two different mixes. Brew the first and pour it in, then brew the second. Tap to play.","В этом рецепте две разные смеси. Свари первую и налей её в сосуд, потом вари вторую. Нажми, чтобы играть."
+coach_dead_end,"The recipe can no longer be made from here. Undo a move, or start the stage again from the pause.","Отсюда рецепт уже не сварить. Отмени ход или начни этап заново в паузе."
+coach_recipe_checks,"A layer is in: the recipe shows a check. Pour the layers in order, bottom to top. Tap to play.","Слой налит — на рецепте появилась галочка. Наливай слои по порядку, снизу вверх. Нажми, чтобы играть."
+coach_fog,"Fog hides the color of the layers under it. A layer shows its color once it comes to the top. Tap to play.","Туман прячет цвет слоёв под ним. Слой покажет свой цвет, когда окажется сверху. Нажми, чтобы играть."
+coach_seal,"Wax has sealed this flask. Fill another flask to the top with the wax’s color, and the seal breaks. Tap to play.","Сургуч запечатал эту колбу. Наполни доверху другую колбу цветом сургуча — печать треснет. Нажми, чтобы играть."
+order_next_order,Next order,Следующий заказ
+order_who_greta,Greta,Грета
+order_who_konrad,Konrad,Конрад
+order_who_pilgrim,The pilgrim,Пилигрим
+order_heading_greta,Greta’s order,Заказ Греты
+order_heading_konrad,Konrad’s order,Заказ Конрада
+order_heading_pilgrim,Pilgrim’s order,Заказ пилигрима
+order_ready_love,The potion is ready!,Зелье готово!
+order_ready_heal,The draught is ready!,Снадобье готово!
+order_ready_silver,The silver is ready!,Серебро готово!
+order_essence_red,Scarlet dew,Алая роса
+order_essence_red_done,The scarlet dew is ready!,Алая роса готова!
+order_essence_blue,Spring water,Родниковая вода
+order_essence_blue_done,The spring water is ready!,Родниковая вода готова!
+order_essence_yellow,Honey drop,Медовая капля
+order_essence_yellow_done,The honey drop is ready!,Медовая капля готова!
+order_essence_green,Forest herb,Лесная трава
+order_essence_green_done,The forest herb is ready!,Лесная трава готова!
+order_essence_purple,Moon shadow,Лунная тень
+order_essence_purple_done,The moon shadow is ready!,Лунная тень готова!
+order_essence_orange,Hearth fire,Огонь очага
+order_essence_orange_done,The hearth fire is ready!,Огонь очага готов!
+order_again_tobias_0,The rains are back and my bones ache. Brew me another warming draught?,"Опять дожди, кости ноют. Сваришь ещё согревающего?"
+order_again_tobias_0_thanks,Thank you! Now even winter holds no fear.,Вот спасибо! Теперь и зима не страшна.
+order_again_tobias_1,The lambs freeze at night. Something warming for the whole flock?,Ягнята мёрзнут по ночам. Сваришь согревающего на всё стадо?
+order_again_tobias_1_thanks,The lambs sleep warm now. Bless you!,Ягнята спят в тепле. Храни тебя небо!
+order_again_greta_0,My sister is getting married! A potion so their love stays strong?,"Сестра выходит замуж! Свари зелья, чтобы любовь была крепкой."
+order_again_greta_0_thanks,The wedding will be lovely! I’ll bake you the biggest loaf.,Свадьба будет чудесной! Испеку тебе самый большой каравай.
+order_again_greta_1,"The miller’s son asked for my hand! One more potion, for the courage to say yes.",Сын мельника посватался! Ещё зелья — для смелости сказать «да».
+order_again_greta_1_thanks,I said yes! Thank you for everything.,Я сказала «да»! Спасибо тебе за всё.
+order_again_konrad_0,A wolf tore my arm. I need more of your draught.,Волк порвал мне руку. Нужно ещё твоего снадобья.
+order_again_konrad_0_thanks,The wound closed overnight. You know your craft.,Рана затянулась за ночь. Ты знаешь своё дело.
+order_again_konrad_1,I’m going north after a bear. Brew me something healing for the road.,"Иду на север, за медведем. Свари в дорогу целебного."
+order_again_konrad_1_thanks,"With this, even a bear holds no fear.",С таким снадобьем и медведь не страшен.
+order_again_pilgrim_0,Me again. Silver again. No questions again.,Снова я. Снова серебро. Снова без вопросов.
+order_again_pilgrim_0_thanks,…You are the best in these parts.,…Ты лучшая в этих краях.
+order_again_pilgrim_1,The moon is full tonight. I need moon silver before midnight.,Сегодня полнолуние. Мне нужно лунное серебро до полуночи.
+order_again_pilgrim_1_thanks,Just in time. My thanks.,Успел. Благодарю.
+visitor_woodcutter,"Michel, the woodcutter","Михель, лесоруб"
+visitor_miller,"Hans, the miller’s son","Ганс, сын мельника"
+visitor_redcap,Little Red Cap,Красная Шапочка
+visitor_frog,The Frog Prince,Принц-лягушонок
+order_who_michel,Michel,Михель
+order_who_hans,Hans,Ганс
+order_who_redcap,Little Red Cap,Красная Шапочка
+order_who_frog,The Frog Prince,Принц-лягушонок
+order_heading_michel,Michel’s order,Заказ Михеля
+order_heading_hans,Hans’s order,Заказ Ганса
+order_heading_redcap,Red Cap’s order,Заказ Шапочки
+order_heading_frog,The Frog’s order,Заказ лягушонка
+order_new_michel,It’s so cold in the woods my axe rings. Brew me something warming?,"В лесу такой мороз, что топор звенит. Свари согревающего?"
+order_new_michel_thanks,Warm as a stove! Now I’ll chop wood for the whole village.,"Тепло, как у печки! Теперь и в мороз нарублю дров на всю деревню."
+order_new_hans,Greta looked at me and I couldn’t say a word. Brew me some courage?,Грета на меня взглянула — а я онемел. Свари храбрости?
+order_new_hans_thanks,One sip and I’m off to the bakery. Wish me luck!,Выпью — и сразу к пекарне. Пожелай мне удачи!
+order_new_redcap,Grandmother is ill again. Brew a remedy and I’ll take it to her!,"Бабушка опять хворает. Свари целебного, я отнесу ей!"
+order_new_redcap_thanks,Thank you! I’ll take the long way round. There are no wolves there.,"Спасибо! Пойду длинной дорогой, там волков нет."
+order_new_frog,Croak! Kisses didn’t help. Maybe moon silver will?,"Ква! Поцелуи не помогли. Может, лунное серебро поможет?"
+order_new_frog_thanks,"Croak! Not a prince yet, but nearly. Thank you!","Ква! Ещё не принц, но уже почти. Благодарю!"
+order_again_michel_0,"Another blizzard, and my hands freeze to the axe. More of that warming brew?","Опять метель, руки к топорищу примерзают. Сваришь ещё согревающего?"
+order_again_michel_0_thanks,Now that’s heat! I could jump into an ice hole.,Вот это жар! Теперь хоть в прорубь.
+order_again_michel_1,The lads and I are in the woods all night. Something warming for the whole crew?,Мы с ребятами всю ночь в лесу. Свари согревающего на всю артель?
+order_again_michel_1_thanks,The whole crew thanks you!,Вся артель тебе спасибо говорит!
+order_again_hans_0,Greta is going to the fair with me! A potion so I don’t lose heart?,"Грета идёт со мной на ярмарку! Свари зелья, чтобы я не оробел."
+order_again_hans_0_thanks,Now I could dance till morning!,Теперь хоть до утра танцевать!
+order_again_hans_1,The wedding is soon! A potion so I don’t muddle my vows?,"Скоро свадьба! Свари зелья, чтобы я клятву не перепутал."
+order_again_hans_1_thanks,Come to the wedding! Greta will bake a pie.,Приходи на свадьбу! Грета испечёт пирог.
+order_again_redcap_0,Grandmother is well and baking pies! But Grandfather caught a cold. A remedy?,Бабушка поправилась и печёт пироги! А дедушка простыл. Свари целебного?
+order_again_redcap_0_thanks,Thank you! And here’s a pie from Grandmother.,Спасибо! А это тебе пирожок от бабушки.
+order_again_redcap_1,Konrad the huntsman got scratched again. A draught for him?,Охотник Конрад опять весь поцарапался. Свари ему снадобье?
+order_again_redcap_1_thanks,I’ll take it to him in the woods. And I’ll keep to the path!,Отнесу ему прямо в лес. И с тропинки не сверну!
+order_again_frog_0,Croak! They say a little more moon silver and I’ll be a prince again.,"Ква! Говорят, ещё немного лунного серебра — и я снова принц."
+order_again_frog_0_thanks,Croak! I already feel an inch taller.,Ква! Уже чувствую себя на вершок выше.
+order_again_frog_1,"The princess has asked me to a ball! Silver, so my crown shines?","Принцесса зовёт на бал! Нужно серебро, чтобы корона блестела."
+order_again_frog_1_thanks,Croak-croak! I’ll be the shiniest at the ball.,Ква-ква! Буду самым блестящим на балу.
+order_again_title_tobias,Tobias is back,Тобиас снова пришёл
+order_again_title_greta,Greta is back,Грета снова пришла
+order_again_title_konrad,Konrad is back,Конрад снова пришёл
+order_again_title_pilgrim,The pilgrim is back,Пилигрим снова пришёл
+order_again_title_michel,Michel is back,Михель снова пришёл
+order_again_title_hans,Hans is back,Ганс снова пришёл
+order_again_title_redcap,Little Red Cap is back,Красная Шапочка снова пришла
+order_again_title_frog,The Frog Prince is back,Принц-лягушонок снова пришёл
+order_ribbon_new,New guest,Новый гость
+order_ribbon_place,Order #{0},Заказ №{0}
+order_novelty_fog,New: fog,Новое: туман
+order_novelty_seal,New: wax seal,Новое: сургуч

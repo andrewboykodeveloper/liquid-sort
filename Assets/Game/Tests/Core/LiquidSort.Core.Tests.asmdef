@@ -1,0 +1,25 @@
+{
+  "name": "LiquidSort.Core.Tests",
+  "rootNamespace": "LiquidSort.Core.Tests",
+  "references": [
+    "LiquidSort.Core",
+    "LiquidSort.Foundation",
+    "UnityEngine.TestRunner",
+    "UnityEditor.TestRunner"
+  ],
+  "includePlatforms": [
+    "Editor"
+  ],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": true,
+  "precompiledReferences": [
+    "nunit.framework.dll"
+  ],
+  "autoReferenced": false,
+  "defineConstraints": [
+    "UNITY_INCLUDE_TESTS"
+  ],
+  "versionDefines": [],
+  "noEngineReferences": false
+}

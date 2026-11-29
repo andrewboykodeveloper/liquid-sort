@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "phase": "result",
+  "attempt_id": "t02-0001",
+  "level_id": "T02",
+  "level_revision": 1,
+  "capacity": 4,
+  "fixture_hash": "e9df86671d5f680fe447324b94dc65dc09182fecfdf12d0b9d15f998aca27424",
+  "encoded_state": "- - @ =EE+2",
+  "recipe_seen": true,
+  "t02_completed": true
+}

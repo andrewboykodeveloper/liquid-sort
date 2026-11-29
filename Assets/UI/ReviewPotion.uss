@@ -1,0 +1,1741 @@
+.nav-full {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+}
+
+.entry-bg {
+    background-size: cover;
+    background-position-x: center;
+    background-position-y: center;
+}
+
+.entry-board {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 1080px;
+    height: 2259px;
+    transform-origin: 0 0;
+    opacity: 0;
+    transition-property: opacity;
+    transition-duration: 0.16s;
+}
+
+.entry-board.entry-on {
+    opacity: 1;
+}
+
+.entry Label {
+    margin: 0;
+    padding: 0;
+}
+
+.entry-eyebrow {
+    position: absolute;
+    left: 60px;
+    right: 60px;
+    top: 156px;
+    height: 60px;
+    font-size: 36px;
+    color: var(--entry-eyebrow);
+    -unity-text-align: upper-center;
+}
+
+.entry-compact .entry-eyebrow {
+    top: 114px;
+}
+
+.entry-title {
+    position: absolute;
+    left: 48px;
+    right: 48px;
+    top: 264px;
+    height: 150px;
+    font-size: 114px;
+    color: var(--entry-light);
+    -unity-text-align: upper-center;
+}
+
+.entry-compact .entry-title {
+    top: 210px;
+    font-size: 102px;
+}
+
+.entry-shop {
+    position: absolute;
+    left: 48px;
+    right: 48px;
+    top: 498px;
+    height: 990px;
+    background-size: cover;
+    background-position-x: 30%;
+    background-position-y: center;
+}
+
+.entry-compact .entry-shop {
+    top: 414px;
+}
+
+.entry-button {
+    position: absolute;
+    margin: 0;
+    padding: 0;
+    border-width: 0;
+    border-radius: 0;
+    background-color: var(--clear);
+}
+
+.entry-button:hover,
+.entry-button:active {
+    background-color: var(--clear);
+}
+
+.entry-skin {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    transition-property: translate;
+    transition-duration: 0.12s;
+}
+
+.entry-button:active > .entry-skin {
+    translate: 0 6px;
+    transition-duration: 0.08s;
+}
+
+.entry-short .entry-skin,
+.entry-short .entry-board {
+    transition-duration: 0s;
+}
+
+.entry-start {
+    left: 48px;
+    right: 48px;
+    bottom: 282px;
+    height: 180px;
+}
+
+.entry-button-label {
+    position: absolute;
+    left: 36px;
+    right: 36px;
+    top: 51px;
+    height: 78px;
+    font-size: 60px;
+    -unity-text-align: upper-center;
+}
+
+.entry-ink {
+    color: var(--entry-ink);
+}
+
+.entry-light {
+    color: var(--entry-light);
+}
+
+.entry-sound {
+    left: 50%;
+    width: 528px;
+    margin-left: -264px;
+    bottom: 108px;
+    height: 150px;
+}
+
+.entry-plate {
+    background-color: var(--entry-plate);
+    border-width: 3px;
+    border-color: var(--entry-plate-line);
+    border-radius: 36px;
+}
+
+.entry-sound-label {
+    position: absolute;
+    left: 27px;
+    right: 27px;
+    top: 42px;
+    height: 90px;
+    font-size: 45px;
+    color: var(--entry-sound-text);
+    -unity-text-align: upper-center;
+}
+
+.potion-fill {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+}
+
+.potion-panel,
+.potion-skin-primary,
+.potion-skin-secondary {
+    -unity-background-scale-mode: stretch-to-fill;
+}
+
+.potion-panel {
+    -unity-slice-left: 100;
+    -unity-slice-right: 100;
+    -unity-slice-top: 100;
+    -unity-slice-bottom: 102;
+    -unity-slice-scale: 3.379px;
+}
+
+.potion-skin-primary {
+    -unity-slice-left: 56;
+    -unity-slice-right: 56;
+    -unity-slice-top: 40;
+    -unity-slice-bottom: 40;
+    -unity-slice-scale: 5.12px;
+}
+
+.potion-skin-secondary {
+    -unity-slice-left: 40;
+    -unity-slice-right: 40;
+    -unity-slice-top: 34;
+    -unity-slice-bottom: 34;
+    -unity-slice-scale: 5.12px;
+}
+
+.entry-button:active > .potion-skin-primary,
+.entry-button:active > .potion-skin-secondary {
+    -unity-background-image-tint-color: var(--potion-pressed-tint);
+}
+
+.entry-button:disabled > .potion-skin-primary,
+.entry-button:disabled > .potion-skin-secondary {
+    -unity-background-image-tint-color: var(--potion-disabled-tint);
+    opacity: 0.6;
+}
+
+.entry-button-label.potion-small-label {
+    top: 36px;
+}
+
+.potion-column {
+    position: absolute;
+    left: 48px;
+    right: 48px;
+    flex-direction: column;
+    align-items: stretch;
+}
+
+.potion-story-column {
+    top: 216px;
+    bottom: 348px;
+}
+
+.potion-card-column {
+    top: 120px;
+    bottom: 513px;
+}
+
+.entry .potion-column-title {
+    flex-shrink: 0;
+    margin-bottom: 30px;
+    font-size: 75px;
+    color: var(--entry-light);
+    white-space: normal;
+    -unity-text-align: upper-center;
+}
+
+.potion-portrait {
+    flex-grow: 1;
+    flex-shrink: 1;
+    min-height: 240px;
+    max-height: 900px;
+    margin-top: auto;
+    margin-bottom: auto;
+    -unity-background-scale-mode: scale-to-fit;
+}
+
+.potion-column .potion-speech-panel {
+    margin-top: 30px;
+}
+
+.potion-card-alert .potion-portrait {
+    display: none;
+}
+
+.potion-speech-panel {
+    flex-shrink: 0;
+    padding-left: 60px;
+    padding-right: 60px;
+    padding-top: 48px;
+    padding-bottom: 54px;
+}
+
+.potion-speech {
+    font-size: 57px;
+    color: var(--entry-ink);
+    white-space: normal;
+    -unity-text-align: upper-left;
+}
+
+.potion-letter-panel {
+    flex-shrink: 0;
+    padding-left: 60px;
+    padding-right: 60px;
+    padding-top: 54px;
+    padding-bottom: 54px;
+}
+
+.entry .potion-paragraph {
+    margin-bottom: 42px;
+    font-size: 54px;
+    color: var(--entry-ink);
+    white-space: normal;
+    -unity-text-align: upper-left;
+}
+
+.entry .potion-paragraph-last {
+    margin-bottom: 0;
+}
+
+.potion-home {
+    left: 48px;
+    top: 42px;
+    width: 312px;
+    height: 150px;
+}
+
+.potion-home .entry-button-label {
+    font-size: 48px;
+}
+
+.potion-skip {
+    right: 48px;
+    top: 42px;
+    width: 420px;
+    height: 150px;
+}
+
+.potion-skip-label {
+    position: absolute;
+    left: 18px;
+    right: 18px;
+    top: 39px;
+    height: 78px;
+    font-size: 48px;
+    color: var(--entry-light);
+    -unity-text-align: upper-center;
+}
+
+.potion-wide-main {
+    left: 48px;
+    right: 48px;
+    bottom: 120px;
+    height: 180px;
+}
+
+#potion-card-board .potion-wide-main {
+    bottom: 273px;
+}
+
+.potion-card-again {
+    left: 48px;
+    right: 50%;
+    margin-right: 15px;
+    bottom: 81px;
+    height: 150px;
+}
+
+.potion-card-home {
+    left: 50%;
+    width: 480px;
+    margin-left: -240px;
+    bottom: 81px;
+    height: 150px;
+}
+
+.potion-card-pair .potion-card-home {
+    width: auto;
+    right: 48px;
+    margin-left: 15px;
+}
+
+.potion-step {
+    position: absolute;
+    right: 48px;
+    top: 84px;
+    width: 396px;
+    height: 69px;
+    font-size: 45px;
+    color: var(--entry-light);
+    -unity-text-align: upper-center;
+}
+
+.potion-bottle-step {
+    right: 372px;
+    width: 336px;
+}
+
+.potion-mixes-open {
+    right: 48px;
+    top: 42px;
+    width: 312px;
+    height: 150px;
+}
+
+.potion-goal-paper {
+    position: absolute;
+    left: 48px;
+    right: 48px;
+    top: 240px;
+    height: 246px;
+}
+
+.potion-goal {
+    position: absolute;
+    left: 48px;
+    right: 48px;
+    top: 42px;
+    height: 81px;
+    font-size: 60px;
+    color: var(--entry-ink);
+    -unity-text-align: upper-center;
+}
+
+.potion-progress {
+    position: absolute;
+    left: 48px;
+    right: 48px;
+    top: 144px;
+    height: 75px;
+    font-size: 48px;
+    color: var(--entry-ink);
+    -unity-text-align: upper-center;
+}
+
+.potion-step-card {
+    display: none;
+    position: absolute;
+    right: 48px;
+    top: 51px;
+    height: 72px;
+    font-size: 42px;
+    color: var(--entry-ink);
+    -unity-text-align: upper-right;
+}
+
+.potion-narrow .potion-bottle-step {
+    display: none;
+}
+
+.potion-narrow .potion-step-card {
+    display: flex;
+}
+
+.potion-narrow #potion-bottle-board .potion-goal {
+    -unity-text-align: upper-left;
+}
+
+.potion-labels {
+    position: absolute;
+    left: 48px;
+    right: 48px;
+    bottom: 453px;
+    height: 78px;
+    flex-direction: row;
+}
+
+.potion-vessel-label {
+    flex-grow: 1;
+    flex-shrink: 1;
+    flex-basis: 0;
+    font-size: 42px;
+    color: var(--entry-light);
+    -unity-text-align: upper-center;
+}
+
+.potion-hand {
+    position: absolute;
+    -unity-background-scale-mode: stretch-to-fill;
+}
+
+.potion-tap-ring {
+    position: absolute;
+    border-width: 9px;
+    border-color: var(--world-guide-target);
+    border-radius: 50%;
+}
+
+.potion-fallback {
+    position: absolute;
+    left: 48px;
+    right: 48px;
+    bottom: 300px;
+    height: 150px;
+    font-size: 48px;
+    color: var(--entry-light);
+    white-space: normal;
+    -unity-text-align: upper-center;
+}
+
+.potion-help {
+    left: 48px;
+    right: 48px;
+    bottom: 48px;
+    height: 162px;
+}
+
+.entry-button-label.potion-help-label {
+    top: 42px;
+}
+
+.potion-mixes {
+    position: absolute;
+    left: -1000px;
+    top: -1000px;
+    right: -1000px;
+    bottom: -1000px;
+    padding: 1000px 1048px 1000px 1048px;
+    justify-content: center;
+    background-color: var(--potion-dim);
+}
+
+.potion-mixes-sheet {
+    padding-left: 54px;
+    padding-right: 54px;
+    padding-top: 54px;
+    padding-bottom: 48px;
+    align-items: stretch;
+}
+
+.entry .potion-mixes-title {
+    font-size: 66px;
+    color: var(--entry-ink);
+    -unity-text-align: upper-center;
+}
+
+.entry .potion-mixes-rule {
+    margin-top: 12px;
+    margin-bottom: 36px;
+    font-size: 48px;
+    color: var(--entry-ink);
+    white-space: normal;
+    -unity-text-align: upper-center;
+}
+
+.potion-mix-row {
+    flex-direction: row;
+    align-items: center;
+    height: 120px;
+    margin-bottom: 18px;
+}
+
+.potion-chip {
+    width: 96px;
+    height: 96px;
+    border-radius: 24px;
+    border-width: 3px;
+    border-color: var(--potion-chip-line);
+    align-items: center;
+    justify-content: center;
+}
+
+.potion-chip-sign {
+    width: 66px;
+    height: 66px;
+    -unity-background-scale-mode: scale-to-fit;
+}
+
+.entry .potion-mix-op {
+    width: 60px;
+    font-size: 54px;
+    color: var(--entry-ink);
+    -unity-text-align: middle-center;
+}
+
+.entry .potion-mix-name {
+    flex-grow: 1;
+    flex-shrink: 1;
+    margin-left: 24px;
+    font-size: 51px;
+    color: var(--entry-ink);
+    -unity-text-align: middle-left;
+}
+
+.entry .potion-mixes-yield {
+    margin-top: 12px;
+    margin-bottom: 36px;
+    font-size: 48px;
+    color: var(--entry-ink);
+    -unity-text-align: upper-center;
+}
+
+.potion-flow-button {
+    position: relative;
+    left: auto;
+    right: auto;
+    top: auto;
+    bottom: auto;
+    height: 150px;
+    flex-shrink: 0;
+}
+
+.potion-mixes-close {
+    align-self: center;
+    width: 480px;
+}
+
+.potion-mix-ours {
+    height: 126px;
+    margin-top: -3px;
+    margin-bottom: 15px;
+    margin-left: -21px;
+    margin-right: -21px;
+    padding-left: 18px;
+    padding-right: 18px;
+    border-width: 3px;
+    border-radius: 24px;
+    border-color: var(--potion-recipe-line);
+    background-color: var(--potion-recipe-fill);
+}
+
+.potion-preview {
+    position: absolute;
+    left: 48px;
+    right: 48px;
+    top: 510px;
+    height: 273px;
+}
+
+.entry .potion-preview-words {
+    position: absolute;
+    left: 36px;
+    right: 36px;
+    top: 33px;
+    height: 59px;
+    font-size: 45px;
+    color: var(--entry-ink);
+    -unity-text-align: upper-center;
+}
+
+.potion-preview-line {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 129px;
+    height: 84px;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+}
+
+.potion-preview-chip {
+    width: 84px;
+    height: 84px;
+    border-radius: 21px;
+}
+
+.potion-preview-chip .potion-chip-sign {
+    width: 57px;
+    height: 57px;
+}
+
+.entry .potion-preview-op {
+    width: 63px;
+    font-size: 48px;
+    color: var(--entry-ink);
+    -unity-text-align: middle-center;
+}
+
+.entry .potion-preview-amount {
+    width: 87px;
+    margin-left: 12px;
+    font-size: 48px;
+    color: var(--entry-ink);
+    -unity-text-align: middle-center;
+}
+
+.potion-card-visitor .potion-portrait {
+    max-height: 720px;
+}
+
+.potion-card-visitor .potion-card-column {
+    bottom: 606px;
+}
+
+.potion-card-order-alert .potion-column .potion-speech-panel {
+    margin-top: 209px;
+}
+
+.potion-ribbon-row {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -56px;
+    flex-direction: row;
+    justify-content: center;
+}
+
+.potion-ribbon {
+    width: 600px;
+    height: 128px;
+    background-image: url("../Game/Content/Art/skin-ribbon-red.png");
+    -unity-slice-left: 96;
+    -unity-slice-right: 96;
+    -unity-slice-top: 0;
+    -unity-slice-bottom: 0;
+    -unity-slice-scale: 5.12px;
+}
+
+.potion-ribbon-text {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    height: 96px;
+    margin: 0;
+    padding: 0;
+    font-size: 48px;
+    -unity-font-style: bold;
+    color: var(--entry-light);
+    -unity-text-align: middle-center;
+    white-space: nowrap;
+}
+
+.potion-ribbon.potion-ribbon--new {
+    background-image: url("../Game/Content/Art/skin-ribbon-green.png");
+}
+
+.potion-card-ribboned .potion-column .potion-speech-panel {
+    margin-top: 84px;
+}
+
+.potion-novelty {
+    flex-shrink: 0;
+    align-self: center;
+    flex-direction: row;
+    align-items: center;
+    margin-top: 84px;
+    padding-left: 16px;
+    padding-right: 36px;
+    padding-top: 6px;
+    padding-bottom: 6px;
+    border-radius: 42px;
+    border-width: 3px;
+    border-color: var(--novelty-edge);
+    background-color: var(--novelty-fill);
+}
+
+.potion-card-ribboned.potion-card-novel .potion-column .potion-speech-panel {
+    margin-top: 30px;
+}
+
+.potion-novelty-icon {
+    width: 76px;
+    height: 76px;
+    margin-right: 10px;
+    -unity-background-scale-mode: scale-to-fit;
+}
+
+.potion-novelty-text {
+    font-size: 48px;
+    -unity-font-style: bold;
+    color: var(--entry-light);
+    white-space: nowrap;
+}
+
+.potion-card-wide-second .potion-card-home {
+    width: 654px;
+    margin-left: -327px;
+}
+
+.ov-fill {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+}
+
+.ov-center {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    align-items: center;
+    justify-content: center;
+}
+
+.ov-bar {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    height: 168px;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    padding: 24px 36px 12px 36px;
+}
+
+.ov-bar-right {
+    justify-content: flex-end;
+}
+
+.ov-track {
+    flex-direction: row;
+    align-items: center;
+    height: 104px;
+    padding: 0 14px;
+    background-image: url("../Game/Content/Art/skin-wood.png");
+    -unity-slice-left: 40;
+    -unity-slice-right: 40;
+    -unity-slice-top: 34;
+    -unity-slice-bottom: 34;
+    -unity-slice-scale: 5.12px;
+}
+
+.ov-track-slot {
+    width: 78px;
+    height: 82px;
+    margin: 0 4px;
+    align-items: center;
+    justify-content: center;
+    border-radius: 18px;
+    background-color: var(--ov-slot);
+}
+
+.ov-track-icon {
+    position: absolute;
+    left: 2px;
+    right: 2px;
+    top: 0;
+    bottom: 0;
+    -unity-background-scale-mode: scale-to-fit;
+    opacity: 0;
+}
+
+.ov-track-done {
+    background-color: var(--ov-slot-done);
+}
+
+.ov-track-done .ov-track-icon {
+    opacity: 1;
+}
+
+.ov-track-now {
+    background-color: var(--accent);
+    border-radius: 41px;
+    border-width: 4px;
+    border-color: var(--ink);
+}
+
+.entry .ov-track-number {
+    display: none;
+    font-size: 46px;
+    -unity-font-style: bold;
+    color: var(--ink);
+    -unity-text-align: middle-center;
+}
+
+.ov-track-now .ov-track-number {
+    display: flex;
+}
+
+.ov-title-box {
+    position: absolute;
+    left: 330px;
+    right: 330px;
+    top: 24px;
+    align-items: center;
+}
+
+#potion-ritual-head {
+    left: 170px;
+    right: 170px;
+}
+
+.entry .ov-title {
+    max-width: 100%;
+    font-size: 48px;
+    -unity-font-style: bold;
+    letter-spacing: -4px;
+    color: var(--text);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    -unity-text-align: middle-center;
+}
+
+.entry .ov-title-long {
+    font-size: 43px;
+}
+
+.entry .ov-stage {
+    font-size: 36px;
+    -unity-font-style: bold;
+    letter-spacing: -2px;
+    padding: 4px 26px 6px 26px;
+    margin-top: 4px;
+    color: var(--ink-green);
+    -unity-text-align: middle-center;
+    background-image: url("../Game/Content/Art/skin-tag.png");
+    -unity-slice-left: 20;
+    -unity-slice-right: 20;
+    -unity-slice-top: 20;
+    -unity-slice-bottom: 20;
+    -unity-slice-scale: 5.12px;
+}
+
+.ov-round {
+    width: 120px;
+    height: 120px;
+    margin: 0;
+    padding: 0;
+    align-items: center;
+    justify-content: center;
+    border-width: 0;
+    border-radius: 0;
+    background-color: var(--clear);
+    background-image: url("../Game/Content/Art/skin-wood-disc.png");
+    -unity-background-scale-mode: scale-to-fit;
+    transition-property: scale;
+    transition-duration: 0.1s;
+}
+
+.ov-round-icon {
+    width: 70px;
+    height: 70px;
+    -unity-background-scale-mode: scale-to-fit;
+}
+
+.ov-round:hover,
+.ov-helper:hover,
+.ov-btn:hover,
+.ov-cauldron:hover,
+.ov-vial:hover,
+.ov-round:active,
+.ov-helper:active,
+.ov-btn:active,
+.ov-cauldron:active,
+.ov-vial:active {
+    background-color: var(--clear);
+}
+
+.ov-round:active {
+    scale: 0.92;
+}
+
+.ov-card {
+    flex-direction: row;
+    align-items: center;
+    background-image: url("../Game/Content/Art/skin-parchment.png");
+    -unity-slice-left: 44;
+    -unity-slice-right: 44;
+    -unity-slice-top: 44;
+    -unity-slice-bottom: 44;
+    -unity-slice-scale: 5.12px;
+}
+
+.ov-recipe {
+    position: absolute;
+    left: 36px;
+    right: 36px;
+    top: 180px;
+    padding: 18px 28px 18px 22px;
+}
+
+.ov-portrait {
+    width: 124px;
+    height: 124px;
+    flex-shrink: 0;
+    margin-right: 24px;
+    border-radius: 62px;
+    background-color: var(--parchment);
+    -unity-background-scale-mode: scale-to-fit;
+}
+
+.ov-portrait-small {
+    width: 108px;
+    height: 108px;
+    border-radius: 54px;
+}
+
+.ov-ring {
+    position: absolute;
+    left: -10px;
+    right: -10px;
+    top: -10px;
+    bottom: -10px;
+    background-image: url("../Game/Content/Art/skin-ring.png");
+    -unity-background-scale-mode: scale-to-fit;
+}
+
+.ov-recipe-texts {
+    flex-grow: 1;
+    flex-shrink: 1;
+}
+
+.entry .ov-recipe-name {
+    font-size: 48px;
+    -unity-font-style: bold;
+    letter-spacing: -3px;
+    color: var(--ink);
+}
+
+.entry .ov-recipe-rule {
+    font-size: 30px;
+    color: var(--ink-soft);
+}
+
+.ov-recipe-chips {
+    flex-direction: row;
+    align-items: center;
+    height: 84px;
+    margin-top: 6px;
+}
+
+.ov-chip {
+    width: 72px;
+    height: 72px;
+    margin-right: 12px;
+    border-radius: 18px;
+}
+
+.ov-chip .potion-chip-sign {
+    width: 48px;
+    height: 48px;
+}
+
+.ov-chip.potion-order-next {
+    border-width: 7px;
+    border-color: var(--world-guide-target);
+}
+
+.ov-chip.potion-order-in {
+    opacity: 1;
+}
+
+.ov-chip-check {
+    position: absolute;
+    right: -10px;
+    bottom: -10px;
+    width: 36px;
+    height: 36px;
+    border-radius: 18px;
+    border-width: 3px;
+    border-color: var(--chip-check-line);
+    background-color: var(--chip-check);
+    display: none;
+}
+
+.ov-chip.potion-order-in .ov-chip-check {
+    display: flex;
+}
+
+.ov-chip-pulse {
+    position: absolute;
+    left: -11px;
+    top: -11px;
+    right: -11px;
+    bottom: -11px;
+    border-width: 6px;
+    border-color: var(--coach-glow);
+    border-radius: 28px;
+    display: none;
+}
+
+.ov-chip.potion-order-next .ov-chip-pulse {
+    display: flex;
+}
+
+.ov-chip-tick {
+    position: absolute;
+    left: 10px;
+    top: 3px;
+    width: 10px;
+    height: 18px;
+    border-right-width: 4px;
+    border-bottom-width: 4px;
+    border-color: var(--chip-check-line);
+    rotate: 45deg;
+}
+
+.potion-coach {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+}
+
+.potion-coach-shade {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    -unity-background-scale-mode: stretch-to-fill;
+}
+
+.potion-coach-board {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 1080px;
+    height: 2259px;
+    transform-origin: 0 0;
+}
+
+.potion-coach-glow {
+    position: absolute;
+    border-width: 8px;
+    border-color: var(--coach-glow);
+    border-radius: 40px;
+}
+
+.potion-coach-glow-soft {
+    position: absolute;
+    left: -22px;
+    top: -22px;
+    right: -22px;
+    bottom: -22px;
+    border-width: 14px;
+    border-color: var(--coach-glow-soft);
+    border-radius: 60px;
+}
+
+.potion-coach-card {
+    position: absolute;
+    left: 36px;
+    right: 36px;
+    padding: 18px 30px 18px 20px;
+}
+
+.entry .potion-coach-words {
+    flex-grow: 1;
+    flex-shrink: 1;
+    font-size: 40px;
+    color: var(--ink);
+    white-space: normal;
+}
+
+.ov-tip {
+    position: absolute;
+    left: 36px;
+    right: 36px;
+    top: 410px;
+    padding: 16px 28px 16px 20px;
+}
+
+.ov-ritual-tip {
+    top: 180px;
+}
+
+.ov-tip-body {
+    flex-grow: 1;
+    flex-shrink: 1;
+}
+
+.entry .ov-tip-words {
+    font-size: 38px;
+    color: var(--ink);
+    white-space: normal;
+}
+
+.ov-forecast {
+    flex-direction: row;
+    align-items: center;
+    margin-top: 8px;
+}
+
+.ov-forecast .ov-chip {
+    margin-right: 0;
+}
+
+.entry .ov-op {
+    width: 52px;
+    font-size: 44px;
+    -unity-font-style: bold;
+    color: var(--ink);
+    -unity-text-align: middle-center;
+}
+
+.entry .ov-op.ov-amount {
+    width: auto;
+    margin-left: 8px;
+}
+
+.ov-helpers {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 296px;
+    flex-direction: row;
+    justify-content: space-around;
+    align-items: center;
+    padding: 40px 24px 46px 24px;
+}
+
+.ov-helper {
+    width: 300px;
+    height: 216px;
+    margin: 0;
+    padding: 26px 0 0 0;
+    align-items: center;
+    justify-content: center;
+    border-width: 0;
+    border-radius: 0;
+    background-color: var(--clear);
+    background-image: url("../Game/Content/Art/skin-wood-tall.png");
+    -unity-slice-left: 40;
+    -unity-slice-right: 40;
+    -unity-slice-top: 40;
+    -unity-slice-bottom: 40;
+    -unity-slice-scale: 5.12px;
+    transition-property: scale, opacity;
+    transition-duration: 0.1s;
+}
+
+.ov-helper:active {
+    scale: 0.94;
+}
+
+.ov-helper:disabled,
+.ov-helper.ov-spent {
+    opacity: 0.5;
+}
+
+.ov-helper-icon {
+    width: 92px;
+    height: 92px;
+    -unity-background-scale-mode: scale-to-fit;
+}
+
+.entry .ov-helper-name {
+    margin-top: 6px;
+    font-size: 38px;
+    -unity-font-style: bold;
+    letter-spacing: -3px;
+    color: var(--text);
+}
+
+.ov-badge {
+    position: absolute;
+    top: -34px;
+    right: -20px;
+    min-width: 84px;
+    height: 84px;
+    padding: 0 18px;
+    align-items: center;
+    justify-content: center;
+    border-radius: 42px;
+    border-width: 5px;
+    border-color: var(--ink);
+    background-color: var(--wax);
+}
+
+.entry .ov-badge-text {
+    font-size: 42px;
+    -unity-font-style: bold;
+    color: var(--text);
+    -unity-text-align: middle-center;
+}
+
+.ov-done {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 640px;
+    align-items: center;
+}
+
+.ov-done-card {
+    width: 980px;
+    height: 200px;
+    padding: 0 36px 0 30px;
+}
+
+.ov-seal {
+    width: 132px;
+    height: 132px;
+    flex-shrink: 0;
+    -unity-background-scale-mode: scale-to-fit;
+}
+
+.entry .ov-done-words {
+    flex-grow: 1;
+    flex-shrink: 1;
+    font-size: 56px;
+    -unity-font-style: bold;
+    letter-spacing: -4px;
+    color: var(--ink);
+    -unity-text-align: middle-center;
+}
+
+.entry .ov-big-title {
+    position: absolute;
+    left: 24px;
+    right: 24px;
+    font-size: 78px;
+    -unity-font-style: bold;
+    letter-spacing: -6px;
+    color: var(--accent);
+    -unity-text-outline-width: 4px;
+    -unity-text-outline-color: var(--ink);
+    -unity-text-align: middle-center;
+    white-space: nowrap;
+}
+
+.ov-batch-title {
+    top: 130px;
+}
+
+.ov-tag-row {
+    position: absolute;
+    left: 0;
+    right: 0;
+    flex-direction: row;
+    justify-content: center;
+}
+
+.ov-batch-tag {
+    top: 262px;
+}
+
+.ov-stars {
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+}
+
+.ov-batch-stars {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 350px;
+    height: 260px;
+}
+
+.ov-medal {
+    width: 200px;
+    height: 200px;
+    margin: 0 24px;
+}
+
+.ov-medal-big {
+    width: 244px;
+    height: 244px;
+    margin-top: -40px;
+}
+
+.ov-medal-small {
+    width: 160px;
+    height: 160px;
+}
+
+.ov-medal-disc {
+    position: absolute;
+    left: 7%;
+    top: 7%;
+    right: 7%;
+    bottom: 7%;
+    border-radius: 50%;
+    background-color: var(--ov-medal-disc);
+}
+
+.ov-medal-star {
+    position: absolute;
+    left: 15%;
+    top: 14%;
+    right: 15%;
+    bottom: 16%;
+    -unity-background-scale-mode: scale-to-fit;
+    -unity-background-image-tint-color: var(--ov-star-off);
+}
+
+.ov-medal-on .ov-medal-star {
+    -unity-background-image-tint-color: var(--ov-star-on);
+}
+
+.ov-medal-ring {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    background-image: url("../Game/Content/Art/skin-ring.png");
+    -unity-background-scale-mode: scale-to-fit;
+}
+
+.ov-batch-vial {
+    position: absolute;
+    left: 50%;
+    width: 520px;
+    margin-left: -260px;
+    top: 640px;
+    height: 640px;
+    -unity-background-scale-mode: scale-to-fit;
+}
+
+.ov-batch-card {
+    position: absolute;
+    left: 48px;
+    right: 48px;
+    bottom: 64px;
+    flex-direction: column;
+    padding: 46px 40px 44px 40px;
+}
+
+.entry .ov-card-heading {
+    font-size: 46px;
+    -unity-font-style: bold;
+    letter-spacing: -3px;
+    color: var(--ink);
+    -unity-text-align: middle-center;
+}
+
+.ov-card-track {
+    margin-top: 16px;
+}
+
+.entry .ov-card-note {
+    margin-top: 14px;
+    font-size: 32px;
+    color: var(--ink-soft);
+    white-space: normal;
+    -unity-text-align: middle-center;
+}
+
+.ov-btn {
+    width: 740px;
+    height: 144px;
+    margin: 22px 0 0 0;
+    padding: 0;
+    align-items: stretch;
+    justify-content: center;
+    border-width: 0;
+    border-radius: 0;
+    background-color: var(--clear);
+    background-image: url("../Game/Content/Art/skin-wood.png");
+    -unity-slice-left: 40;
+    -unity-slice-right: 40;
+    -unity-slice-top: 34;
+    -unity-slice-bottom: 34;
+    -unity-slice-scale: 5.12px;
+    transition-property: scale;
+    transition-duration: 0.1s;
+}
+
+.ov-btn:active {
+    scale: 0.96;
+}
+
+.ov-btn-primary {
+    background-image: url("../Game/Content/Art/skin-gold.png");
+    -unity-slice-left: 56;
+    -unity-slice-right: 56;
+    -unity-slice-top: 40;
+    -unity-slice-bottom: 40;
+}
+
+.ov-btn-small {
+    height: 120px;
+}
+
+.ov-btn-pair {
+    flex-direction: row;
+    justify-content: center;
+}
+
+.ov-btn-half {
+    width: 384px;
+    margin: 22px 8px 0 8px;
+}
+
+.entry .ov-btn-half .ov-btn-label {
+    font-size: 44px;
+    letter-spacing: -2px;
+}
+
+.entry .ov-btn-label {
+    font-size: 54px;
+    color: var(--text);
+    -unity-text-align: middle-center;
+}
+
+.entry .ov-btn-primary .ov-btn-label {
+    -unity-font-style: bold;
+    letter-spacing: -4px;
+    color: var(--accent-text);
+}
+
+.entry .ov-btn-small .ov-btn-label {
+    font-size: 48px;
+}
+
+.ov-ritual-stage {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 470px;
+    height: 820px;
+}
+
+.ov-cauldron {
+    position: absolute;
+    left: 50%;
+    width: 760px;
+    margin-left: -380px;
+    bottom: 0;
+    height: 760px;
+    margin-top: 0;
+    padding: 0;
+    border-width: 0;
+    border-radius: 0;
+    background-color: var(--clear);
+    -unity-background-scale-mode: scale-to-fit;
+}
+
+.ov-brew {
+    position: absolute;
+    border-radius: 50%;
+    opacity: 0;
+}
+
+.ov-stream {
+    position: absolute;
+    width: 26px;
+    border-radius: 13px;
+}
+
+.ov-drop {
+    position: absolute;
+    border-width: 8px;
+    border-radius: 50%;
+    border-color: var(--world-guide-target);
+    opacity: 0.55;
+}
+
+.ov-drop.potion-ritual-over {
+    opacity: 1;
+}
+
+.ov-shelf {
+    position: absolute;
+    left: 24px;
+    right: 24px;
+    bottom: 40px;
+    height: 420px;
+    flex-direction: row;
+    justify-content: space-around;
+    align-items: flex-end;
+}
+
+.ov-place {
+    width: 320px;
+    height: 420px;
+    align-items: center;
+    justify-content: flex-end;
+}
+
+.ov-vial {
+    width: 240px;
+    height: 300px;
+    margin: 0;
+    padding: 0;
+    border-width: 0;
+    border-radius: 0;
+    background-color: var(--clear);
+    -unity-background-scale-mode: scale-to-fit;
+    transition-property: scale;
+    transition-duration: 0.1s;
+}
+
+.ov-vial.potion-ritual-picked {
+    scale: 1.08;
+}
+
+.entry .ov-place-label {
+    margin-top: 10px;
+    height: 84px;
+    font-size: 38px;
+    -unity-font-style: bold;
+    letter-spacing: -2px;
+    color: var(--text);
+    white-space: normal;
+    -unity-text-align: upper-center;
+}
+
+.ov-check {
+    position: absolute;
+    left: 50%;
+    width: 132px;
+    margin-left: -66px;
+    bottom: 190px;
+    height: 132px;
+    border-radius: 66px;
+    border-width: 6px;
+    border-color: var(--accent);
+    background-color: var(--ov-check-fill);
+}
+
+.entry .ov-check-mark {
+    color: var(--accent);
+}
+
+.ov-spell-signs {
+    position: absolute;
+    left: 290px;
+    right: 290px;
+    top: 392px;
+    height: 100px;
+}
+
+.ov-gauge {
+    position: absolute;
+    right: 6px;
+    top: 452px;
+    width: 220px;
+    height: 800px;
+    align-items: center;
+}
+
+.entry .ov-gauge-label {
+    height: 48px;
+    font-size: 32px;
+    -unity-font-style: bold;
+    letter-spacing: -2px;
+    color: var(--text);
+    -unity-text-outline-width: 3px;
+    -unity-text-outline-color: var(--ink);
+    -unity-text-align: middle-center;
+    white-space: nowrap;
+}
+
+.ov-gauge-glass {
+    flex-grow: 1;
+    align-self: stretch;
+}
+
+.ov-dim {
+    position: absolute;
+    left: -1000px;
+    top: -1000px;
+    right: -1000px;
+    bottom: -1000px;
+    background-color: var(--potion-ritual-dim);
+    opacity: 0;
+}
+
+.ov-rays,
+.ov-glow,
+.ov-final {
+    position: absolute;
+    -unity-background-scale-mode: scale-to-fit;
+}
+
+.ov-reveal-title {
+    top: 180px;
+}
+
+.ov-reveal-tag {
+    top: 312px;
+}
+
+.ov-final-card {
+    width: 960px;
+    flex-direction: column;
+    padding: 56px 50px 50px 50px;
+}
+
+.ov-portrait-glow {
+    position: absolute;
+    left: 50%;
+    width: 560px;
+    margin-left: -280px;
+    top: -110px;
+    height: 560px;
+    -unity-background-scale-mode: stretch-to-fill;
+}
+
+.ov-portrait-big {
+    width: 290px;
+    height: 290px;
+    margin-right: 0;
+    border-radius: 145px;
+}
+
+.ov-final-seal {
+    position: absolute;
+    right: 150px;
+    top: 230px;
+    width: 150px;
+    height: 150px;
+}
+
+.entry .ov-final-title {
+    margin-top: 26px;
+    font-size: 72px;
+    -unity-font-style: bold;
+    letter-spacing: -5px;
+    color: var(--ink);
+    -unity-text-align: middle-center;
+}
+
+.entry .ov-final-text {
+    margin-top: 10px;
+    max-width: 800px;
+    font-size: 40px;
+    color: var(--ink-soft);
+    white-space: normal;
+    -unity-text-align: middle-center;
+}
+
+.ov-final-stars {
+    margin-top: 26px;
+    height: 200px;
+}
+
+.ov-final-stars .ov-medal {
+    margin: 0 14px;
+}
+
+.ov-dialog {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    background-color: var(--scrim);
+}
+
+.ov-pause-board {
+    position: absolute;
+    transform-origin: 0 0;
+}
+
+.ov-dialog-card {
+    width: 900px;
+    flex-direction: column;
+    padding: 60px 56px 64px 56px;
+}
+
+.entry .ov-dialog-title {
+    margin-bottom: 18px;
+    font-size: 74px;
+    -unity-font-style: bold;
+    letter-spacing: -6px;
+    color: var(--ink);
+    -unity-text-align: middle-center;
+}
+
+.entry .ov-dialog-note {
+    margin-top: 10px;
+    margin-bottom: 4px;
+    font-size: 34px;
+    color: var(--ink-soft);
+    white-space: normal;
+    -unity-text-align: middle-center;
+}

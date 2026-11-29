@@ -1,0 +1,134 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cb366b1340824ca495fa0dbe0bc08461, type: 3}
+  m_Name: Catalog
+  m_EditorClassIdentifier: LiquidSort.Foundation.Unity::LiquidSort.Foundation.Unity.ContentCatalog
+  _sprites:
+  - _name: apothecary-shop
+    _sprite: {fileID: 21300000, guid: 7645143dd0534f768333c60a95d23dc2, type: 3}
+  - _name: candle
+    _sprite: {fileID: 21300000, guid: d6c90907488d497fa564229e49241e98, type: 3}
+  - _name: cat
+    _sprite: {fileID: 21300000, guid: 308120d397214fba860f8e32f383a5d6, type: 3}
+  - _name: cauldron
+    _sprite: {fileID: 21300000, guid: e77638e49350474db965cb1e96b81d98, type: 3}
+  - _name: coin
+    _sprite: {fileID: 21300000, guid: e3f6f524d41e4c50841cc946d080b0a6, type: 3}
+  - _name: essence-base
+    _sprite: {fileID: 21300000, guid: 8b9ebc37979f4b6b8402a744f19dce7c, type: 3}
+  - _name: essence-binder
+    _sprite: {fileID: 21300000, guid: 6ec7bfc4c69543e58a8baa384990d46c, type: 3}
+  - _name: essence-green
+    _sprite: {fileID: 21300000, guid: 4c75d42efd494fab94471e0fab152221, type: 3}
+  - _name: essence-purple
+    _sprite: {fileID: 21300000, guid: 04913d81d48d4cb489fefd1e0ad6b72a, type: 3}
+  - _name: essence-red
+    _sprite: {fileID: 21300000, guid: d1111d212b5445198551fdd6c016df0a, type: 3}
+  - _name: essence-spark
+    _sprite: {fileID: 21300000, guid: 25eb8d7fb32e4169aeef6e0634047ea1, type: 3}
+  - _name: herbs
+    _sprite: {fileID: 21300000, guid: 342112233d544e3f834155eb95ff97c0, type: 3}
+  - _name: icon-add
+    _sprite: {fileID: 21300000, guid: 14b02cd7f4ab470da57a8d2faf1ac898, type: 3}
+  - _name: icon-gear
+    _sprite: {fileID: 21300000, guid: c563bfbb89e446068c1b39bdfc588c1b, type: 3}
+  - _name: icon-pause
+    _sprite: {fileID: 21300000, guid: b0eca9028ba4498cb4ecbb590337cddd, type: 3}
+  - _name: icon-shuffle
+    _sprite: {fileID: 21300000, guid: 8dbc8ac01bda4784b7669064b9e41dae, type: 3}
+  - _name: icon-undo
+    _sprite: {fileID: 21300000, guid: d2c15b8a0ee84c54988f05d93ef957a7, type: 3}
+  - _name: jasper-wet
+    _sprite: {fileID: 21300000, guid: f6ca12afebf74fa0817c37e9276fd430, type: 3}
+  - _name: order-brew
+    _sprite: {fileID: 21300000, guid: 285b9d6b1caf46b98a9f67d91f2409b4, type: 3}
+  - _name: potion
+    _sprite: {fileID: 21300000, guid: 983778a85e1d433297854743a7631e8f, type: 3}
+  - _name: potion-heal
+    _sprite: {fileID: 21300000, guid: ea99efd93b254b8da6d91a9b030f827b, type: 3}
+  - _name: potion-love
+    _sprite: {fileID: 21300000, guid: 683ed4ef971c438fbb5b07d7275d8220, type: 3}
+  - _name: potion-silver
+    _sprite: {fileID: 21300000, guid: a4feaa51219c4e24b766c2358f3eec23, type: 3}
+  - _name: question
+    _sprite: {fileID: 21300000, guid: 0d48c35a84314f0584400a25c2b423d4, type: 3}
+  - _name: rating-star
+    _sprite: {fileID: 21300000, guid: 882ffa904ffa492ca0dad9480cd44722, type: 3}
+  - _name: ritual-cauldron
+    _sprite: {fileID: 21300000, guid: 416661aead7f4c4fa76dec569e831f74, type: 3}
+  - _name: ritual-cauldron-cover
+    _sprite: {fileID: 21300000, guid: e77b700a310a41c199e87c1ddb4b371a, type: 3}
+  - _name: ritual-cauldron-heat
+    _sprite: {fileID: 21300000, guid: 884ab7a1eb174ddb8a131c11ce8fb196, type: 3}
+  - _name: skin-gold
+    _sprite: {fileID: 21300000, guid: 79f11b4746264b8582f8a629fed83c6e, type: 3}
+  - _name: skin-parchment
+    _sprite: {fileID: 21300000, guid: 8c116f8db9454bd2b007cdceb22fa265, type: 3}
+  - _name: skin-ribbon-green
+    _sprite: {fileID: 21300000, guid: 99d2dde89cb64831a5c636337dac75e5, type: 3}
+  - _name: skin-ribbon-red
+    _sprite: {fileID: 21300000, guid: 4d6a48cd53474924b57a25c4b13b5ed4, type: 3}
+  - _name: skin-ring
+    _sprite: {fileID: 21300000, guid: 0643cda0172b4fa29c6a204a4f292ee4, type: 3}
+  - _name: skin-tag
+    _sprite: {fileID: 21300000, guid: d5712557e6ac41cc8053245e5e0e7cf0, type: 3}
+  - _name: skin-wood
+    _sprite: {fileID: 21300000, guid: 75de843fa64c4fd89fd86545f848e980, type: 3}
+  - _name: skin-wood-disc
+    _sprite: {fileID: 21300000, guid: e40c9f6e57c5484d8ce29aa190d27384, type: 3}
+  - _name: skin-wood-tall
+    _sprite: {fileID: 21300000, guid: baceb7b7c3f744d795e7331346caa5d0, type: 3}
+  - _name: sparkle
+    _sprite: {fileID: 21300000, guid: c66167d54f9543dc8bb9e1a1b4ebf942, type: 3}
+  - _name: tp-hand
+    _sprite: {fileID: 21300000, guid: 75b75fde20c64ccfab54c18c73daba4d, type: 3}
+  - _name: tp-panel
+    _sprite: {fileID: 21300000, guid: 44d9b692a70b4a5ea3e48365138074f0, type: 3}
+  - _name: visitor-baker
+    _sprite: {fileID: 21300000, guid: 4e0ebae4d4c3481597ffdf3c945d8b53, type: 3}
+  - _name: visitor-frog
+    _sprite: {fileID: 21300000, guid: 2234ffbd14284862a89452f2a2dbafd5, type: 3}
+  - _name: visitor-hunter
+    _sprite: {fileID: 21300000, guid: 2fa810de19884393bb1762948bb3ccbf, type: 3}
+  - _name: visitor-miller
+    _sprite: {fileID: 21300000, guid: 538ead91e7ec4f44a75beb5a734a7ed2, type: 3}
+  - _name: visitor-redcap
+    _sprite: {fileID: 21300000, guid: 3889e3fea7e64691bf1c52ca23362e0f, type: 3}
+  - _name: visitor-shepherd
+    _sprite: {fileID: 21300000, guid: 3944f887bc134cec844caa5eba2c5ac7, type: 3}
+  - _name: visitor-stranger
+    _sprite: {fileID: 21300000, guid: 11ed965fff1649439be3128d544bd96b, type: 3}
+  - _name: visitor-woodcutter
+    _sprite: {fileID: 21300000, guid: ec69dda5db3944f0a12d92e04264460d, type: 3}
+  - _name: wax-seal
+    _sprite: {fileID: 21300000, guid: edcd094b04be47cdaaf828f75bc8d144, type: 3}
+  - _name: workbench-render
+    _sprite: {fileID: 21300000, guid: 5c4f178d74294d7daed0acce58f329c4, type: 3}
+  _clips:
+  - _name: click
+    _clip: {fileID: 8300000, guid: 33d76652fab1437188d10cac52d1f912, type: 3}
+  - _name: cork
+    _clip: {fileID: 8300000, guid: 8ed7e3e4658d43eb9f6ab92b9e331c27, type: 3}
+  - _name: helper
+    _clip: {fileID: 8300000, guid: c9ed9643617c4ee0b2e7f72e3db13289, type: 3}
+  - _name: lift
+    _clip: {fileID: 8300000, guid: f6bd700d56584ad79dc65e71f474f324, type: 3}
+  - _name: mix
+    _clip: {fileID: 8300000, guid: 6b5df931172b4471b362fc043dee1ddf, type: 3}
+  - _name: nope
+    _clip: {fileID: 8300000, guid: 046124b2868e4b4cb0f7e4dab9cec7ad, type: 3}
+  - _name: pour
+    _clip: {fileID: 8300000, guid: 1f254581e3c3423da4a9cdde4bc8eb9d, type: 3}
+  - _name: stuck
+    _clip: {fileID: 8300000, guid: eb45e476629741b0b508a1c428560047, type: 3}
+  - _name: win
+    _clip: {fileID: 8300000, guid: 0b179670a4ae4391899f81e6a694806a, type: 3}

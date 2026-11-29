@@ -1,0 +1,17 @@
+{
+  "name": "LiquidSort.Foundation.Unity",
+  "rootNamespace": "LiquidSort.Foundation.Unity",
+  "references": [
+    "LiquidSort.Foundation",
+    "Unity.InputSystem"
+  ],
+  "includePlatforms": [],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": true,
+  "defineConstraints": [],
+  "versionDefines": [],
+  "noEngineReferences": false
+}

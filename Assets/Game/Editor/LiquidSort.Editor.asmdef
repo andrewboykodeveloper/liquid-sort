@@ -1,0 +1,22 @@
+{
+  "name": "LiquidSort.Editor",
+  "rootNamespace": "LiquidSort.Editor",
+  "references": [
+    "LiquidSort.Core",
+    "LiquidSort.Unity",
+    "LiquidSort.Foundation",
+    "LiquidSort.Foundation.Unity",
+    "LiquidSort.Foundation.Editor"
+  ],
+  "includePlatforms": [
+    "Editor"
+  ],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": true,
+  "defineConstraints": [],
+  "versionDefines": [],
+  "noEngineReferences": false
+}

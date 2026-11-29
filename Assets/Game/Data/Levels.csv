@@ -1,0 +1,31 @@
+id,revision,seed,label,capacity,tip,hint,greedy,layout
+L01,1,0,normal,2,pour,0>1,1.00,A A
+L02,1,0,normal,2,match,0>2 1>0 1>2,1.00,BA AB -
+L03,1,0,normal,4,refusal,,1.00,AABB BBAA -
+L04,1,4000,normal,4,buffer,,1.00,CCBC ABCA BBAA - -
+L05,1,5000,normal,4,undo,,1.00,CCAD BAAB DBBD DACC - -
+L06,1,6000,normal,4,helpers,,1.00,ACAB DCDB BDAC ABCD - -
+L07,1,7000,normal,4,,,1.00,DCAB DADA ACBC BDCB - -
+L08,1,8000,normal,4,,,0.95,BCEA CCEB EDAD EABD BDCA - -
+L09,1,9025,hard,4,,,0.46,EBDD EBAB EDAC AAEC CDBC - -
+L10,1,10000,normal,4,hidden,,1.00,BDAD bDcC AABC BaCD - -
+L11,1,11000,normal,4,,,0.61,ADDC eCEA bcEB BCDB AAeD - -
+L12,1,12000,normal,4,,,1.00,BACA EEBB EAEC BCCD DADD - -
+L13,1,13031,hard,4,,,0.49,DdEA eBcF FDBA dCFE aCBA FBEC - -
+L14,1,14000,normal,4,,,0.72,AADB FBCF BCCD EADF DBFE ACEE - -
+L15,1,15008,hard,4,,,0.43,CFdB ADAD afEC AfeB CBDB eceF - -
+L16,1,16001,hard,4,,,0.38,DECD FCGD CBCF FGGE ABDA EAFA BBGE - -
+L17,1,17000,normal,4,,,0.82,BbdC CDdC aeBA eDBE ECAA - -
+L18,1,18001,normal,4,lid,,0.67,BABB DADC CEAC DDCB#E EAEE - -
+L19,1,19000,normal,4,,,0.58,BFAA#E ADCD BCFE EBBE EFCA CFDD - -
+L20,1,20000,hard,4,,,0.25,BCGB FEBA FECC FGCB DAEA GEAD DGFD - -
+L21,1,21000,hard,4,,,0.33,ACFA#B DACE ADDF#E CFBB EEFE BBDC - -
+L22,1,22001,hard,4,,,0.31,GCbD ACCE EfeA adBG GcDB FDBF eFaG - -
+L23,1,23000,normal,4,,,0.73,CFDC AEBF BFCC ABAE DEFB#C EDDA - -
+L24,1,24000,hard,4,,,0.27,FaeE eCDA DbAB bCDA#E DCFF CBfE - -
+L25,1,25000,hard,4,,,0.22,FAaD GgCG aECF BEdE egBC DFbC#G FdBA - -
+L26,1,26000,normal,4,,,0.91,CEEA FDFC AABB EACG BGDF BCGD FEGD - -
+L27,1,27002,very_hard,4,,,0.08,HDCD EHFA GEeH ABfB cFfA ghcD aGEB dGbC - -
+L28,1,28011,hard,4,,,0.31,BDGE CEAC#D GgDB fFdG FFAC aCEB#G daEB - -
+L29,1,29000,very_hard,4,,,0.03,HcFA BHFG AEgB#F GdFH DAeD eHCB CfaC GDeB - -
+L30,1,30000,very_hard,4,,,0.13,FcdE hdHC cdBC FefA#G BbEA FhHA#G AbGG GgED - -
