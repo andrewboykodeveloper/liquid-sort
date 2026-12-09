@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using LiquidSort.Core;
 using LiquidSort.Unity;
 using NUnit.Framework;
@@ -24,6 +25,107 @@ namespace LiquidSort.Tests
         public void Clean()
         {
             _player.Dispose();
+            AnalyticsBackends.Native = null;
+            AnalyticsBackends.Key = null;
+        }
+
+        [UnityTest]
+        public IEnumerator TheWholePathToTobiasResultTellsItsEventsOnceAllowed()
+        {
+            var trace = new TraceBackend();
+            AnalyticsBackends.Native = () => trace;
+            AnalyticsBackends.Key = "test-key";
+            yield return _player.Open();
+            yield return _player.Until(() => _player.Root.Screens.CurrentDialog == UiNames.PrivacyDialog, "the privacy question");
+            yield return _player.Press(UiNames.PrivacyAllow);
+            Assert.That(trace.Started, Is.True);
+
+            yield return _player.Press(UiNames.Play);
+            yield return _player.Press(UiNames.ShopRight);
+            yield return FirstLesson();
+            yield return Card(TextKeys.PotionResultTitle, TextKeys.PotionNextLesson);
+            yield return _player.Press(UiNames.PotionCardMain);
+
+            yield return Card(TextKeys.EntryJasper, TextKeys.BottleBegin);
+            yield return _player.Press(UiNames.PotionCardMain);
+            yield return _player.Board(UiNames.PotionBottleBoard);
+            yield return _player.Field(4);
+            yield return _player.Tap(0);
+            yield return _player.Spotlight(TextKeys.BottleB2);
+            yield return Poured(SecondPotion.Spare);
+            yield return _player.Pour(0, SecondPotion.Goal);
+            yield return _player.Pour(1, SecondPotion.Goal);
+            yield return Card(TextKeys.BottleWinTitle, TextKeys.PotionNextLesson);
+            yield return _player.Press(UiNames.PotionCardMain);
+
+            yield return Card(TextKeys.EntryJasper, TextKeys.CauldronBegin);
+            yield return _player.Press(UiNames.PotionCardMain);
+            yield return _player.Board(UiNames.PotionCauldronBoard);
+            yield return _player.Field(4);
+            yield return _player.Spotlight(TextKeys.CauldronFind);
+            yield return _player.Press(UiNames.PotionCauldronMixes);
+            yield return _player.Press(UiNames.PotionCauldronSheetLearned);
+            yield return _player.Spotlight(TextKeys.CauldronC1);
+            yield return _player.Pour(ThirdPotion.Red, ThirdPotion.Cauldron);
+            yield return _player.Pour(ThirdPotion.Blue, ThirdPotion.Cauldron);
+            yield return _player.Pour(ThirdPotion.Cauldron, ThirdPotion.Goal);
+            yield return Card(TextKeys.CauldronWinTitle, TextKeys.OrderFirst);
+            yield return _player.Press(UiNames.PotionCardMain);
+            yield return Card(OrderBook.First.Title, TextKeys.OrderAccept);
+            yield return Visit();
+
+            yield return _player.Board(UiNames.PotionOrderBoard);
+            yield return _player.Until(() => _player.Spotlit, "the first meeting with the hints");
+            for (int batch = 0; batch < PotionOrder.BatchCount; batch++)
+            {
+                yield return Brew(OrderBook.First, batch);
+                yield return _player.Board(UiNames.PotionBatchBoard);
+                yield return _player.Press(UiNames.PotionBatchMain);
+            }
+
+            yield return Ritual();
+            yield return Spell();
+
+            foreach ((string name, Dictionary<string, string> fields) in trace.Events)
+            {
+                Debug.Log("analytics trace: " + name + " " + EventJson.Write(fields));
+            }
+
+            Assert.That(trace.Events.Select(e => e.Name), Is.EqualTo(new[]
+            {
+                "tutorial_start", "tutorial_complete", "tutorial_start", "tutorial_complete", "tutorial_start", "mix_recipe_open", "tutorial_complete",
+                "order_start", "level_start", "level_end", "level_start", "level_end", "level_start", "level_end", "ritual_start", "order_complete",
+            }));
+            Assert.That(trace.Events.Where(e => e.Fields.ContainsKey("resumed")).Select(e => e.Fields["resumed"]), Is.All.EqualTo("false"));
+            Assert.That(trace.Events[5].Fields["kind"], Is.EqualTo("required"));
+            for (int i = 0; i < trace.Events.Count; i++)
+            {
+                if (trace.Events[i].Name == "level_end" || trace.Events[i].Name == "tutorial_complete")
+                {
+                    string start = trace.Events[i].Name == "level_end" ? "level_start" : "tutorial_start";
+                    var opened = trace.Events.Take(i).Last(e => e.Name == start);
+                    Assert.That(trace.Events[i].Fields["attempt_id"], Is.EqualTo(opened.Fields["attempt_id"]), trace.Events[i].Name + " pairs with its start");
+                }
+            }
+
+            Assert.That(trace.Events.Select(e => e.Fields["platform"]).Distinct(), Is.EqualTo(new[] { "editor" }));
+        }
+
+        private sealed class TraceBackend : IAnalyticsBackend
+        {
+            public readonly List<(string Name, Dictionary<string, string> Fields)> Events = new List<(string, Dictionary<string, string>)>();
+
+            public bool Started { get; private set; }
+
+            public string Name => "the test's trace";
+
+            public void Activate(string key, TelemetryBuild build) => Started = true;
+
+            public void SetSending(bool on)
+            {
+            }
+
+            public void Report(string name, IReadOnlyDictionary<string, string> fields) => Events.Add((name, new Dictionary<string, string>(fields)));
         }
 
         [UnityTest]
@@ -37,25 +139,24 @@ namespace LiquidSort.Tests
         }
 
         [UnityTest]
-        public IEnumerator PlayOpensTheLetterAndJaspersWordsLeadToTheFirstLesson()
+        public IEnumerator PlayOpensTheArrivalAndJaspersWordsLeadToTheFirstLesson()
         {
             yield return _player.Open();
             yield return _player.Press(UiNames.Play);
-            yield return _player.Board(UiNames.PotionStoryBoard);
-            Assert.That(_player.Shown(UiNames.PotionLetter), Is.True, "the letter comes first");
-            Assert.That(_player.Words(UiNames.PotionNextLabel), Is.EqualTo(_player.Text(TextKeys.PotionEnter)));
-
-            string[] speeches = { TextKeys.PotionSpeech2, TextKeys.PotionSpeech3, TextKeys.PotionSpeech4 };
-            foreach (string speech in speeches)
-            {
-                yield return _player.Press(UiNames.PotionNext);
-                yield return _player.Until(() => _player.Shown(UiNames.PotionSpeech) && _player.Words(UiNames.PotionSpeechText) == _player.Text(speech), "Jasper's " + speech);
-            }
-
-            Assert.That(_player.Words(UiNames.PotionNextLabel), Is.EqualTo(_player.Text(TextKeys.PotionHelpJasper)));
-            yield return _player.Press(UiNames.PotionNext);
+            yield return _player.Until(() => _player.Shown(UiNames.ShopLetter), "Elian's letter over the street");
+            Assert.That(_player.Words(UiNames.ShopLetterTitle), Is.EqualTo(_player.Text(TextKeys.PotionLetterTitle)));
+            Assert.That(_player.Words(UiNames.ShopMainLabel), Is.EqualTo(_player.Text(TextKeys.PotionNext)));
+            yield return _player.Press(UiNames.ShopMain);
+            string atDoor = _player.Text(TextKeys.PotionSpeech2) + " " + _player.Text(TextKeys.PotionSpeech3);
+            yield return _player.Until(() => _player.Shown(UiNames.ShopSay) && Said() == atDoor, "wet Jasper's two lines at the door");
+            Assert.That(_player.Words(UiNames.ShopMainLabel), Is.EqualTo(_player.Text(TextKeys.PotionEnter)));
+            yield return _player.Press(UiNames.ShopMain);
+            yield return _player.Until(() => Said() == _player.Text(TextKeys.PotionSpeech4), "Jasper's ask inside the shop");
+            Assert.That(_player.Words(UiNames.ShopMainLabel), Is.EqualTo(_player.Text(TextKeys.PotionHelpJasper)));
+            yield return _player.Press(UiNames.ShopMain);
             yield return _player.Board(UiNames.PotionLessonBoard);
             yield return _player.Field(3);
+            Assert.That(_player.Shown(UiNames.Shop), Is.False, "the lesson is the path's own screen");
         }
 
         [UnityTest]
@@ -63,7 +164,7 @@ namespace LiquidSort.Tests
         {
             yield return _player.Open();
             yield return _player.Press(UiNames.Play);
-            yield return _player.Press(UiNames.PotionSkip);
+            yield return _player.Press(UiNames.ShopRight);
             yield return FirstLesson();
             Assert.That(_player.Spotlights, Is.EqualTo(Texts(TextKeys.PotionT1, TextKeys.PotionT2, TextKeys.CoachRecipeChecks)));
             Assert.That(_player.Words(UiNames.PotionCardTitle), Is.EqualTo(_player.Text(TextKeys.PotionResultTitle)));
@@ -80,7 +181,7 @@ namespace LiquidSort.Tests
         {
             yield return _player.Open();
             yield return _player.Press(UiNames.Play);
-            yield return _player.Press(UiNames.PotionSkip);
+            yield return _player.Press(UiNames.ShopRight);
             yield return FirstLesson();
 
             yield return _player.Open();
@@ -152,7 +253,7 @@ namespace LiquidSort.Tests
             yield return Card(TextKeys.CauldronWinTitle, TextKeys.OrderFirst);
             yield return _player.Press(UiNames.PotionCardMain);
             yield return Card(OrderBook.First.Title, TextKeys.OrderAccept);
-            yield return _player.Press(UiNames.PotionCardMain);
+            yield return Visit();
             yield return _player.Board(UiNames.PotionOrderBoard);
             yield return _player.Until(() => _player.Spotlit, "the first meeting with the hints");
             Assert.That(_player.Spotlights, Is.EqualTo(Texts(TextKeys.CoachHints)));
@@ -171,9 +272,12 @@ namespace LiquidSort.Tests
             yield return Ritual();
             yield return Spell();
             Assert.That(_player.Spotlights, Is.EqualTo(Texts(TextKeys.CoachHints, TextKeys.CoachRecipeChecks)));
-            Assert.That(_player.Takes(UiNames.PotionResultNext), Is.True);
-            Assert.That(_player.Takes(UiNames.PotionResultAgain), Is.True);
-            Assert.That(_player.Takes(UiNames.PotionResultMain), Is.True);
+            yield return HandedOver();
+            Assert.That(_player.Words(UiNames.ShopResultScore), Is.EqualTo(_player.Format(TextKeys.ShopScore, 9, 9)), "the score written, the shortest brews' 9 of 9");
+            Assert.That(_player.Takes(UiNames.ShopFirst), Is.True, "to the next guest");
+            Assert.That(_player.Takes(UiNames.ShopSecond), Is.True, "the map");
+            Assert.That(_player.Takes(UiNames.ShopRight), Is.True, "brew again");
+            Assert.That(_player.Takes(UiNames.ShopLeft), Is.True, "the menu");
         }
 
         [UnityTest]
@@ -186,6 +290,7 @@ namespace LiquidSort.Tests
             _player.Keep(_player.PathFolder, FirstMeetings.Key, "first-meetings");
             yield return _player.Open();
             yield return _player.Press(UiNames.Play);
+            yield return _player.Press(UiNames.ShopMain);
             yield return _player.Board(UiNames.PotionRitualBoard);
             Assert.That(_player.Words(UiNames.PotionRitualCount), Is.EqualTo(_player.Format(TextKeys.OrderInBowl, PotionOrder.BatchCount, PotionOrder.BatchCount)));
             yield return Spell();
@@ -200,11 +305,13 @@ namespace LiquidSort.Tests
             _player.Keep(_player.PathFolder, PotionOrder.Key, "tobias-result");
             yield return _player.Open();
             yield return _player.Press(UiNames.Play);
-            yield return _player.Board(UiNames.PotionResultBoard);
-            yield return _player.Press(UiNames.PotionResultNext);
+            yield return HandedOver();
+            yield return _player.Press(UiNames.ShopFirst);
             OrderCard next = OrderBook.At(1);
             yield return Card(next.Title, TextKeys.OrderAccept);
             Assert.That(_player.Words(UiNames.PotionCardText), Is.EqualTo(_player.Text(next.Request)));
+            yield return PastTheDoor();
+            yield return _player.Until(() => Said() == _player.Text(next.Request), "Greta's own request in the shop");
         }
 
         [UnityTest]
@@ -216,9 +323,10 @@ namespace LiquidSort.Tests
             _player.Keep(_player.PathFolder, PotionOrder.Key, "tobias-result");
             yield return _player.Open();
             yield return _player.Press(UiNames.Play);
-            yield return _player.Board(UiNames.PotionResultBoard);
-            yield return _player.Press(UiNames.PotionResultAgain);
+            yield return HandedOver();
+            yield return _player.Press(UiNames.ShopRight);
             yield return Card(OrderBook.First.Title, TextKeys.OrderAccept);
+            yield return _player.Until(() => _player.Takes(UiNames.ShopFirst), "his request in the shop again, with no knock");
         }
 
         [UnityTest]
@@ -331,7 +439,7 @@ namespace LiquidSort.Tests
             yield return Card(TextKeys.CauldronWinTitle, TextKeys.OrderFirst);
             yield return _player.Press(UiNames.PotionCardMain);
             yield return Card(OrderBook.First.Title, TextKeys.OrderAccept);
-            yield return _player.Press(UiNames.PotionCardMain);
+            yield return Visit();
             yield return _player.Board(UiNames.PotionOrderBoard);
             yield return _player.Field(Start(0).BottleCount);
         }
@@ -376,6 +484,7 @@ namespace LiquidSort.Tests
             yield return _player.Open();
             Assert.That(_player.Words(UiNames.HomeLevel), Is.EqualTo(_player.Text(OrderBook.First.Heading)));
             yield return _player.Press(UiNames.Play);
+            yield return _player.Press(UiNames.ShopMain);
             yield return _player.Board(UiNames.PotionOrderBoard);
             LevelInfo level = OrderBook.First.LevelOf(1);
             yield return _player.Field(PuzzleState.Decode(level.Layout, level.Capacity).BottleCount);
@@ -402,7 +511,7 @@ namespace LiquidSort.Tests
         {
             yield return _player.Open();
             yield return _player.Press(UiNames.Play);
-            yield return _player.Press(UiNames.PotionSkip);
+            yield return _player.Press(UiNames.ShopRight);
             yield return _player.Board(UiNames.PotionLessonBoard);
             yield return _player.Field(3);
             yield return _player.Back();
@@ -435,6 +544,38 @@ namespace LiquidSort.Tests
             yield return _player.Tap(into);
             yield return _player.Until(() => _player.Root.Board.Busy, "a pour into " + into);
             yield return _player.Until(() => !_player.Root.Board.Busy, "the pour into " + into + " drawn");
+        }
+
+        private IEnumerator Visit()
+        {
+            yield return _player.Press(UiNames.ShopMain);
+            yield return _player.Press(UiNames.ShopBeat);
+            yield return _player.Press(UiNames.ShopFirst);
+        }
+
+        private IEnumerator HandedOver()
+        {
+            yield return _player.Until(() => _player.Takes(UiNames.ShopBeat) || _player.Takes(UiNames.ShopFirst), "the hand-over in the shop");
+            if (_player.Takes(UiNames.ShopBeat))
+            {
+                yield return _player.Press(UiNames.ShopBeat);
+            }
+
+            yield return _player.Until(() => _player.Takes(UiNames.ShopFirst), "the result in the shop");
+        }
+
+        private IEnumerator PastTheDoor()
+        {
+            yield return _player.Until(() => _player.Takes(UiNames.ShopBeat) || _player.Takes(UiNames.ShopFirst), "Greta's door or her request");
+            if (_player.Takes(UiNames.ShopBeat))
+            {
+                yield return _player.Press(UiNames.ShopBeat);
+            }
+        }
+
+        private string Said()
+        {
+            return _player.Ui.Q<Label>(UiNames.ShopSayText).text;
         }
 
         private IEnumerator Card(string title, string main)

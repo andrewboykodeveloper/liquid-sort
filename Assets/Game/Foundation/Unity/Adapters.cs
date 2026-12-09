@@ -257,6 +257,8 @@ namespace LiquidSort.Foundation.Unity
             _step = step;
         }
 
+        public float Fraction => (float)_ticker.Fraction;
+
         public void Update()
         {
             _ticker.Advance(Time.deltaTime, _step);

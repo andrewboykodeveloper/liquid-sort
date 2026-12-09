@@ -514,7 +514,7 @@ namespace LiquidSort.Unity
             icon.style.unityBackgroundImageTintColor = fog ? new Color(0.9f, 0.87f, 1f) : new Color(0.86f, 0.22f, 0.2f);
         }
 
-        private Sprite VisitorArt(string visitor)
+        internal Sprite VisitorArt(string visitor)
         {
             switch (visitor)
             {
@@ -537,7 +537,7 @@ namespace LiquidSort.Unity
             }
         }
 
-        private Sprite EssenceArt(int color)
+        internal Sprite EssenceArt(int color)
         {
             switch (color)
             {
@@ -556,7 +556,7 @@ namespace LiquidSort.Unity
             }
         }
 
-        private Sprite OrderPotionArt(OrderPotion potion)
+        internal Sprite OrderPotionArt(OrderPotion potion)
         {
             switch (potion)
             {
@@ -803,6 +803,7 @@ namespace LiquidSort.Unity
 
             _path.ShowSheet(_orderSheet, _orderField);
             _path.Log("mixes open");
+            _path._course.Facts?.MixesOpened(order.Card.OrderId, order.BatchIndex, false);
         }
 
         internal void OrderCardMain()
@@ -1156,7 +1157,7 @@ namespace LiquidSort.Unity
                 _path._glowTargets.Add(ButtonRect(_orderUndo));
             }
 
-            if (laid && still && !_path._mixesShown && !_pauseShown && !_path._coach.SpotlightUp)
+            if (laid && still && !_path._mixesShown && !_pauseShown && !_path._coach.SpotlightUp && !_path._shopView.Covers)
             {
                 string brew = order.Card.OrderId + "/" + order.BatchIndex.ToString(CultureInfo.InvariantCulture);
                 CoachTip tip = coaching.ForOrder(brew, order.HintsLeft, field);

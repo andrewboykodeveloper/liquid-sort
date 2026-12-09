@@ -26,3 +26,6 @@ anim_short_scale,0.35
 lift_height,0.22
 tip_seconds,6
 refusal_seconds,2.2
+shop_door_seconds,1.5
+shop_counter_seconds,1.3
+shop_handover_seconds,2.8

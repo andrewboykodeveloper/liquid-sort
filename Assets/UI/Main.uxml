@@ -1,6 +1,7 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements">
     <Style src="Theme.uss" />
     <Style src="ReviewPotion.uss" />
+    <Style src="Shop.uss" />
     <ui:VisualElement name="root" class="root" picking-mode="Ignore">
         <ui:VisualElement name="safe" class="safe" picking-mode="Ignore">
             <ui:VisualElement name="home" class="screen home">
@@ -638,6 +639,233 @@
                     <ui:VisualElement name="potion-coach-hand" class="potion-hand hidden" picking-mode="Ignore" />
                 </ui:VisualElement>
             </ui:VisualElement>
+            <ui:VisualElement name="shop" class="nav-full shop hidden" picking-mode="Ignore">
+                <ui:VisualElement name="shop-stage" class="nav-full shop-stage">
+                    <ui:VisualElement class="shop-layer hidden" picking-mode="Ignore" />
+                    <ui:VisualElement class="shop-layer hidden" picking-mode="Ignore" />
+                    <ui:VisualElement class="shop-layer hidden" picking-mode="Ignore" />
+                    <ui:VisualElement class="shop-layer hidden" picking-mode="Ignore" />
+                    <ui:VisualElement class="shop-layer hidden" picking-mode="Ignore" />
+                    <ui:VisualElement class="shop-layer hidden" picking-mode="Ignore" />
+                    <ui:VisualElement class="shop-layer hidden" picking-mode="Ignore" />
+                    <ui:VisualElement class="shop-layer hidden" picking-mode="Ignore" />
+                    <ui:VisualElement class="shop-layer hidden" picking-mode="Ignore" />
+                    <ui:VisualElement class="shop-layer hidden" picking-mode="Ignore" />
+                    <ui:VisualElement class="shop-layer hidden" picking-mode="Ignore" />
+                    <ui:VisualElement class="shop-layer hidden" picking-mode="Ignore" />
+                    <ui:VisualElement name="shop-scrim" class="shop-scrim hidden" picking-mode="Ignore" />
+                </ui:VisualElement>
+                <ui:VisualElement name="shop-board" class="entry-board entry-on shop-board" picking-mode="Ignore">
+                    <ui:Button name="shop-beat" class="shop-beat hidden" />
+                    <ui:Label name="shop-chip" class="shop-chip shop-chip-middle hidden" picking-mode="Ignore" />
+                    <ui:VisualElement name="shop-letter" class="potion-panel shop-letter hidden" picking-mode="Ignore">
+                        <ui:Label name="shop-letter-title" class="shop-letter-title" picking-mode="Ignore" />
+                        <ui:Label name="shop-letter-0" class="shop-paragraph" picking-mode="Ignore" />
+                        <ui:Label name="shop-letter-1" class="shop-paragraph" picking-mode="Ignore" />
+                        <ui:Label name="shop-letter-2" class="shop-paragraph shop-paragraph-soft" picking-mode="Ignore" />
+                    </ui:VisualElement>
+                    <ui:VisualElement name="shop-result" class="potion-panel shop-result hidden" picking-mode="Ignore">
+                        <ui:VisualElement name="shop-result-flask" class="shop-result-flask" picking-mode="Ignore" />
+                        <ui:Label name="shop-result-title" class="shop-result-title" picking-mode="Ignore" />
+                        <ui:VisualElement name="shop-result-star" class="shop-star" picking-mode="Ignore" />
+                        <ui:Label name="shop-result-score" class="shop-result-score" picking-mode="Ignore" />
+                    </ui:VisualElement>
+                    <ui:VisualElement name="shop-reply" class="potion-panel shop-bubble hidden" picking-mode="Ignore">
+                        <ui:Label name="shop-reply-text" class="shop-bubble-text" picking-mode="Ignore" />
+                        <ui:VisualElement name="shop-reply-tail" class="shop-tail shop-tail-down" picking-mode="Ignore"><ui:VisualElement class="shop-tail-mark" picking-mode="Ignore" /></ui:VisualElement>
+                    </ui:VisualElement>
+                    <ui:VisualElement name="shop-say" class="potion-panel shop-say hidden" picking-mode="Ignore">
+                        <ui:Label name="shop-say-text" class="shop-say-text" picking-mode="Ignore" />
+                        <ui:VisualElement name="shop-say-tail" class="shop-tail shop-tail-up" picking-mode="Ignore"><ui:VisualElement class="shop-tail-mark" picking-mode="Ignore" /></ui:VisualElement>
+                        <ui:Label name="shop-say-name" class="shop-say-name" picking-mode="Ignore" />
+                        <ui:VisualElement name="shop-say-who" class="ov-portrait shop-say-who hidden" picking-mode="Ignore"><ui:VisualElement class="ov-ring" picking-mode="Ignore" /></ui:VisualElement>
+                    </ui:VisualElement>
+                    <ui:VisualElement name="shop-card" class="potion-panel shop-card hidden" picking-mode="Ignore">
+                        <ui:VisualElement name="shop-card-who" class="ov-portrait shop-card-who" picking-mode="Ignore"><ui:VisualElement class="ov-ring" picking-mode="Ignore" /></ui:VisualElement>
+                        <ui:Label name="shop-card-title" class="shop-card-title" picking-mode="Ignore" />
+                        <ui:VisualElement name="shop-card-potion" class="shop-card-potion" picking-mode="Ignore" />
+                        <ui:Label name="shop-card-potion-name" class="shop-card-potion-name" picking-mode="Ignore" />
+                        <ui:Label name="shop-card-goal" class="shop-card-goal" picking-mode="Ignore" />
+                        <ui:VisualElement class="shop-card-row" picking-mode="Ignore">
+                            <ui:VisualElement name="shop-card-essence-0" class="shop-card-essence" picking-mode="Ignore" />
+                            <ui:VisualElement name="shop-card-essence-1" class="shop-card-essence" picking-mode="Ignore" />
+                            <ui:VisualElement name="shop-card-essence-2" class="shop-card-essence" picking-mode="Ignore" />
+                            <ui:Label name="shop-card-arrow" class="shop-card-arrow" picking-mode="Ignore" />
+                            <ui:VisualElement name="shop-card-cauldron" class="shop-card-cauldron" picking-mode="Ignore" />
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+                    <ui:Button name="shop-left" class="entry-button potion-home hidden">
+                        <ui:VisualElement class="entry-skin potion-skin-secondary" picking-mode="Ignore">
+                            <ui:Label name="shop-left-label" class="entry-button-label entry-light potion-small-label" picking-mode="Ignore" />
+                        </ui:VisualElement>
+                    </ui:Button>
+                    <ui:Button name="shop-right" class="entry-button potion-skip hidden">
+                        <ui:VisualElement class="entry-skin potion-skin-secondary" picking-mode="Ignore">
+                            <ui:Label name="shop-right-label" class="potion-skip-label" picking-mode="Ignore" />
+                        </ui:VisualElement>
+                    </ui:Button>
+                    <ui:Button name="shop-main" class="entry-button potion-wide-main hidden">
+                        <ui:VisualElement class="entry-skin potion-skin-primary" picking-mode="Ignore">
+                            <ui:Label name="shop-main-label" class="entry-button-label entry-ink" picking-mode="Ignore" />
+                        </ui:VisualElement>
+                    </ui:Button>
+                    <ui:Button name="shop-second" class="entry-button shop-second hidden">
+                        <ui:VisualElement class="entry-skin potion-skin-secondary" picking-mode="Ignore">
+                            <ui:Label name="shop-second-label" class="shop-pair-label entry-light" picking-mode="Ignore" />
+                        </ui:VisualElement>
+                    </ui:Button>
+                    <ui:Button name="shop-first" class="entry-button shop-first hidden">
+                        <ui:VisualElement class="entry-skin potion-skin-primary" picking-mode="Ignore">
+                            <ui:Label name="shop-first-label" class="shop-pair-label entry-ink" picking-mode="Ignore" />
+                        </ui:VisualElement>
+                    </ui:Button>
+                    <ui:VisualElement name="shop-alert" class="potion-panel shop-alert hidden" picking-mode="Ignore">
+                        <ui:Label name="shop-alert-text" class="shop-alert-text" picking-mode="Ignore" />
+                        <ui:Button name="shop-alert-retry" class="entry-button shop-alert-retry">
+                            <ui:VisualElement class="entry-skin potion-skin-primary" picking-mode="Ignore">
+                                <ui:Label name="shop-alert-retry-label" class="entry-button-label entry-ink potion-small-label" picking-mode="Ignore" />
+                            </ui:VisualElement>
+                        </ui:Button>
+                    </ui:VisualElement>
+                </ui:VisualElement>
+                <ui:VisualElement name="map" class="nav-full map hidden" picking-mode="Ignore">
+                    <ui:VisualElement name="map-stage" class="nav-full map-stage">
+                        <ui:VisualElement class="shop-layer" picking-mode="Ignore" />
+                    </ui:VisualElement>
+                    <ui:VisualElement name="map-board" class="entry-board entry-on map-board" picking-mode="Ignore">
+                        <ui:VisualElement name="map-chapter-line" class="map-chapter-line" picking-mode="Ignore" />
+                        <ui:Button name="map-shop" class="map-shop"><ui:Label name="map-shop-label" class="map-shop-label" picking-mode="Ignore" /></ui:Button>
+                        <ui:Button name="map-node-0" class="map-node">
+                            <ui:VisualElement name="map-node-0-glow" class="map-node-glow" picking-mode="Ignore" />
+                            <ui:VisualElement name="map-node-0-disc" class="map-node-disc" picking-mode="Ignore" />
+                            <ui:VisualElement name="map-node-0-face" class="ov-portrait map-node-face" picking-mode="Ignore"><ui:VisualElement class="ov-ring" picking-mode="Ignore" /></ui:VisualElement>
+                            <ui:VisualElement name="map-node-0-shade" class="map-node-shade" picking-mode="Ignore" />
+                            <ui:VisualElement name="map-node-0-lock" class="map-node-lock" picking-mode="Ignore"><ui:VisualElement class="map-node-lock-arc" picking-mode="Ignore" /><ui:VisualElement class="map-node-lock-body" picking-mode="Ignore" /></ui:VisualElement>
+                            <ui:VisualElement name="map-node-0-check" class="map-node-check" picking-mode="Ignore"><ui:VisualElement class="ov-chip-tick" picking-mode="Ignore" /></ui:VisualElement>
+                            <ui:VisualElement name="map-node-0-label" class="map-node-label map-node-label-right" picking-mode="Ignore">
+                                <ui:Label name="map-node-0-name" class="map-node-name" picking-mode="Ignore" />
+                                <ui:VisualElement class="map-node-state-row" picking-mode="Ignore">
+                                    <ui:VisualElement name="map-node-0-star" class="map-node-star" picking-mode="Ignore" />
+                                    <ui:Label name="map-node-0-state" class="map-node-state" picking-mode="Ignore" />
+                                </ui:VisualElement>
+                            </ui:VisualElement>
+                        </ui:Button>
+                        <ui:Button name="map-node-1" class="map-node">
+                            <ui:VisualElement name="map-node-1-glow" class="map-node-glow" picking-mode="Ignore" />
+                            <ui:VisualElement name="map-node-1-disc" class="map-node-disc" picking-mode="Ignore" />
+                            <ui:VisualElement name="map-node-1-face" class="ov-portrait map-node-face" picking-mode="Ignore"><ui:VisualElement class="ov-ring" picking-mode="Ignore" /></ui:VisualElement>
+                            <ui:VisualElement name="map-node-1-shade" class="map-node-shade" picking-mode="Ignore" />
+                            <ui:VisualElement name="map-node-1-lock" class="map-node-lock" picking-mode="Ignore"><ui:VisualElement class="map-node-lock-arc" picking-mode="Ignore" /><ui:VisualElement class="map-node-lock-body" picking-mode="Ignore" /></ui:VisualElement>
+                            <ui:VisualElement name="map-node-1-check" class="map-node-check" picking-mode="Ignore"><ui:VisualElement class="ov-chip-tick" picking-mode="Ignore" /></ui:VisualElement>
+                            <ui:VisualElement name="map-node-1-label" class="map-node-label" picking-mode="Ignore">
+                                <ui:Label name="map-node-1-name" class="map-node-name" picking-mode="Ignore" />
+                                <ui:VisualElement class="map-node-state-row" picking-mode="Ignore">
+                                    <ui:VisualElement name="map-node-1-star" class="map-node-star" picking-mode="Ignore" />
+                                    <ui:Label name="map-node-1-state" class="map-node-state" picking-mode="Ignore" />
+                                </ui:VisualElement>
+                            </ui:VisualElement>
+                        </ui:Button>
+                        <ui:Button name="map-node-2" class="map-node">
+                            <ui:VisualElement name="map-node-2-glow" class="map-node-glow" picking-mode="Ignore" />
+                            <ui:VisualElement name="map-node-2-disc" class="map-node-disc" picking-mode="Ignore" />
+                            <ui:VisualElement name="map-node-2-face" class="ov-portrait map-node-face" picking-mode="Ignore"><ui:VisualElement class="ov-ring" picking-mode="Ignore" /></ui:VisualElement>
+                            <ui:VisualElement name="map-node-2-shade" class="map-node-shade" picking-mode="Ignore" />
+                            <ui:VisualElement name="map-node-2-lock" class="map-node-lock" picking-mode="Ignore"><ui:VisualElement class="map-node-lock-arc" picking-mode="Ignore" /><ui:VisualElement class="map-node-lock-body" picking-mode="Ignore" /></ui:VisualElement>
+                            <ui:VisualElement name="map-node-2-check" class="map-node-check" picking-mode="Ignore"><ui:VisualElement class="ov-chip-tick" picking-mode="Ignore" /></ui:VisualElement>
+                            <ui:VisualElement name="map-node-2-label" class="map-node-label" picking-mode="Ignore">
+                                <ui:Label name="map-node-2-name" class="map-node-name" picking-mode="Ignore" />
+                                <ui:VisualElement class="map-node-state-row" picking-mode="Ignore">
+                                    <ui:VisualElement name="map-node-2-star" class="map-node-star" picking-mode="Ignore" />
+                                    <ui:Label name="map-node-2-state" class="map-node-state" picking-mode="Ignore" />
+                                </ui:VisualElement>
+                            </ui:VisualElement>
+                        </ui:Button>
+                        <ui:Button name="map-node-3" class="map-node">
+                            <ui:VisualElement name="map-node-3-glow" class="map-node-glow" picking-mode="Ignore" />
+                            <ui:VisualElement name="map-node-3-disc" class="map-node-disc" picking-mode="Ignore" />
+                            <ui:VisualElement name="map-node-3-face" class="ov-portrait map-node-face" picking-mode="Ignore"><ui:VisualElement class="ov-ring" picking-mode="Ignore" /></ui:VisualElement>
+                            <ui:VisualElement name="map-node-3-shade" class="map-node-shade" picking-mode="Ignore" />
+                            <ui:VisualElement name="map-node-3-lock" class="map-node-lock" picking-mode="Ignore"><ui:VisualElement class="map-node-lock-arc" picking-mode="Ignore" /><ui:VisualElement class="map-node-lock-body" picking-mode="Ignore" /></ui:VisualElement>
+                            <ui:VisualElement name="map-node-3-check" class="map-node-check" picking-mode="Ignore"><ui:VisualElement class="ov-chip-tick" picking-mode="Ignore" /></ui:VisualElement>
+                            <ui:VisualElement name="map-node-3-label" class="map-node-label" picking-mode="Ignore">
+                                <ui:Label name="map-node-3-name" class="map-node-name" picking-mode="Ignore" />
+                                <ui:VisualElement class="map-node-state-row" picking-mode="Ignore">
+                                    <ui:VisualElement name="map-node-3-star" class="map-node-star" picking-mode="Ignore" />
+                                    <ui:Label name="map-node-3-state" class="map-node-state" picking-mode="Ignore" />
+                                </ui:VisualElement>
+                            </ui:VisualElement>
+                        </ui:Button>
+                        <ui:Label name="map-chapter" class="map-chapter" picking-mode="Ignore" />
+                        <ui:VisualElement name="map-strip" class="potion-panel map-strip" picking-mode="Ignore">
+                            <ui:Label name="map-strip-count" class="map-strip-count" picking-mode="Ignore" />
+                            <ui:VisualElement name="map-dot-0" class="map-dot" picking-mode="Ignore" />
+                            <ui:VisualElement class="map-link" picking-mode="Ignore" />
+                            <ui:VisualElement name="map-dot-1" class="map-dot" picking-mode="Ignore" />
+                            <ui:VisualElement class="map-link" picking-mode="Ignore" />
+                            <ui:VisualElement name="map-dot-2" class="map-dot" picking-mode="Ignore" />
+                            <ui:VisualElement class="map-link" picking-mode="Ignore" />
+                            <ui:VisualElement name="map-dot-3" class="map-dot" picking-mode="Ignore" />
+                        </ui:VisualElement>
+                        <ui:VisualElement name="map-dim" class="map-dim hidden" picking-mode="Ignore" />
+                        <ui:Button name="map-main" class="entry-button potion-wide-main">
+                            <ui:VisualElement class="entry-skin potion-skin-primary" picking-mode="Ignore">
+                                <ui:Label name="map-main-label" class="entry-button-label entry-ink map-goal" picking-mode="Ignore" />
+                            </ui:VisualElement>
+                        </ui:Button>
+                        <ui:Button name="map-close" class="entry-button potion-home">
+                            <ui:VisualElement class="entry-skin potion-skin-secondary" picking-mode="Ignore">
+                                <ui:Label name="map-close-label" class="entry-button-label entry-light potion-small-label" picking-mode="Ignore" />
+                            </ui:VisualElement>
+                        </ui:Button>
+                        <ui:VisualElement name="map-note" class="potion-panel shop-bubble map-note hidden" picking-mode="Ignore">
+                            <ui:Label name="map-note-title" class="shop-bubble-title" picking-mode="Ignore" />
+                            <ui:Label name="map-note-text" class="shop-bubble-text" picking-mode="Ignore" />
+                            <ui:VisualElement name="map-note-tail" class="shop-tail shop-tail-down" picking-mode="Ignore"><ui:VisualElement class="shop-tail-mark" picking-mode="Ignore" /></ui:VisualElement>
+                        </ui:VisualElement>
+                        <ui:VisualElement name="map-record" class="potion-panel map-record hidden" picking-mode="Ignore">
+                            <ui:VisualElement name="map-record-who" class="ov-portrait map-record-who" picking-mode="Ignore"><ui:VisualElement class="ov-ring" picking-mode="Ignore" /></ui:VisualElement>
+                            <ui:Label name="map-record-title" class="map-record-title" picking-mode="Ignore" />
+                            <ui:Label name="map-record-potion" class="map-record-potion" picking-mode="Ignore" />
+                            <ui:VisualElement name="map-record-scored" class="map-record-scored" picking-mode="Ignore">
+                                <ui:VisualElement class="map-record-score-row" picking-mode="Ignore">
+                                    <ui:VisualElement name="map-record-star" class="shop-star" picking-mode="Ignore" />
+                                    <ui:Label name="map-record-score" class="map-record-score" picking-mode="Ignore" />
+                                </ui:VisualElement>
+                                <ui:VisualElement class="map-record-row" picking-mode="Ignore">
+                                    <ui:VisualElement name="map-record-essence-0" class="map-record-essence" picking-mode="Ignore" />
+                                    <ui:Label name="map-record-brew-0" class="map-record-brew" picking-mode="Ignore" />
+                                    <ui:VisualElement name="map-record-mini-0-0" class="map-record-mini" picking-mode="Ignore" />
+                                    <ui:VisualElement name="map-record-mini-0-1" class="map-record-mini" picking-mode="Ignore" />
+                                    <ui:VisualElement name="map-record-mini-0-2" class="map-record-mini" picking-mode="Ignore" />
+                                </ui:VisualElement>
+                                <ui:VisualElement class="map-record-row" picking-mode="Ignore">
+                                    <ui:VisualElement name="map-record-essence-1" class="map-record-essence" picking-mode="Ignore" />
+                                    <ui:Label name="map-record-brew-1" class="map-record-brew" picking-mode="Ignore" />
+                                    <ui:VisualElement name="map-record-mini-1-0" class="map-record-mini" picking-mode="Ignore" />
+                                    <ui:VisualElement name="map-record-mini-1-1" class="map-record-mini" picking-mode="Ignore" />
+                                    <ui:VisualElement name="map-record-mini-1-2" class="map-record-mini" picking-mode="Ignore" />
+                                </ui:VisualElement>
+                                <ui:VisualElement class="map-record-row" picking-mode="Ignore">
+                                    <ui:VisualElement name="map-record-essence-2" class="map-record-essence" picking-mode="Ignore" />
+                                    <ui:Label name="map-record-brew-2" class="map-record-brew" picking-mode="Ignore" />
+                                    <ui:VisualElement name="map-record-mini-2-0" class="map-record-mini" picking-mode="Ignore" />
+                                    <ui:VisualElement name="map-record-mini-2-1" class="map-record-mini" picking-mode="Ignore" />
+                                    <ui:VisualElement name="map-record-mini-2-2" class="map-record-mini" picking-mode="Ignore" />
+                                </ui:VisualElement>
+                            </ui:VisualElement>
+                            <ui:VisualElement name="map-record-unscored" class="map-record-unscored hidden" picking-mode="Ignore">
+                                <ui:VisualElement class="map-record-check" picking-mode="Ignore"><ui:VisualElement class="ov-chip-tick" picking-mode="Ignore" /></ui:VisualElement>
+                                <ui:Label name="map-record-unscored-text" class="map-record-unscored-text" picking-mode="Ignore" />
+                            </ui:VisualElement>
+                        </ui:VisualElement>
+                        <ui:Button name="map-record-close" class="entry-button potion-wide-main hidden">
+                            <ui:VisualElement class="entry-skin potion-skin-secondary" picking-mode="Ignore">
+                                <ui:Label name="map-record-close-label" class="entry-button-label entry-light" picking-mode="Ignore" />
+                            </ui:VisualElement>
+                        </ui:Button>
+                    </ui:VisualElement>
+                </ui:VisualElement>
+            </ui:VisualElement>
             <ui:VisualElement name="potion-pause" class="ov-dialog hidden">
                 <ui:VisualElement name="potion-pause-board" class="ov-pause-board" picking-mode="Ignore">
                     <ui:VisualElement class="ov-center" picking-mode="Ignore">
@@ -706,7 +934,18 @@
                 <ui:Button name="symbols" class="btn btn-toggle" />
                 <ui:Button name="motion" class="btn btn-toggle" />
                 <ui:Button name="language" class="btn btn-toggle" />
+                <ui:Button name="privacy" class="btn btn-toggle hidden" />
                 <ui:Button name="settings-back" class="btn btn-primary" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:VisualElement name="privacy-dialog" class="dialog">
+            <ui:VisualElement class="dialog-card">
+                <ui:Label name="privacy-title" class="dialog-title" />
+                <ui:Label name="privacy-text" class="dialog-text" />
+                <ui:Label name="privacy-state" class="dialog-note hidden" />
+                <ui:Button name="privacy-allow" class="btn" />
+                <ui:Button name="privacy-deny" class="btn" />
+                <ui:Button name="privacy-back" class="btn btn-primary" />
             </ui:VisualElement>
         </ui:VisualElement>
         <ui:VisualElement name="spend" class="dialog">

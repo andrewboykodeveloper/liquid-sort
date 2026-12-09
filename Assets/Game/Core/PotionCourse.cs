@@ -19,6 +19,8 @@ namespace LiquidSort.Core
             Second = new SecondPotion(storage);
             Third = new ThirdPotion(storage);
             Order = new PotionOrder(storage);
+            History = new OrderHistory(storage);
+            Visits = new VisitLog(storage);
             Meetings = new FirstMeetings(storage);
             Coaching = new Coaching(Meetings);
             if (Order.Screen != OrderScreen.None)
@@ -46,9 +48,15 @@ namespace LiquidSort.Core
 
         public PotionOrder Order { get; }
 
+        public OrderHistory History { get; }
+
+        public VisitLog Visits { get; }
+
         public FirstMeetings Meetings { get; }
 
         public Coaching Coaching { get; }
+
+        public IPathFacts Facts { get; private set; }
 
         public bool OnOrder => Order.Screen != OrderScreen.None;
 
@@ -94,6 +102,19 @@ namespace LiquidSort.Core
 
                 return First.StartKind == PotionStart.Begin ? CourseStart.Begin : CourseStart.Continue;
             }
+        }
+
+        public void Report(IPathFacts facts)
+        {
+            Facts = facts;
+            First.Facts = facts;
+            Second.Facts = facts;
+            Third.Facts = facts;
+            Order.Facts = facts;
+            facts?.SaveRecovered(FirstPotion.Key, First.Loaded);
+            facts?.SaveRecovered(SecondPotion.Key, Second.Loaded);
+            facts?.SaveRecovered(ThirdPotion.Key, Third.Loaded);
+            facts?.SaveRecovered(PotionOrder.Key, Order.Loaded);
         }
 
         public void Begin()

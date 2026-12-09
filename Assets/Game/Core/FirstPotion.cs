@@ -102,6 +102,7 @@ namespace LiquidSort.Core
 
         private readonly LessonSave _save;
         private bool _won;
+        private readonly WrittenFact _written = new WrittenFact();
 
         public FirstPotion(ISaveStorage storage, bool sound)
         {
@@ -152,6 +153,10 @@ namespace LiquidSort.Core
         public string LoadProblem => _save.LoadProblem;
 
         public bool UsedBackup { get; private set; }
+
+        public LessonLoad Loaded { get; private set; }
+
+        public IPathFacts Facts { get; set; }
 
         public IReadOnlyList<string> ValidStates => Lesson.States;
 
@@ -253,6 +258,13 @@ namespace LiquidSort.Core
             }
 
             Persist();
+            if (tap.Pour.Won)
+            {
+                string attempt = AttemptId;
+                int moves = Lesson.Puzzle.History.Count;
+                _written.After(SaveFailed, () => Facts?.LessonCompleted(LevelId, attempt, moves));
+            }
+
             return tap;
         }
 
@@ -280,7 +292,13 @@ namespace LiquidSort.Core
 
         public bool Help()
         {
-            return Screen == PotionScreen.Lesson && !SaveFailed && Lesson.Help();
+            bool shown = Screen == PotionScreen.Lesson && !SaveFailed && Lesson.Help();
+            if (shown)
+            {
+                Facts?.HintShown(LevelId, -1);
+            }
+
+            return shown;
         }
 
         public void Again()
@@ -323,6 +341,7 @@ namespace LiquidSort.Core
             Card = Cards;
             Screen = PotionScreen.Lesson;
             Persist();
+            Facts?.LessonStarted(LevelId, AttemptId);
         }
 
         public void LeaveLoadFailure()
@@ -335,7 +354,9 @@ namespace LiquidSort.Core
 
         public bool RetrySave()
         {
-            return _save.Retry();
+            bool written = _save.Retry();
+            _written.Retried(written);
+            return written;
         }
 
         public void SetSound(bool on)
@@ -369,6 +390,7 @@ namespace LiquidSort.Core
             Lesson.Settle();
             Screen = PotionScreen.Lesson;
             Persist();
+            Facts?.LessonStarted(LevelId, AttemptId);
         }
 
         private void NewAttempt()
@@ -378,6 +400,7 @@ namespace LiquidSort.Core
             Phase = PotionPhase.Lesson;
             Screen = PotionScreen.Lesson;
             Persist();
+            Facts?.LessonStarted(LevelId, AttemptId);
         }
 
         private void Fresh()
@@ -404,6 +427,7 @@ namespace LiquidSort.Core
         private void Load()
         {
             LessonLoad found = _save.Load(ProblemOf, out string text);
+            Loaded = found;
             if (found == LessonLoad.Broken)
             {
                 Screen = PotionScreen.LoadFailed;

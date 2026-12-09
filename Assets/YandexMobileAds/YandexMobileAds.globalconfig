@@ -1,0 +1,4 @@
+# Yandex Mobile Ads Unity Lite 8.6.0's own code, kept as Yandex wrote it. The statics analyzer is for the game's code:
+# this one keeps mutable statics of its own, and the game does not change it.
+is_global = true
+build_property.UnityEnableAutoStaticsCleanupAnalysis = false

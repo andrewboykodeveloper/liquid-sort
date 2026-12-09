@@ -1,0 +1,20 @@
+{
+  "name": "Game.Ads.Yandex",
+  "rootNamespace": "Game.Ads.Yandex",
+  "references": [
+    "Game.Ads",
+    "YandexMobileAds"
+  ],
+  "includePlatforms": [
+    "Android",
+    "Editor"
+  ],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": false,
+  "defineConstraints": [],
+  "versionDefines": [],
+  "noEngineReferences": false
+}

@@ -1,3 +1,4 @@
+using LiquidSort.Foundation.Unity;
 using System.Collections.Generic;
 using LiquidSort.Core;
 using LiquidSort.Foundation;
@@ -65,6 +66,12 @@ namespace LiquidSort.Unity
             SetButton(UiNames.SpendNo, TextKeys.SpendNo);
             SetButton(UiNames.Language, TextKeys.Language);
             Set(UiNames.OrdersTitle, TextKeys.Orders);
+            SetButton(UiNames.Privacy, TextKeys.Privacy);
+            Set(UiNames.PrivacyTitle, TextKeys.Privacy);
+            Set(UiNames.PrivacyText, TextKeys.PrivacyText);
+            SetButton(UiNames.PrivacyAllow, TextKeys.PrivacyAllow);
+            SetButton(UiNames.PrivacyDeny, TextKeys.PrivacyDeny);
+            SetButton(UiNames.PrivacyBack, TextKeys.Back);
         }
 
         public void UnderDialog(bool open)
@@ -189,6 +196,13 @@ namespace LiquidSort.Unity
             _root.Q<Label>(UiNames.SpendTitle).text = _text.Format(TextKeys.SpendTitle, HelperName(ask.Helper));
             _root.Q<Label>(UiNames.SpendPrice).text = _text.Format(TextKeys.SpendPrice, ask.Price);
             _root.Q<Label>(UiNames.SpendBalance).text = _text.Format(TextKeys.SpendBalance, ask.Before, ask.After);
+        }
+
+        public void ShowPrivacy(PrivacyChoice choice)
+        {
+            var state = _root.Q<Label>(UiNames.PrivacyState);
+            state.text = _text.Get(choice == PrivacyChoice.Allow ? TextKeys.PrivacyOn : TextKeys.PrivacyOff);
+            state.EnableInClassList(ScreenHost.HiddenClass, choice == PrivacyChoice.Unknown);
         }
 
         public void ShowPreferences(Preferences preferences)

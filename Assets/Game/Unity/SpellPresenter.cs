@@ -253,7 +253,7 @@ namespace LiquidSort.Unity
             _botSign = -1;
             _botTarget = -1;
             _botClock = 0f;
-            bool first = _path._course.Coaching.ForSpell();
+            bool first = !_path._shopView.Covers && _path._course.Coaching.ForSpell();
             _teachSigns = first;
             _teachFinale = first;
             _path._ritual.StopRitualHand();

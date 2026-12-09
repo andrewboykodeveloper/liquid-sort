@@ -20,6 +20,7 @@ namespace LiquidSort.Unity
         [SerializeField] private TextAsset _ordersCsv;
         [SerializeField] private Material _spriteMaterial;
         [SerializeField] private ContentCatalog _content;
+        [SerializeField] private AnalyticsSettings _analyticsSettings;
 
         private ScreenHost _screens;
         private VisualElement _root;
@@ -33,6 +34,7 @@ namespace LiquidSort.Unity
         private BoardView _board;
         private PathPresenter _path;
         private PotionCourse _course;
+        private AnalyticsService _analytics;
         private Wiring _wiring;
         private MenuPresenter _menu;
         private LevelsPresenter _levels;
@@ -47,10 +49,13 @@ namespace LiquidSort.Unity
         private bool _viewsHaveArt;
         private float _tipSeconds;
         private float _refusalSeconds;
+        private ShopTimes _shopTimes;
 
         public static string EditorSaveFolder => System.IO.Path.Combine(Application.persistentDataPath, "editor-saves");
 
         private static string GameSaveFolder(string root) => System.IO.Path.Combine(root, "saves");
+
+        private static string PrivacyFolder(string root) => System.IO.Path.Combine(root, "privacy");
 
         public GameModel Model => _model;
 
@@ -66,6 +71,7 @@ namespace LiquidSort.Unity
             _thinkPerFrame = config.Int(ConfigKeys.StuckPerFrame);
             _tipSeconds = config.Float(ConfigKeys.TipSeconds);
             _refusalSeconds = config.Float(ConfigKeys.RefusalSeconds);
+            _shopTimes = new ShopTimes(config.Float(ConfigKeys.ShopDoorSeconds), config.Float(ConfigKeys.ShopCounterSeconds), config.Float(ConfigKeys.ShopHandoverSeconds));
             _times = new MotionTimes
             {
                 Lift = config.Float(ConfigKeys.AnimLift),
@@ -108,6 +114,14 @@ namespace LiquidSort.Unity
                 _course = new PotionCourse(AppStart.LessonSave?.Invoke(lessonSave) ?? lessonSave, true);
             }
 
+            if (_app)
+            {
+                var privacy = new PrivacyService(_captured ? new FakeSaveStorage() : (ISaveStorage)new FileSaveStorage(PrivacyFolder(saveRoot)));
+                var build = new TelemetryBuild(Application.version, BuildId(), PlatformName(), Debug.isDebugBuild ? "dev" : "test");
+                _analytics = new AnalyticsService(AnalyticsBackends.Native?.Invoke(), privacy, AnalyticsBackends.Key ?? TestKey(), build);
+                _course.Report(new PlayTelemetry(_analytics, privacy, build));
+            }
+
             if (potion)
             {
                 Preferences preferences = _model.Preferences;
@@ -119,6 +133,8 @@ namespace LiquidSort.Unity
                     _audio.Muted = !sound;
                 }
             }
+
+            AppStart.Service?.Invoke(gameObject);
         }
 
         private void OnEnable()
@@ -154,6 +170,7 @@ namespace LiquidSort.Unity
 
         private void OnDestroy()
         {
+            _analytics?.Dispose();
             _path?.Dispose();
             _board?.Dispose();
             _made?.DestroyAll();
@@ -171,12 +188,40 @@ namespace LiquidSort.Unity
             if (_course != null)
             {
                 _path?.Dispose();
-                _path = new PathPresenter(_root, _course, _model, _ui, _audio, PanelToWorld, _camera, _spriteMaterial, _made, _content) { InApp = _app };
+                _path = new PathPresenter(_root, _course, _model, _ui, _audio, PanelToWorld, _camera, _spriteMaterial, _made, _content, _shopTimes) { InApp = _app };
             }
 
             _wiring = new Wiring(_root, _audio);
-            _menu = new MenuPresenter(_root, _model, _ui, _screens, _audio, _path, _app, HomeScreen, Play, MakeText);
+            _menu = new MenuPresenter(_root, _model, _ui, _screens, _audio, _path, _app, HomeScreen, Play, MakeText, _analytics);
             _levels = new LevelsPresenter(_root, _model, _ui, _screens, _audio, _menu, _camera, _input, _thinkPerFrame, HomeScreen, UiTakes, WorldRect);
+        }
+
+        private string TestKey()
+        {
+            return _analyticsSettings != null ? _analyticsSettings.TestKey : null;
+        }
+
+        private static string BuildId()
+        {
+            var probe = new VisualElement();
+            return probe.childCount > 0 && probe[0] is Label id ? id.text : "";
+        }
+
+        private static string PlatformName()
+        {
+            switch (Application.platform)
+            {
+                case RuntimePlatform.Android:
+                    return "android";
+                case RuntimePlatform.IPhonePlayer:
+                    return "ios";
+                case RuntimePlatform.WebGLPlayer:
+                    return "webgl";
+                case RuntimePlatform.WindowsPlayer:
+                    return "windows";
+                default:
+                    return Application.isEditor ? "editor" : Application.platform.ToString().ToLowerInvariant();
+            }
         }
 
         private string HomeScreen => _path != null && !_app ? UiNames.Potion : UiNames.Home;

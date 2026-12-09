@@ -177,6 +177,7 @@ namespace LiquidSort.Core
         private bool _loadFailed;
         private bool _won;
         private OrderCard _card = OrderBook.First;
+        private readonly WrittenFact _written = new WrittenFact();
 
         public PotionOrder(ISaveStorage storage)
         {
@@ -241,6 +242,10 @@ namespace LiquidSort.Core
 
         public bool UsedBackup { get; private set; }
 
+        public LessonLoad Loaded { get; private set; }
+
+        public IPathFacts Facts { get; set; }
+
         public bool Begun => Phase != OrderPhase.None || _loadFailed;
 
         public bool Still => OnField && !SaveFailed && !Field.Moving;
@@ -280,6 +285,7 @@ namespace LiquidSort.Core
                 return;
             }
 
+            Facts?.OrderAccepted(_card.OrderId, _card.Number);
             OpenField(0);
         }
 
@@ -304,6 +310,13 @@ namespace LiquidSort.Core
             }
 
             Persist();
+            if (Field.Won)
+            {
+                string order = _card.OrderId;
+                int brew = BatchIndex, moves = Field.Moves, hints = HintsHere, stars = _stars[_stars.Count - 1];
+                _written.After(SaveFailed, () => Facts?.BrewWon(order, brew, moves, hints, stars));
+            }
+
             return outcome;
         }
 
@@ -349,9 +362,12 @@ namespace LiquidSort.Core
                 return;
             }
 
+            string restarted = _card.OrderId;
+            int restartedBrew = BatchIndex, movesBefore = Field.Moves, hintsBefore = HintsHere;
             Field.Restart();
             Screen = OrderScreen.Field;
             Persist();
+            _written.After(SaveFailed, () => Facts?.BrewRestarted(restarted, restartedBrew, movesBefore, hintsBefore));
         }
 
         public void CancelRestart()
@@ -387,6 +403,9 @@ namespace LiquidSort.Core
 
             _hints[BatchIndex]++;
             Persist();
+            string hinted = _card.OrderId;
+            int hintedBrew = BatchIndex;
+            _written.After(SaveFailed, () => Facts?.HintShown(hinted, hintedBrew));
             return HintAnswer.Shown;
         }
 
@@ -409,6 +428,7 @@ namespace LiquidSort.Core
             Phase = OrderPhase.Ritual;
             Screen = OrderScreen.Ritual;
             Persist();
+            Facts?.RitualStarted(_card.OrderId);
         }
 
         public bool PourIn(int index)
@@ -484,6 +504,9 @@ namespace LiquidSort.Core
             Phase = OrderPhase.Result;
             _won = true;
             Persist();
+            string sealedOrder = _card.OrderId;
+            int stars = OrderStars, totalStars = TotalStars;
+            _written.After(SaveFailed, () => Facts?.OrderSealed(sealedOrder, stars, totalStars));
             return true;
         }
 
@@ -583,7 +606,9 @@ namespace LiquidSort.Core
 
         public bool RetrySave()
         {
-            return _save.Retry();
+            bool written = _save.Retry();
+            _written.Retried(written);
+            return written;
         }
 
         public void Suspend()
@@ -702,6 +727,7 @@ namespace LiquidSort.Core
             Phase = OrderPhase.Field;
             Screen = OrderScreen.Field;
             Persist();
+            Facts?.BrewStarted(_card.OrderId, index);
         }
 
         private OrderSnapshot MakeSnapshot()
@@ -739,6 +765,7 @@ namespace LiquidSort.Core
         private void Load()
         {
             LessonLoad found = _save.Load(ProblemOf, out string text);
+            Loaded = found;
             if (found == LessonLoad.Broken)
             {
                 _card = OrderNamedBy(_save.Damaged) ?? OrderNamedBy(_save.DamagedBackup) ?? OrderBook.First;
