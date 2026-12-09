@@ -413,6 +413,10 @@ namespace LiquidSort.Unity
             {
                 _screens.CloseDialog();
             }
+            else if (_screens.CurrentDialog == UiNames.PrivacyDialog)
+            {
+                _menu.ClosePrivacy();
+            }
             else if (_screens.CurrentDialog == UiNames.Spend)
             {
                 _screens.CloseDialog();

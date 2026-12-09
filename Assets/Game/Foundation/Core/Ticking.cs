@@ -34,6 +34,8 @@ namespace LiquidSort.Foundation
             _maxStepsPerAdvance = maxStepsPerAdvance;
         }
 
+        public double Fraction => _pending / _step;
+
         public int Advance(double frameSeconds, Action<float> tick)
         {
             _pending += frameSeconds;

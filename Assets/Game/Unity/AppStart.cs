@@ -33,6 +33,8 @@ namespace LiquidSort.Unity
 
         public static Func<GameRules, ISaveStorage> CaptureSave { get; set; }
 
+        public static Action<GameObject> Service { get; set; }
+
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         private static void Clear()
         {
@@ -48,6 +50,7 @@ namespace LiquidSort.Unity
             Showcase = null;
             LessonSave = null;
             CaptureSave = null;
+            Service = null;
         }
     }
 }

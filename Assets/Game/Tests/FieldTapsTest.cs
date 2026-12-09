@@ -44,6 +44,7 @@ namespace LiquidSort.Tests
             yield return _player.Press(UiNames.PotionPauseHome);
             yield return _player.Until(() => _player.Takes(UiNames.Play), "the main menu");
             yield return _player.Press(UiNames.Play);
+            yield return _player.Press(UiNames.ShopMain);
             yield return _player.Board(UiNames.PotionOrderBoard);
             yield return Brewed();
         }
@@ -65,6 +66,7 @@ namespace LiquidSort.Tests
             _player.Keep(_player.PathFolder, FirstMeetings.Key, "first-meetings");
             yield return _player.Open();
             yield return _player.Press(UiNames.Play);
+            yield return _player.Press(UiNames.ShopMain);
             yield return _player.Board(UiNames.PotionOrderBoard);
             yield return _player.Field(Start().BottleCount);
         }

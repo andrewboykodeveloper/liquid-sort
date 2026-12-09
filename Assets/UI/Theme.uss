@@ -68,6 +68,38 @@
     --coach-glow-soft: rgba(255, 210, 74, 0.38);
     --chip-check: #2e9e46;
     --chip-check-line: #ffffff;
+    --shop-name-line: #e8c77a;
+    --shop-name-text: #fff4dc;
+    --shop-tail: #f6e6c0;
+    --shop-tail-line: #c28c43;
+    --shop-tag: rgba(34, 55, 37, 0.92);
+    --shop-tag-line: #c9a55a;
+    --shop-scrim: rgba(10, 18, 12, 0.48);
+    --shop-row: rgba(90, 62, 43, 0.1);
+    --shop-glow: #ffb24d;
+    --shop-spark: #ffe9a0;
+    --shop-shadow: #000000;
+    --map-chapter: rgba(233, 238, 240, 0.86);
+    --map-chapter-line: #8fa3a8;
+    --map-chapter-text: #33464b;
+    --map-chapter-dash: rgba(233, 238, 240, 0.6);
+    --map-shop: rgba(122, 79, 46, 0.94);
+    --map-label-done: rgba(47, 90, 42, 0.92);
+    --map-label-now: rgba(138, 90, 20, 0.92);
+    --map-label-next: rgba(34, 55, 37, 0.92);
+    --map-label-locked: rgba(43, 43, 43, 0.92);
+    --map-label-line: #9c8a62;
+    --map-state-now: #ffe9a8;
+    --map-state-next: #d8caa3;
+    --map-state-locked: #b9b2a0;
+    --map-state-unscored: #cfe7c4;
+    --map-shade: rgba(10, 18, 12, 0.62);
+    --map-lock: #e8dcc0;
+    --map-dot-done: #2e9e46;
+    --map-dot-now: #e8b04a;
+    --map-dot-next: #9c8a62;
+    --map-dot-locked: #5e5a50;
+    --map-link: rgba(156, 138, 98, 0.7);
 }
 
 .root {

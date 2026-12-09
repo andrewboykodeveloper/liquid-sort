@@ -1,0 +1,3 @@
+# The editor tools of Yandex Mobile Ads Unity Lite 8.6.0, kept as Yandex wrote them. The statics analyzer is for the game's code.
+is_global = true
+build_property.UnityEnableAutoStaticsCleanupAnalysis = false

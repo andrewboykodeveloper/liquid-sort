@@ -19,12 +19,15 @@ namespace LiquidSort.Unity
         private readonly string _homeScreen;
         private readonly Action _play;
         private readonly Func<Localization> _text;
+        private readonly AnalyticsService _analytics;
         private bool _settingsFromPause;
+        private bool _privacyFromSettings;
         private BoardView _board;
 
         public MenuPresenter(VisualElement root, GameModel model, UiView ui, ScreenHost screens, IAudio audio, PathPresenter path, bool app,
-            string homeScreen, Action play, Func<Localization> text)
+            string homeScreen, Action play, Func<Localization> text, AnalyticsService analytics)
         {
+            _analytics = analytics;
             _root = root;
             _model = model;
             _ui = ui;
@@ -52,6 +55,10 @@ namespace LiquidSort.Unity
             wiring.Click(UiNames.Symbols, () => SetPreferences(_model.Preferences.Sound, !_model.Preferences.Symbols, _model.Preferences.ShortMotion, _model.Preferences.Language));
             wiring.Click(UiNames.Motion, () => SetPreferences(_model.Preferences.Sound, _model.Preferences.Symbols, !_model.Preferences.ShortMotion, _model.Preferences.Language));
             wiring.Click(UiNames.Language, () => SetPreferences(_model.Preferences.Sound, _model.Preferences.Symbols, _model.Preferences.ShortMotion, Languages.Other(_ui.Text.Language)));
+            wiring.Click(UiNames.Privacy, () => OpenPrivacy(true));
+            wiring.Click(UiNames.PrivacyAllow, () => ChoosePrivacy(PrivacyChoice.Allow));
+            wiring.Click(UiNames.PrivacyDeny, () => ChoosePrivacy(PrivacyChoice.Deny));
+            wiring.Click(UiNames.PrivacyBack, ClosePrivacy);
             wiring.Click(UiNames.SettingsBack, () =>
             {
                 if (_settingsFromPause && _model.Phase == GamePhase.Playing)
@@ -72,6 +79,48 @@ namespace LiquidSort.Unity
             _ui.ShowPreferences(_model.Preferences);
             _screens.Show(_homeScreen);
             ShowPathOnHome();
+            AskPrivacy();
+        }
+
+        public void AskPrivacy()
+        {
+            if (_analytics == null || !_analytics.Available || _analytics.AskedThisRun || _analytics.Privacy.Choice != PrivacyChoice.Unknown)
+            {
+                return;
+            }
+
+            _analytics.AskedThisRun = true;
+            OpenPrivacy(false);
+        }
+
+        public void OpenPrivacy(bool fromSettings)
+        {
+            if (_analytics == null || !_analytics.Available)
+            {
+                return;
+            }
+
+            _privacyFromSettings = fromSettings;
+            _ui.ShowPrivacy(_analytics.Privacy.Choice);
+            _screens.Open(UiNames.PrivacyDialog);
+        }
+
+        public void ClosePrivacy()
+        {
+            if (_privacyFromSettings)
+            {
+                OpenSettings(_settingsFromPause);
+            }
+            else
+            {
+                _screens.CloseDialog();
+            }
+        }
+
+        private void ChoosePrivacy(PrivacyChoice choice)
+        {
+            _analytics.Privacy.Choose(choice);
+            ClosePrivacy();
         }
 
         public void ShowPathOnHome()
@@ -91,6 +140,7 @@ namespace LiquidSort.Unity
         {
             _settingsFromPause = fromPause;
             _ui.ShowPreferences(_model.Preferences);
+            _root.Q(UiNames.Privacy).EnableInClassList(ScreenHost.HiddenClass, _analytics == null || !_analytics.Available);
             _screens.Open(UiNames.SettingsDialog);
         }
 

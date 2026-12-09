@@ -233,6 +233,22 @@ namespace LiquidSort.Core
             }
         }
 
+        public static string WhoAt(int number)
+        {
+            if (number < 0)
+            {
+                throw new ArgumentOutOfRangeException(nameof(number), number, "the first order is 0");
+            }
+
+            if (number < Handmade)
+            {
+                return Whos[number];
+            }
+
+            int turn = number - Handmade;
+            return Whos[turn < Newcomers ? Handmade + turn : (turn - Newcomers) % Visitors.Length];
+        }
+
         public static OrderCard Find(string orderId)
         {
             for (int i = 0; i < Handmade; i++)

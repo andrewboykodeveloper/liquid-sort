@@ -23,6 +23,17 @@
 *.apk
 *.aab
 *.unitypackage
+*.pdb.meta
+*.mdb.meta
+*.unitypackage.meta
+*.keystore
+*.jks
+mono_crash.*
+sysinfo.txt
+.gradle/
+
+/[Aa]ssets/GeneratedLocalRepo/
+/[Aa]ssets/GeneratedLocalRepo.meta
 
 .vs/
 .idea/

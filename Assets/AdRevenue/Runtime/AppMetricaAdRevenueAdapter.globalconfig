@@ -1,0 +1,5 @@
+# AppMetrica's ad revenue adapter as Yandex Mobile Ads Unity Lite 8.6.0 ships it, needed by the plugin's Android client. Its
+# editor part, which rewrites the project's scripting defines at every editor start, is not imported, so its hooks into mediation
+# networks stay compiled out. The statics analyzer is for the game's code.
+is_global = true
+build_property.UnityEnableAutoStaticsCleanupAnalysis = false

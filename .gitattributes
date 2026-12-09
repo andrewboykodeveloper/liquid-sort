@@ -10,11 +10,11 @@
 *.csv    text eol=lf
 *.md     text eol=lf
 
-*.unity  text=auto eol=lf merge=unityyamlmerge linguist-generated
-*.prefab text=auto eol=lf merge=unityyamlmerge linguist-generated
-*.asset  text=auto eol=lf merge=unityyamlmerge linguist-generated
-*.mat    text=auto eol=lf merge=unityyamlmerge linguist-generated
-*.meta   text=auto eol=lf merge=unityyamlmerge linguist-generated
+*.unity  text=auto eol=lf merge=unityyamlmerge
+*.prefab text=auto eol=lf merge=unityyamlmerge
+*.asset  text=auto eol=lf merge=unityyamlmerge
+*.mat    text=auto eol=lf merge=unityyamlmerge
+*.meta   text=auto eol=lf merge=unityyamlmerge
 
 *.png   binary
 *.jpg   binary

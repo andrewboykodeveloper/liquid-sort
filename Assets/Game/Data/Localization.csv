@@ -46,6 +46,12 @@ motion_full,Animations: full,Анимации: полные
 motion_short,Animations: short,Анимации: короткие
 language,Language: English,Язык: русский
 back,Back,Назад
+privacy,Privacy,Приватность
+privacy_text,Gameplay events and technical reports help us fix problems. You can change your choice in Settings.,Игровые события и технические отчёты помогают исправлять ошибки. Выбор можно изменить в настройках.
+privacy_allow,Allow analytics,Разрешить аналитику
+privacy_deny,Play without analytics,Играть без аналитики
+privacy_on,Analytics is on.,Аналитика включена.
+privacy_off,Analytics is off.,Аналитика выключена.
 tip_pour,"Tap a bottle, then another: the liquid pours across.","Нажмите на бутылку, а потом на другую — жидкость перельётся."
 tip_match,Pour only onto the same color or into an empty bottle.,Лить можно только на тот же цвет или в пустую бутылку.
 tip_refusal,"Not every pour works. When one doesn’t, the line below says why.","Не каждый перелив возможен. Если не вышло, внизу будет написано почему."
@@ -125,7 +131,7 @@ potion_t4_help,Tap the potion vessel: the last portion goes in.,Нажми на 
 potion_wrong,Tap the marked vessel now.,Сейчас нажми на выделенный сосуд.
 potion_help,What to do?,Что делать?
 potion_result_title,The first potion is ready!,Первое зелье готово!
-potion_reaction,Purr. Warmer already. You brewed your first potion.,Мур-р. Уже теплее. Ты сварил первое зелье.
+potion_reaction,Purr. Warmer already. You brewed your first potion.,Мур-р. Уже теплее. Ты сварила первое зелье.
 potion_again,Play again,Ещё раз
 potion_load_title,The lesson did not load,Урок не загрузился
 potion_load_body,The save could not be read. You can start the lesson again.,Не удалось прочитать сохранение. Можно начать учебную варку заново.
@@ -346,3 +352,34 @@ order_ribbon_new,New guest,Новый гость
 order_ribbon_place,Order #{0},Заказ №{0}
 order_novelty_fog,New: fog,Новое: туман
 order_novelty_seal,New: wax seal,Новое: сургуч
+shop_talk,Talk,Поговорить
+shop_knock,Someone is knocking,Кто-то стучит в дверь
+shop_map,Map,Карта
+shop_to_shop,Shop,В лавку
+shop_details,Details,Подробнее
+shop_continue,Continue the order,Продолжить заказ
+shop_back_to_request,Back to the request,Вернуться к просьбе
+shop_reply_tobias,I’ll brew it! Warm up by the cauldron meanwhile.,Сварю! Погрейся пока у котла.
+shop_reply_greta,I’ll brew it! Just don’t drink it all at once.,Сварю! Только не пей всё сразу.
+shop_goal,3 brews and the ritual,3 варки и ритуал
+shop_waits,{0} is waiting at the counter,{0} ждёт у стойки
+shop_brew_chip,{0} · brew {1} of 3,{0} · варка {1} из 3
+shop_next_guest_f,To the next guest,К следующей гостье
+shop_next_guest_m,To the next guest,К следующему гостю
+shop_score,{0}/{1},{0}/{1}
+shop_history_failed,The result was not saved.,Итог не сохранился.
+map_shop,Shop,Лавка
+map_count,{0} of the first 4 orders,{0} из 4 первых заказов
+map_first,First guest: {0},Первый гость — {0}
+map_next_f,Next guest: {0},Следующая гостья — {0}
+map_next_m,Next guest: {0},Следующий гость — {0}
+map_now,Now,Сейчас
+map_next,Next,Далее
+map_locked,Locked,Закрыт
+map_brew,Brew {0} of 3,Варка {0} из 3
+map_unscored,No score,Без оценки
+map_chapter,Beyond: new villagers,Дальше — новые жители
+map_record_unscored,Done earlier. This order’s stars were not saved.,Выполнен раньше. Звёзды этого заказа не сохранились.
+map_after_0,Opens after Tobias’s order.,Откроется после заказа Тобиаса.
+map_after_1,Opens after Greta’s order.,Откроется после заказа Греты.
+map_after_2,Opens after Konrad’s order.,Откроется после заказа Конрада.

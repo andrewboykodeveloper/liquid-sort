@@ -152,6 +152,7 @@ namespace LiquidSort.Core
         private bool _mixesOpen;
         private bool _recipeOpen;
         private bool _recipeShown;
+        private readonly WrittenFact _written = new WrittenFact();
 
         public ThirdPotion(ISaveStorage storage)
         {
@@ -224,6 +225,10 @@ namespace LiquidSort.Core
 
         public bool UsedBackup { get; private set; }
 
+        public LessonLoad Loaded { get; private set; }
+
+        public IPathFacts Facts { get; set; }
+
         public bool Begun => Phase != CauldronPhase.None || _loadFailed;
 
         public bool CanShowMixes => Screen == CauldronScreen.Lesson && !Lesson.Moving && !SaveFailed && !_mixesOpen;
@@ -264,6 +269,7 @@ namespace LiquidSort.Core
             Phase = CauldronPhase.Lesson;
             Screen = CauldronScreen.Lesson;
             Persist();
+            Facts?.LessonStarted(LevelId, AttemptId);
             RecipeHand.Reset();
             _recipeShown = false;
             Introduce();
@@ -403,6 +409,13 @@ namespace LiquidSort.Core
             }
 
             Persist();
+            if (tap.Pour.Won)
+            {
+                string attempt = AttemptId;
+                int moves = Lesson.Puzzle.History.Count;
+                _written.After(SaveFailed, () => Facts?.LessonCompleted(LevelId, attempt, moves));
+            }
+
             return tap;
         }
 
@@ -438,10 +451,17 @@ namespace LiquidSort.Core
             if (Discovering)
             {
                 RecipeHand.Help(MixesButton);
+                Facts?.HintShown(LevelId, -1);
                 return true;
             }
 
-            return Lesson.Help();
+            bool shown = Lesson.Help();
+            if (shown)
+            {
+                Facts?.HintShown(LevelId, -1);
+            }
+
+            return shown;
         }
 
         public void Wait(float seconds)
@@ -483,6 +503,7 @@ namespace LiquidSort.Core
                 Introduce();
             }
 
+            _written.Retried(saved);
             return saved;
         }
 
@@ -503,6 +524,7 @@ namespace LiquidSort.Core
             _mixesOpen = false;
             _recipeOpen = false;
             Persist();
+            Facts?.LessonStarted(LevelId, AttemptId);
             RecipeHand.Reset();
             _recipeShown = false;
             Introduce();
@@ -556,6 +578,7 @@ namespace LiquidSort.Core
         private void Load()
         {
             LessonLoad found = _save.Load(ProblemOf, out string text);
+            Loaded = found;
             if (found == LessonLoad.Broken)
             {
                 _loadFailed = true;

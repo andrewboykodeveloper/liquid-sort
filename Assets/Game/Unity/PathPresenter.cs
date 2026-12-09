@@ -18,6 +18,8 @@ namespace LiquidSort.Unity
         internal readonly RitualPresenter _ritual;
         internal readonly SpellPresenter _spell;
 
+        internal readonly ShopPresenter _shopView;
+
         private const string DefaultProfile = "first-potion-01";
         private const string SavesFolder = "review-nav";
 
@@ -204,7 +206,7 @@ namespace LiquidSort.Unity
         private int _changeFrame;
         private float _pressAt = -1f;
 
-        public PathPresenter(VisualElement root, PotionCourse course, GameModel game, UiView ui, IAudio audio, Func<Rect, Rect> toWorld, Camera camera, Material material, MadeArt made, ContentCatalog content)
+        public PathPresenter(VisualElement root, PotionCourse course, GameModel game, UiView ui, IAudio audio, Func<Rect, Rect> toWorld, Camera camera, Material material, MadeArt made, ContentCatalog content, ShopTimes shopTimes)
         {
             _content = content;
             _orders = new OrderPresenter(this);
@@ -369,6 +371,7 @@ namespace LiquidSort.Unity
                 Debug.LogWarning("PathPresenter: no picture of the hand: the field shows the words of each step in its place");
             }
 
+            _shopView = new ShopPresenter(this, root, shopTimes);
             Debug.Log("PathPresenter: starts on " + Describe());
         }
 
@@ -466,6 +469,8 @@ namespace LiquidSort.Unity
             Fit();
             _root.EnableInClassList(ShortMotionClass, _game.Preferences.ShortMotion);
 
+            _shopView.Tick(dt);
+
             _orders._coachDismissed = _coach.TakeDismissed();
             if (_orders._coachDismissed)
             {
@@ -508,7 +513,7 @@ namespace LiquidSort.Unity
                 _discoverySpotlit = false;
             }
 
-            if (!_coachWanted || _orders._pauseShown || _changing)
+            if (!_coachWanted || _orders._pauseShown || _changing || _shopView.Covers)
             {
                 _coach.Hide();
                 _spotField = null;
@@ -565,6 +570,7 @@ namespace LiquidSort.Unity
 
         public void Enter()
         {
+            _shopView.Entered();
             UseBoard();
             _boardOwner = null;
             _boardPourShown = null;
@@ -581,6 +587,7 @@ namespace LiquidSort.Unity
 
         public void Leave()
         {
+            _shopView.Left();
             _ritual.DropOrderGesture();
             CloseMixes(false);
             HideMarks();
@@ -674,6 +681,7 @@ namespace LiquidSort.Unity
             {
                 ShowSheet(_mixes, _second);
                 Log("mixes open");
+                _course.Facts?.MixesOpened(SecondPotion.LevelId, -1, false);
                 return;
             }
 
@@ -703,6 +711,7 @@ namespace LiquidSort.Unity
             _sheetClose.EnableInClassList(ScreenHost.HiddenClass, first);
             ShowSheet(_sheet, _third);
             Log(first ? "mixes open, the recipe marked" : "mixes open");
+            _course.Facts?.MixesOpened(ThirdPotion.LevelId, -1, first);
         }
 
         public void CloseMixes()
@@ -848,6 +857,11 @@ namespace LiquidSort.Unity
 
         public bool Back()
         {
+            if (_shopView.Back())
+            {
+                return true;
+            }
+
             if (_mixesShown)
             {
                 CloseMixes(true);
@@ -935,6 +949,7 @@ namespace LiquidSort.Unity
             Click(wiring, UiNames.PotionResultNext, () => _orders.ResultNext());
             Click(wiring, UiNames.PotionResultMain, () => _orders.ResultMain());
             Click(wiring, UiNames.PotionResultAgain, () => _orders.ResultAgain());
+            _shopView.Wire(wiring);
             wiring.Wired(_root.Q<Button>(UiNames.PotionSound), () =>
             {
                 Preferences preferences = _game.Preferences;
@@ -978,7 +993,7 @@ namespace LiquidSort.Unity
 
         public void Press(Vector2 world)
         {
-            if (_coach.Swallows)
+            if (_coach.Swallows || _shopView.Covers)
             {
                 return;
             }
@@ -2167,6 +2182,7 @@ namespace LiquidSort.Unity
             _mixedShown = false;
             _root.Q(ThirdLabels[ThirdPotion.Cauldron]).tooltip = string.Empty;
             _orders.ApplyOrderTexts();
+            _shopView?.ApplyTexts();
 
             _spareShown = -1;
             if (_face != Face.None)
@@ -2240,6 +2256,7 @@ namespace LiquidSort.Unity
             _coachBoard.style.width = width * PointsPerUnit;
             _coachBoard.style.height = height * PointsPerUnit;
             _coachBoard.style.scale = new Scale(new Vector3(scale / PointsPerUnit, scale / PointsPerUnit, 1f));
+            _shopView.Fit(x, y, width, height, scale);
 
             _host.EnableInClassList(CompactClass, height < CompactBelow);
             _host.EnableInClassList(NarrowClass, width < RegularWidth);
@@ -2349,6 +2366,7 @@ namespace LiquidSort.Unity
             }
 
             _orders.DescribeOrder(line);
+            _shopView?.Describe(line);
             return line.ToString();
         }
 

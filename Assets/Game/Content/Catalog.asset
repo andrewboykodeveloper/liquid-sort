@@ -35,8 +35,20 @@ MonoBehaviour:
     _sprite: {fileID: 21300000, guid: d1111d212b5445198551fdd6c016df0a, type: 3}
   - _name: essence-spark
     _sprite: {fileID: 21300000, guid: 25eb8d7fb32e4169aeef6e0634047ea1, type: 3}
+  - _name: greta-enter
+    _sprite: {fileID: 21300000, guid: d85930e294994e10bb200eb044345766, type: 3}
   - _name: herbs
     _sprite: {fileID: 21300000, guid: 342112233d544e3f834155eb95ff97c0, type: 3}
+  - _name: hero-arrive
+    _sprite: {fileID: 21300000, guid: 00067eaf8fac49519559472bdeffb8cb, type: 3}
+  - _name: hero-give
+    _sprite: {fileID: 21300000, guid: 3ce5ea68dd984ca6804cc5425234281f, type: 3}
+  - _name: hero-greet
+    _sprite: {fileID: 21300000, guid: 5028f22db8784f3fb4611c1b0119a89d, type: 3}
+  - _name: hero-talk
+    _sprite: {fileID: 21300000, guid: 21ddda0e206049cc8c0e04b374ea32f1, type: 3}
+  - _name: hero-work
+    _sprite: {fileID: 21300000, guid: de1bd9e59e4c4eefa5c158d233b1a6ad, type: 3}
   - _name: icon-add
     _sprite: {fileID: 21300000, guid: 14b02cd7f4ab470da57a8d2faf1ac898, type: 3}
   - _name: icon-gear
@@ -47,6 +59,8 @@ MonoBehaviour:
     _sprite: {fileID: 21300000, guid: 8dbc8ac01bda4784b7669064b9e41dae, type: 3}
   - _name: icon-undo
     _sprite: {fileID: 21300000, guid: d2c15b8a0ee84c54988f05d93ef957a7, type: 3}
+  - _name: jasper-look
+    _sprite: {fileID: 21300000, guid: b1b9c21372a245a785026e29d1aed825, type: 3}
   - _name: jasper-wet
     _sprite: {fileID: 21300000, guid: f6ca12afebf74fa0817c37e9276fd430, type: 3}
   - _name: order-brew
@@ -69,6 +83,14 @@ MonoBehaviour:
     _sprite: {fileID: 21300000, guid: e77b700a310a41c199e87c1ddb4b371a, type: 3}
   - _name: ritual-cauldron-heat
     _sprite: {fileID: 21300000, guid: 884ab7a1eb174ddb8a131c11ce8fb196, type: 3}
+  - _name: shop-counter
+    _sprite: {fileID: 21300000, guid: fae4973ff580456bb3fb4f9686f0d0bc, type: 3}
+  - _name: shop-door-open
+    _sprite: {fileID: 21300000, guid: 413749d47d774943a8d2981ca56b7b26, type: 3}
+  - _name: shop-outside
+    _sprite: {fileID: 21300000, guid: 3304027d19704f11808967e26d951d49, type: 3}
+  - _name: shop-plate
+    _sprite: {fileID: 21300000, guid: 999bc936437b4630aa016d73ab741e92, type: 3}
   - _name: skin-gold
     _sprite: {fileID: 21300000, guid: 79f11b4746264b8582f8a629fed83c6e, type: 3}
   - _name: skin-parchment
@@ -89,10 +111,16 @@ MonoBehaviour:
     _sprite: {fileID: 21300000, guid: baceb7b7c3f744d795e7331346caa5d0, type: 3}
   - _name: sparkle
     _sprite: {fileID: 21300000, guid: c66167d54f9543dc8bb9e1a1b4ebf942, type: 3}
+  - _name: tobias-ask
+    _sprite: {fileID: 21300000, guid: 05ce99df75604225b4b7992165e19dde, type: 3}
+  - _name: tobias-thanks
+    _sprite: {fileID: 21300000, guid: af05544a37284bb088e67594b77e0c3b, type: 3}
   - _name: tp-hand
     _sprite: {fileID: 21300000, guid: 75b75fde20c64ccfab54c18c73daba4d, type: 3}
   - _name: tp-panel
     _sprite: {fileID: 21300000, guid: 44d9b692a70b4a5ea3e48365138074f0, type: 3}
+  - _name: village-map
+    _sprite: {fileID: 21300000, guid: e39d0218851a4639ac01686f409ee0ad, type: 3}
   - _name: visitor-baker
     _sprite: {fileID: 21300000, guid: 4e0ebae4d4c3481597ffdf3c945d8b53, type: 3}
   - _name: visitor-frog
